@@ -1,8 +1,8 @@
 <?php
-namespace App\Covoiturage\Modele\Repository;
+namespace App\Scoleton\Modele\Repository;
 
 use \PDO as PDO;
-use App\Covoiturage\Configuration\ConfigurationBaseDeDonnees;
+use App\Scoleton\Configuration\ConfigurationBaseDeDonnees;
 
 class ConnexionBaseDeDonnees {
     private static $instance = null;
