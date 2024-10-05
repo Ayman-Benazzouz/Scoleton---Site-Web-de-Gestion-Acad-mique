@@ -23,10 +23,15 @@
         </ul>
     </nav>
 </header>
-
 <div class="container">
     <main>
-        <!-- les différentes vues seront ici -->
+        <?php
+        /** * @var string $cheminCorpsVue */
+        if (isset($cheminCorpsVue) && isset($notes)) {
+            var_dump($cheminCorpsVue);
+                require __DIR__ . "/{$cheminCorpsVue}";
+        }
+        ?>
     </main>
 
     <aside class="sidebar">
