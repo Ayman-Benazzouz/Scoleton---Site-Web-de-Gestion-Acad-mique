@@ -2,7 +2,7 @@
 namespace App\Scoleton\Modele\Repository;
 
 
-require __DIR__ . '/ConnexionBaseDeDonnees.php';
+require_once __DIR__ . '/ConnexionBaseDeDonnees.php';
 
 use App\Scoleton\Modele\Repository\ConnexionBaseDeDonnees;
 use \PDO as PDO;
@@ -13,7 +13,6 @@ class EtudiantRepository{
         $sql = 'SELECT * FROM Semestre1 WHERE etudid = :etudiantId';
         $statement = $pdo->prepare($sql);
 
-        // Vérifie si l'ID étudiant est valide
         if ($idEtudiant <= 0) {
             throw new \InvalidArgumentException("L'ID de l'étudiant doit être un entier positif.");
         }

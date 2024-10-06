@@ -15,7 +15,6 @@ class ControleurAdmin
         if (empty($notes)) {
             $notes = [];
         }
-        var_dump($notes);
 
         self::afficherVue('vueGenerale.php', ['notes' => $notes, "cheminCorpsVue" => "/../vue/vueConsultationResultats.php"]);
     }

@@ -16,7 +16,7 @@
         <ul>
             <li><a href="#">Accueil</a></li>
             <li><a href="#">Formation</a></li>
-            <li><a href="#">Recherche</a></li>
+            <li><a href="/sae3a-base/src/vue/vueRecherche.php">Recherche</a></li>
             <li><a href="#">International</a></li>
             <li><a href="#">Campus</a></li>
             <li><a href="#">Contact</a></li>
@@ -28,7 +28,6 @@
         <?php
         /** * @var string $cheminCorpsVue */
         if (isset($cheminCorpsVue) && isset($notes)) {
-            var_dump($cheminCorpsVue);
                 require __DIR__ . "/{$cheminCorpsVue}";
         }
         ?>
