@@ -6,17 +6,27 @@ require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 class ControleurAdmin
 {
-    public function consulterNotes($idEtudiant) {
-
-        $notes = EtudiantRepository::recupererNotesParEtudiant($idEtudiant);
-
+    public static function consulterNotes($idEtudiant) {
+        $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idEtudiant);
 
         $message = "Aucune note trouvée.";
         if (empty($notes)) {
             $notes = [];
         }
 
-        self::afficherVue('vueGenerale.php', ['notes' => $notes, "cheminCorpsVue" => "/../vue/vueConsultationResultats.php"]);
+        self::afficherVue('vueGenerale.php', [
+            'notes' => $notes,
+            'cheminCorpsVue' => 'etudiant/detail.php'
+        ]);
+    }
+
+    public static function afficherErreur(string $messageErreur = "") : void
+    {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Erreur etudiant',
+            'cheminCorpsVue' => 'etudiant/erreur.php',
+            'messageErreur' => $messageErreur
+        ]);
     }
 
     private static function afficherVue(string $cheminVue, array $parametres = []) : void {

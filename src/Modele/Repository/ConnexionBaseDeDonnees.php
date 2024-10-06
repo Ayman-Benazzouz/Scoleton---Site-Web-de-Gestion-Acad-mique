@@ -18,7 +18,7 @@ class ConnexionBaseDeDonnees {
         $port = ConfigurationBaseDeDonnees::getPort();
         $nomBaseDeDonnees = ConfigurationBaseDeDonnees::getNomBaseDeDonnees();
         $login = ConfigurationBaseDeDonnees::getLogin();
-        $motDePasse = ConfigurationBaseDeDonnees::getmotDePasse();
+        $motDePasse = ConfigurationBaseDeDonnees::getMotDePasse();
 
         // Connexion à la base de données
         // Le dernier argument sert à ce que toutes les chaines de caractères

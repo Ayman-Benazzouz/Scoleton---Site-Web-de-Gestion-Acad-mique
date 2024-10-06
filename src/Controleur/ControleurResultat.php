@@ -1,7 +1,6 @@
 <?php
 namespace App\Scoleton\Controleur;
 
-require_once __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 
 class ControleurResultat {
@@ -11,7 +10,7 @@ class ControleurResultat {
             $idEtudiant = $_GET['idEtudiant'];
 
 
-            $notes = EtudiantRepository::recupererNotesParEtudiant($idEtudiant);
+            $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idEtudiant);
 
 
             $message = empty($notes) ? "Aucune note trouvée pour cet étudiant." : '';
