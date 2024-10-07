@@ -14,7 +14,9 @@
         </a>
         <nav>
             <ul>
+                <li><a href="controleurFrontal.php?action=afficherAccueil">Accueil</a></li>
                 <li><a href="controleurFrontal.php?action=afficherRecherche">Recherche</a></li>
+                <li><a href="https://iut-montpellier-sete.edu.umontpellier.fr/">L'IUT</a></li>
                 <li><a href="#">Contact</a></li>
             </ul>
         </nav>
@@ -22,9 +24,7 @@
     <main>
         <?php
         /** * @var string $cheminCorpsVue */
-        if (isset($cheminCorpsVue) && isset($notes)) {
-            require __DIR__ . "/$cheminCorpsVue";
-        }
+        require __DIR__ . "/$cheminCorpsVue";
         ?>
     </main>
     <footer>
