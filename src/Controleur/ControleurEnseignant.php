@@ -1,7 +1,7 @@
 <?php
 namespace App\Scoleton\Controleur;
 
-class ControleurEnseignant
+class ControleurEnseignant extends ControleurUtilisateur
 {
 
 }

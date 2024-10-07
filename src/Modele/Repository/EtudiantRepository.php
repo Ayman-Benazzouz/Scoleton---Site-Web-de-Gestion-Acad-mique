@@ -1,9 +1,47 @@
 <?php
 namespace App\Scoleton\Modele\Repository;
 
+use App\Scoleton\Modele\DataObject\AbstractDataObject;
+use App\Scoleton\Modele\DataObject\Etudiant;
 use \PDO as PDO;
 
-class EtudiantRepository{
+class EtudiantRepository extends AbstractRepository {
+
+    protected function getNomTable(): string
+    {
+        return 'etudiants';
+    }
+
+    protected function getNomClePrimaire(): string
+    {
+        return 'id_etudiant';
+    }
+
+    protected function getNomsColonnes(): array
+    {
+        return ['id_etudiant', 'code_nip', 'rang', 'civilite', 'nom', 'prenom'];
+    }
+
+    protected function construireDepuisTableauSQL(array $etudiantFormatTableau): Etudiant
+    {
+        return new Etudiant($etudiantFormatTableau['id_etudiant'],
+            $etudiantFormatTableau['nomEtudiant'],
+            $etudiantFormatTableau['prenomEtudiant'],
+            $etudiantFormatTableau['codenip'],
+            $etudiantFormatTableau['rang']);
+    }
+
+    protected function formatTableauSQL(AbstractDataObject $etudiant): array
+    {
+        /** @var Etudiant $etudiant */
+        return array(
+            "id_etudiantTag" => $etudiant->getIdEtudiant(),
+            "nomEtudiantTag" => $etudiant->getNomEtudiant(),
+            "prenomEtudiantTag" => $etudiant->getPrenomEtudiant(),
+            "codenipTag" => $etudiant->getCodenip(),
+            "rangTag" => $etudiant->getRang(),
+        );
+    }
 
     public function recupererNotesParEtudiant(int $idEtudiant) : array {
         $sql = 'SELECT * FROM Semestre1 WHERE etudid = :etudiantIdTag';
@@ -25,5 +63,4 @@ class EtudiantRepository{
             die("Erreur lors de la récupération des notes : " . $e->getMessage());
         }
     }
-
 }
