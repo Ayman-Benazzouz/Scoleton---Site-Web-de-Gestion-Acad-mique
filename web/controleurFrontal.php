@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 
 use App\Scoleton\Controleur\ControleurAdmin;
-use App\Scoleton\Controleur\ControleurResultat;
 
 // initialisation en activant l'affichage de débogage
 $chargeurDeClasse = new App\Scoleton\Lib\Psr4AutoloaderClass(false);

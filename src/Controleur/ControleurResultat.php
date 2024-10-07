@@ -16,7 +16,7 @@ class ControleurResultat {
             $message = empty($notes) ? "Aucune note trouvée pour cet étudiant." : '';
 
 
-            self::afficherVue('vueGenerale.php', ['notes' => $notes, 'message' => $message , "cheminCorpsVue" => "/../vue/vueConsultationResultats.php"]);
+            self::afficherVue('vueGenerale.php', ['notes' => $notes, 'message' => $message , "cheminCorpsVue" => "etudiant/detail.php"]);
         } else {
             echo "ID d'étudiant non fourni.";
         }

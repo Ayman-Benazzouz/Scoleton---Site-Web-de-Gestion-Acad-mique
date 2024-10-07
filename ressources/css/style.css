@@ -1,7 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Open+Sans:wght@300;400;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Oswald', sans-serif;
 }
 
 body {
@@ -21,13 +24,20 @@ header {
     flex-wrap: wrap;
 }
 
-.logo-container {
-    flex-shrink: 0;
+.logoUM {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 20px;
+    color: #fff;
+    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif;
 }
 
-.logo {
-    width: 150px;
-    height: auto;
+.logoUM .logo {
+    margin-right: 10px;
+    width: 40px;
+    height: 40px;
 }
 
 h1 {
@@ -46,50 +56,19 @@ nav ul {
 nav ul li a {
     color: #fff;
     text-decoration: none;
-    font-size: 1.1rem;
+    font-size: 1.5rem;
 }
 
 nav ul li a:hover {
     text-decoration: underline;
 }
 
-.container {
+main {
+    flex: 3;
     display: flex;
     padding: 20px;
     justify-content: space-between;
-}
-
-main {
-    flex: 3;
-    padding: 20px;
     background-color: #fff;
-    min-height: 400px;
-}
-
-.sidebar {
-    background-color: #E7314B;
-    padding: 20px;
-    flex: 1;
-    color: #fff;
-    max-width: 250px;
-}
-
-.sidebar nav ul {
-    list-style-type: none;
-}
-
-.sidebar nav ul li {
-    margin-bottom: 15px;
-}
-
-.sidebar nav ul li a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 1.1rem;
-}
-
-.sidebar nav ul li a:hover {
-    text-decoration: underline;
 }
 
 footer {
@@ -100,13 +79,53 @@ footer {
     margin-top: 20px;
 }
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    height: auto;
+    border: 1px solid #ccc;
+}
+
+thead {
+    background-color: #E7314B;
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    white-space: nowrap;
+}
+
+td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.scrollable {
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.no-results {
+    color: red;
+    text-align: center;
+}
+
 @media (max-width: 768px) {
     header {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .container {
+    main {
         flex-direction: column;
     }
 
