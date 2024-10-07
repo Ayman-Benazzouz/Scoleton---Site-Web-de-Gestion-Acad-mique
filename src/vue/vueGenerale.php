@@ -22,9 +22,7 @@
     <main>
         <?php
         /** * @var string $cheminCorpsVue */
-        if (isset($cheminCorpsVue) && isset($notes)) {
-            require __DIR__ . "/$cheminCorpsVue";
-        }
+        require __DIR__ . "/$cheminCorpsVue";
         ?>
     </main>
     <footer>

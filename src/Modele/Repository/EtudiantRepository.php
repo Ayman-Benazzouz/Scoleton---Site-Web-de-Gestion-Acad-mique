@@ -43,7 +43,8 @@ class EtudiantRepository extends AbstractRepository {
         );
     }
 
-    public function recupererNotesParEtudiant(int $idEtudiant) : array {
+    public function recupererNotesParEtudiant(int $idEtudiant) : array
+    {
         $sql = 'SELECT * FROM Semestre1 WHERE etudid = :etudiantIdTag';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
@@ -62,5 +63,20 @@ class EtudiantRepository extends AbstractRepository {
         } catch (\PDOException $e) {
             die("Erreur lors de la récupération des notes : " . $e->getMessage());
         }
+
     }
-}
+        public static function recupererTousLesEtudiants(): array {
+            $pdo = ConnexionBaseDeDonnees::getPdo();
+
+            $sql = 'SELECT etudid, Nom, Prénom FROM Semestre1';
+            $statement = $pdo->prepare($sql);
+
+            try {
+                $statement->execute();
+                return $statement->fetchAll(PDO::FETCH_ASSOC);
+            } catch (\PDOException $e) {
+                die("Erreur lors de la récupération des étudiants : " . $e->getMessage());
+            }
+        }
+
+    }

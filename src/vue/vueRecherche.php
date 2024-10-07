@@ -1,6 +1,16 @@
-<label for="etudiant-select">Choisissez un étudiant:</label>
+<form action="controleurFrontal.php" method="get">
+    <input type="hidden" name="controleur" value="admin">
+    <input type="hidden" name="action" value="consulterNotes">
 
-<select name="etudiant" id="etudian-select">
-    <option value="">--Choisissez une option--</option>
-    <!-- Insérer tout les étudiants en option ici -->
-</select>
+    <label for="etudiant-select">Choisissez un étudiant:</label>
+    <select name="idetudiant" id="etudiant-select" required>
+        <option value="">--Choisissez une option--</option>
+        <?php foreach ($etudiants as $etudiant): ?>
+            <option value="<?= $etudiant['etudid'] ?>">
+                <?= $etudiant['etudid']?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+
+    <button type="submit">Rechercher</button>
+</form>

@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Scoleton\Controleur;
-
+use App\Scoleton\Modele\Repository\EtudiantRepository;
 class ControleurUtilisateur
 {
     public static function afficherAccueil() {
@@ -12,9 +12,10 @@ class ControleurUtilisateur
     }
 
     public static function afficherRecherche() {
-
+        $etudiants = EtudiantRepository::recupererTousLesEtudiants();
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Recherche',
+            'etudiants' => $etudiants,
             'cheminCorpsVue' => 'vueRecherche.php'
         ]);
     }
