@@ -31,15 +31,13 @@ class ControleurEtudiant extends ControleurUtilisateur
         ]);
     }
 
-    public static function creerAvisPDF(): void
+    public static function creerAvisPDF($idetudiant): void
     {
-        $utilisateur = self::construireDepuisFormulaire($_GET);
-        (new UtilisateurRepository())->ajouter($utilisateur);
-        $utilisateurs = (new UtilisateurRepository())->recuperer(); //appel au modèle pour gérer la BD
+        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
         self::afficherVue('vueGenerale.php', [
-            'titre' => "Liste des utilisateurs",
-            'cheminCorpsVue' => 'utilisateur/utilisateurCree.php',
-            'utilisateurs' => $utilisateurs
+            'titre' => "Génération PDF",
+            'cheminCorpsVue' => 'etudiant/generationPDF.php',
+            'etudiant' => $etudiant
         ]);
     }
 }

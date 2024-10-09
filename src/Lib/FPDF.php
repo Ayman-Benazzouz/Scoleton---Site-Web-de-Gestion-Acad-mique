@@ -1,5 +1,5 @@
 <?php
-namespace App\Scoleton\Lib\PDF;
+namespace App\Scoleton\Lib;
 
 /*******************************************************************************
  * FPDF                                                                         *
@@ -438,7 +438,7 @@ class FPDF
         // Add a TrueType, OpenType or Type1 font
         $family = strtolower($family);
         if ($file == '')
-            $file = FPDF . phpstr_replace(' ', '', $family) . strtolower($style) . '.php';
+            $file = str_replace(' ', '', $family) . strtolower($style) . '.php';
         $style = strtoupper($style);
         if ($style == 'IB')
             $style = 'BI';
@@ -1509,7 +1509,7 @@ class FPDF
                 $this->Error('Font file not found: ' . $file);
             $compressed = (substr($file, -2) == '.z');
             if (!$compressed && isset($info['length2']))
-                $font = FPDF . phpsubstr($font, 6, $info['length1']) . substr($font, 6 + $info['length1'] + 6, $info['length2']);
+                $font = substr($font, 6, $info['length1']) . substr($font, 6 + $info['length1'] + 6, $info['length2']);
             $this->_put('<</Length ' . strlen($font));
             if ($compressed)
                 $this->_put('/Filter /FlateDecode');
