@@ -3,77 +3,115 @@ namespace App\Scoleton\Modele\DataObject;
 
 class Etudiant extends AbstractDataObject
 {
-    private int $idEtudiant;
-    private string $nomEtudiant;
-    private string $prenomEtudiant;
-    private string $codeNIP;
-    private int $rang;
+    private int $id_etudiant;
+    private int $code_nip;
+    private string $civilite;
+    private string $nom;
+    private string $prenom;
+    private string $parcours;
+    private string $groupe_td;
+    private string $cursus;
+    private string $bac;
 
-    public function __construct(int $id, string $nom, string $prenom, string $codenip, int $rang) {
-        $this->idEtudiant = $id;
-        $this->nomEtudiant = $nom;
-        $this->prenomEtudiant = $prenom;
-        $this->codeNIP = $codenip;
-        $this->rang = $rang;
+    public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, int $groupetd, string $cursus, string $bac) {
+        $this->id_etudiant = $id;
+        $this->code_nip = $codenip;
+        $this->civilite = $civilite;
+        $this->nom = $nom;
+        $this->prenom = $prenom;
+        $this->parcours = $parcours;
+        $this->groupe_td = $groupetd;
+        $this->cursus = $cursus;
+        $this->bac = $bac;
     }
 
     public function getIdEtudiant(): int
     {
-        return $this->idEtudiant;
+        return $this->id_etudiant;
     }
 
-    public function setIdEtudiant(int $idEtudiant): void
+    public function setIdEtudiant(int $id_etudiant): void
     {
-        $this->idEtudiant = $idEtudiant;
+        $this->id_etudiant = $id_etudiant;
     }
 
-    public function getNomPrenomEtudiant(): string
+    public function getCodeNip(): int
     {
-        return $this->nomPrenomEtudiant;
+        return $this->code_nip;
     }
 
-    public function setNomPrenomEtudiant(string $nomPrenomEtudiant): void
+    public function setCodeNip(int $code_nip): void
     {
-        $this->nomPrenomEtudiant = $nomPrenomEtudiant;
+        $this->code_nip = $code_nip;
     }
 
-    public function getNomEtudiant(): string
+    public function getCivilite(): string
     {
-        return $this->nomEtudiant;
+        return $this->civilite;
     }
 
-    public function setNomEtudiant(string $nomEtudiant): void
+    public function setCivilite(string $civilite): void
     {
-        $this->nomEtudiant = $nomEtudiant;
+        $this->civilite = $civilite;
     }
 
-    public function getPrenomEtudiant(): string
+    public function getNom(): string
     {
-        return $this->prenomEtudiant;
+        return $this->nom;
     }
 
-    public function setPrenomEtudiant(string $prenomEtudiant): void
+    public function setNom(string $nom): void
     {
-        $this->prenomEtudiant = $prenomEtudiant;
+        $this->nom = $nom;
     }
 
-    public function getCodeNIP(): string
+    public function getPrenom(): string
     {
-        return $this->codeNIP;
+        return $this->prenom;
     }
 
-    public function setCodeNIP(string $codeNIP): void
+    public function setPrenom(string $prenom): void
     {
-        $this->codeNIP = $codeNIP;
+        $this->prenom = $prenom;
     }
 
-    public function getRang(): int
+    public function getParcours(): string
     {
-        return $this->rang;
+        return $this->parcours;
     }
 
-    public function setRang(int $rang): void
+    public function setParcours(string $parcours): void
     {
-        $this->rang = $rang;
+        $this->parcours = $parcours;
+    }
+
+    public function getGroupeTd(): string
+    {
+        return $this->groupe_td;
+    }
+
+    public function setGroupeTd(string $groupe_td): void
+    {
+        $this->groupe_td = $groupe_td;
+    }
+
+    public function getCursus(): string
+    {
+        return $this->cursus;
+    }
+
+    public function setCursus(string $cursus): void
+    {
+        $this->cursus = $cursus;
+    }
+
+    public function getBac(): string
+    {
+        return $this->bac;
+    }
+
+    public function setBac(string $bac): void
+    {
+        $this->bac = $bac;
     }
 }

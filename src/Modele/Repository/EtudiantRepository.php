@@ -19,16 +19,21 @@ class EtudiantRepository extends AbstractRepository {
 
     protected function getNomsColonnes(): array
     {
-        return ['id_etudiant', 'code_nip', 'rang', 'civilite', 'nom', 'prenom'];
+        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'parcours', 'groupe_td', 'cursus', 'bac'];
     }
 
     protected function construireDepuisTableauSQL(array $etudiantFormatTableau): Etudiant
     {
         return new Etudiant($etudiantFormatTableau['id_etudiant'],
-            $etudiantFormatTableau['nomEtudiant'],
-            $etudiantFormatTableau['prenomEtudiant'],
-            $etudiantFormatTableau['codenip'],
-            $etudiantFormatTableau['rang']);
+            $etudiantFormatTableau['code_nip'],
+            $etudiantFormatTableau['civilite'],
+            $etudiantFormatTableau['nom'],
+            $etudiantFormatTableau['prenom'],
+            $etudiantFormatTableau['parcours'],
+            $etudiantFormatTableau['groupe_td'],
+            $etudiantFormatTableau['cursus'],
+            $etudiantFormatTableau['bac']
+        );
     }
 
     protected function formatTableauSQL(AbstractDataObject $etudiant): array
@@ -36,10 +41,14 @@ class EtudiantRepository extends AbstractRepository {
         /** @var Etudiant $etudiant */
         return array(
             "id_etudiantTag" => $etudiant->getIdEtudiant(),
-            "nomEtudiantTag" => $etudiant->getNomEtudiant(),
-            "prenomEtudiantTag" => $etudiant->getPrenomEtudiant(),
-            "codenipTag" => $etudiant->getCodenip(),
-            "rangTag" => $etudiant->getRang(),
+            "code_nipTag" => $etudiant->getCodeNip(),
+            "civiliteTag" => $etudiant->getCivilite(),
+            "nomTag" => $etudiant->getNom(),
+            "prenomTag" => $etudiant->getPrenom(),
+            "parcoursTag" => $etudiant->getParcours(),
+            "groupe_tdTag" => $etudiant->getGroupeTd(),
+            "cursusTag" => $etudiant->getCursus(),
+            "bacTag" => $etudiant->getBac(),
         );
     }
 
@@ -53,7 +62,7 @@ class EtudiantRepository extends AbstractRepository {
         }
 
         $values = [
-            "etudiantIdTag" => $idEtudiant
+            "id_etudiantTag" => $idEtudiant
         ];
 
         try {
