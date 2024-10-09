@@ -20,7 +20,7 @@ class ControleurUtilisateur
         ]);
     }
 
-    protected static function afficherErreur(string $messageErreur = "") : void
+    public static function afficherErreur(string $messageErreur = "") : void
     {
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Erreur etudiant',

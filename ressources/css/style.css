@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Open+Sans:wght@300;400;600;700;800&display=swap');
 
+/* vueGenerale */
+
 * {
     margin: 0;
     padding: 0;
@@ -79,6 +81,8 @@ footer {
     margin-top: 20px;
 }
 
+/* etudiant/detail */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -118,6 +122,72 @@ td {
     color: red;
     text-align: center;
 }
+
+/* vueAccueil */
+
+.split-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100vh; /* Prend toute la hauteur de l'écran */
+    padding: 20px;
+}
+
+.image-section {
+    flex: 2; /* 2/3 de la largeur pour l'image */
+}
+
+.large-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.buttons-section {
+    flex: 1; /* 1/3 de la largeur pour les boutons */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttons-frame {
+    border: 2px solid #E7314B; /* Rouge UM pour le cadre */
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+.frame-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    color: #31485F; /* Couleur bleue foncée pour le label */
+    margin-bottom: 20px;
+}
+
+.buttons-container {
+    display: flex;
+    flex-direction: column; /* Alignement vertical des boutons */
+    gap: 20px; /* Espacement entre les boutons */
+}
+
+.btn-primary {
+    background-color: #E7314B; /* Rouge UM */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.4rem; /* Texte plus grand pour des boutons plus imposants */
+    width: 100%; /* Les boutons prennent toute la largeur disponible */
+}
+
+.btn-primary:hover {
+    background-color: #c42a3f; /* Rouge légèrement plus foncé à l'hover */
+}
+
+/* responsive */
 
 @media (max-width: 768px) {
     header {

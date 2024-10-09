@@ -1,4 +1,8 @@
-<?php if (isset($notes) && !empty($notes)): ?>
+<?php
+/**
+ * @var String[] $notes
+ */
+?>
     <div class="scrollable">
         <h1>Détail de l'Étudiant</h1>
         <table>
@@ -66,10 +70,7 @@
                     <td><?= htmlspecialchars($note['R1.12'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['groupes de TD'] ?? 'Inconnu') ?></td>
                 </tr>
-            <?php endforeach; ?>
+            <?php endforeach ?>
             </tbody>
         </table>
     </div>
-<?php else: ?>
-    <p class="no-results"><?= htmlspecialchars($message ?? 'Aucune note à afficher.') ?></p>
-<?php endif; ?>
