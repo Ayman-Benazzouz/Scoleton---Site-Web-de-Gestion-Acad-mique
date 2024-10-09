@@ -5,6 +5,24 @@ use App\Scoleton\Modele\Repository\EtudiantRepository;
 
 class ControleurEtudiant extends ControleurUtilisateur
 {
+    public static function afficherConnexion() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Connexion',
+            'cheminCorpsVue' => 'etudiant/connexion.php'
+        ]);
+    }
+
+    public static function afficherProfil($idetudiant) {
+        $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idetudiant);
+        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Profil',
+            'cheminCorpsVue' => 'etudiant/profil.php',
+            'notes' => $notes,
+            'etudiant' => $etudiant
+        ]);
+    }
+
     public static function afficherNotes($idetudiant) {
         $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idetudiant);
         self::afficherVue('vueGenerale.php', [

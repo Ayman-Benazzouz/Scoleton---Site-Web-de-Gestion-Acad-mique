@@ -54,7 +54,7 @@ class EtudiantRepository extends AbstractRepository {
 
     public function recupererNotesParEtudiant(int $idEtudiant) : array
     {
-        $sql = 'SELECT * FROM Semestre1 WHERE etudid = :etudiantIdTag';
+        $sql = 'SELECT * FROM Semestre1 WHERE etudid = :id_etudiantTag';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
         if ($idEtudiant <= 0) {
