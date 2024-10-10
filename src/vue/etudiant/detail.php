@@ -14,6 +14,7 @@
                 <th>Civilité</th>
                 <th>Nom</th>
                 <th>Prénom</th>
+                <th>Groupes de TD</th>
                 <th>Absence</th>
                 <th>Justification</th>
                 <th>Moyenne</th>
@@ -35,7 +36,6 @@
                 <th>R1.10</th>
                 <th>R1.11</th>
                 <th>R1.12</th>
-                <th>Groupes de TD</th>
                 <th>Code d'accès</th>
             </tr>
             </thead>
@@ -48,6 +48,7 @@
                     <td><?= htmlspecialchars($note['Civ.'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['Nom'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['Prénom'] ?? 'Inconnu') ?></td>
+                    <td><?= htmlspecialchars($note['groupes de TD'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['Abs'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['Just.'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['Moy'] ?? 'Inconnu') ?></td>
@@ -69,7 +70,6 @@
                     <td><?= htmlspecialchars($note['R1.10'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['R1.11'] ?? 'Inconnu') ?></td>
                     <td><?= htmlspecialchars($note['R1.12'] ?? 'Inconnu') ?></td>
-                    <td><?= htmlspecialchars($note['groupes de TD'] ?? 'Inconnu') ?></td>
                     <td>
                         <!-- Bouton pour générer un code d'accès -->
                         <form action="controleurFrontal.php" method="get">
