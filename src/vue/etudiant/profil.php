@@ -78,5 +78,7 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
         <?php endforeach ?>
         </tbody>
     </table>
+    <div class="buttons-container">
+        <a href="http://localhost/SAE3A/web/controleurFrontal.php?controleur=etudiant&action=creerAvisPDF&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">Générer PDF Avis Poursuite D'Etude</a>
+    </div>
 </div>
-<a href="http://localhost/SAE3A/web/controleurFrontal.php?controleur=etudiant&action=creerAvisPDF&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">Générer PDF Avis Poursuite D'Etude</a>

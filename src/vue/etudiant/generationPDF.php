@@ -71,20 +71,20 @@ $pdf->Cell(0, 10, mb_convert_encoding($avisMasterManagement, 'ISO-8859-1', 'UTF-
 
 $pdf->Ln(10);
 
-$pdf->Cell(38, 10, 'Colonne 1', 1);
-$pdf->Cell(38, 10, 'Colonne 2', 1);
-$pdf->Cell(38, 10, 'Colonne 3', 1);
-$pdf->Cell(38, 10, 'Colonne 4', 1);
-$pdf->Cell(38, 10, 'Colonne 5', 1, 1);
+$pdf->Cell(38, 10, mb_convert_encoding("Nombre d'avis pour la promotion", 'ISO-8859-1', 'UTF-8'), 1);
+$pdf->Cell(38, 10, '', 1);
+$pdf->Cell(38, 10, mb_convert_encoding('Très Favorable', 'ISO-8859-1', 'UTF-8'), 1);
+$pdf->Cell(38, 10, 'Favorable', 1);
+$pdf->Cell(38, 10, mb_convert_encoding('Réservé', 'ISO-8859-1', 'UTF-8'), 1, 1);
 
 $pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, '', 1);
+$pdf->Cell(38, 10, mb_convert_encoding("En école d'ingénieur et master en informatique", 'ISO-8859-1', 'UTF-8'), 1);
 $pdf->Cell(38, 10, '', 1);
 $pdf->Cell(38, 10, '', 1);
 $pdf->Cell(38, 10, '', 1, 1);
 
 $pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, '', 1);
+$pdf->Cell(38, 10, "Master en management", 1);
 $pdf->Cell(38, 10, '', 1);
 $pdf->Cell(38, 10, '', 1);
 $pdf->Cell(38, 10, '', 1, 1);
