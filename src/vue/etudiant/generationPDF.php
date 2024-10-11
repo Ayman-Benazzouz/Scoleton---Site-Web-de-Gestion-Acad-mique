@@ -16,6 +16,7 @@ $avisMasterManagement = "Avis défavorable"; // pour l'instant on laisse ça
 ob_end_clean();
 
 $pdf = new FPDF();
+$pdf->SetTitle(mb_convert_encoding("Avis poursuite d'étude", 'ISO-8859-1', 'UTF-8'));
 $pdf->AddPage();
 
 $pdf->Image('http://localhost/SAE3A/ressources/image/logoAutre/imagePDF1.png', 5, 5, 60);
@@ -88,6 +89,13 @@ $pdf->Cell(38, 10, "Master en management", 1);
 $pdf->Cell(38, 10, '', 1);
 $pdf->Cell(38, 10, '', 1);
 $pdf->Cell(38, 10, '', 1, 1);
+
+$pdf->Ln(10);
+
+$pdf->SetFont('Arial', '', 13);
+
+$pdf->Cell(0, 10, mb_convert_encoding("Signature du Responsable des Poursuites d'études", 'ISO-8859-1', 'UTF-8'), 0, 1, 'R'); // Première ligne, alignée à droite
+$pdf->Cell(0, 10, mb_convert_encoding("par délégation du chef de département", 'ISO-8859-1', 'UTF-8'), 0, 1, 'R'); // Deuxième ligne, alignée à droite
 
 $pdf->Output();
 ?>
