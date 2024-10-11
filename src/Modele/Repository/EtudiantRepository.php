@@ -88,4 +88,24 @@ class EtudiantRepository extends AbstractRepository {
             }
         }
 
+    public static function genererCodeAcces(int $idEtudiant): string
+    {
+        $pdo = ConnexionBaseDeDonnees::getPdo();
+
+        $codeAcces = substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6);
+
+
+        $sql = 'UPDATE etudiants SET codeAcces = :code_acces WHERE id_etudiant = :etudiantId';
+        $statement = $pdo->prepare($sql);
+        $statement->bindParam(':code_acces', $codeAcces);
+        $statement->bindParam(':etudiantId', $idEtudiant);
+
+        try {
+            $statement->execute();
+            return $codeAcces; // Retourne le code généré
+        } catch (\PDOException $e) {
+            die("Erreur lors de la génération du code d'accès : " . $e->getMessage());
+        }
+
+    }
     }

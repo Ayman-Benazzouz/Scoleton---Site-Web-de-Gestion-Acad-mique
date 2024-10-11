@@ -20,13 +20,23 @@ $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($control
 
 if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
+
     if ($controleur === 'admin') {
+        // On vérifie si l'action est valide pour le controleur Admin
         $action = $_GET['action'] ?? 'consulterNotes';
+
         if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdmin::class))) {
             $action = 'afficherErreur';
         }
+
+        // Vérification si un ID étudiant est passé dans la requête
         $boolEtudiantID = isset($_GET['idetudiant']);
-        if ($boolEtudiantID) {
+
+        // Gestion des différentes actions pour admin, incluant la génération de code d'accès
+        if ($action === 'genererCodeAcces' && $boolEtudiantID) {
+            $etudiantID = $_GET['idetudiant'];
+            (new ControleurAdmin())->genererCodeAcces($etudiantID);
+        } elseif ($boolEtudiantID) {
             $etudiantID = $_GET['idetudiant'];
             ControleurAdmin::$action($etudiantID);
         } else {
@@ -45,6 +55,7 @@ if (class_exists($nomDeClasseControleur)) {
             ControleurEtudiant::$action();
         }
     } else {
+        // Pour les autres contrôleurs comme 'utilisateur'
         ControleurUtilisateur::$action();
     }
 } else {
