@@ -12,11 +12,11 @@ class ControleurUtilisateur
     }
 
     public static function afficherRecherche() {
-        $etudiants = EtudiantRepository::recupererTousLesEtudiants();
+        $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Recherche',
+            'cheminCorpsVue' => 'vueRecherche.php',
             'etudiants' => $etudiants,
-            'cheminCorpsVue' => 'vueRecherche.php'
         ]);
     }
 

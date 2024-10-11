@@ -41,11 +41,13 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
             <th>R1.11</th>
             <th>R1.12</th>
             <th>Groupes de TD</th>
+            <th>Code</th>
         </tr>
         </thead>
         <tbody>
         <?php foreach ($notes as $note): ?>
             <tr>
+                <td><?= htmlspecialchars($note['groupes de TD'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['etudid'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['code_nip'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Rg'] ?? 'Inconnu') ?></td>
@@ -73,7 +75,15 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
                 <td><?= htmlspecialchars($note['R1.10'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['R1.11'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['R1.12'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['groupes de TD'] ?? 'Inconnu') ?></td>
+                <td>
+                    <!-- Bouton pour générer un code d'accès -->
+                    <form action="controleurFrontal.php" method="get">
+                        <input type="hidden" name="controleur" value="etudiant">
+                        <input type="hidden" name="action" value="genererCode">
+                        <input type="hidden" name="idetudiant" value="<?= htmlspecialchars($note['etudid']) ?>">
+                        <button type="submit">Générer Code Accès</button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach ?>
         </tbody>

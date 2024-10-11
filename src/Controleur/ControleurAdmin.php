@@ -13,27 +13,14 @@ class ControleurAdmin extends ControleurUtilisateur
         ]);
     }
 
-    public static function consulterNotes($idEtudiant) {
-        $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idEtudiant);
-
-        $message = "Aucune note trouvée.";
-        if (empty($notes)) {
-            $notes = [];
-        }
-
+    public static function afficherProfilEtudiant($idetudiant) {
+        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
+        $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idetudiant);
         self::afficherVue('vueGenerale.php', [
+            'titre' => 'Profil',
+            'cheminCorpsVue' => 'etudiant/profil.php',
             'notes' => $notes,
-            'cheminCorpsVue' => 'etudiant/detail.php'
-        ]);
-    }
-    public static function genererCodeAcces(int $idEtudiant) {
-
-        $codeAcces = EtudiantRepository::genererCodeAcces($idEtudiant);
-
-        $Message = "Le code d'accès généré pour l'étudiant $idEtudiant est : $codeAcces";
-        self::afficherVue('vueGenerale.php', [
-            'Message' => $Message,
-            'cheminCorpsVue' => 'etudiant/detail.php'
+            'etudiant' => $etudiant
         ]);
     }
 }

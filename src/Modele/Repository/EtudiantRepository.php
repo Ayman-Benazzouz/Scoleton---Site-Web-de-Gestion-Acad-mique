@@ -5,7 +5,8 @@ use App\Scoleton\Modele\DataObject\AbstractDataObject;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use \PDO as PDO;
 
-class EtudiantRepository extends AbstractRepository {
+class EtudiantRepository extends AbstractRepository
+{
 
     protected function getNomTable(): string
     {
@@ -52,7 +53,7 @@ class EtudiantRepository extends AbstractRepository {
         );
     }
 
-    public function recupererNotesParEtudiant(int $idEtudiant) : array
+    public function recupererNotesParEtudiant(int $idEtudiant): array
     {
         $sql = 'SELECT * FROM Semestre1 WHERE etudid = :id_etudiantTag';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
@@ -74,38 +75,37 @@ class EtudiantRepository extends AbstractRepository {
         }
 
     }
-        public static function recupererTousLesEtudiants(): array {
-            $pdo = ConnexionBaseDeDonnees::getPdo();
 
-            $sql = 'SELECT etudid, Nom, Prénom FROM Semestre1';
-            $statement = $pdo->prepare($sql);
-
-            try {
-                $statement->execute();
-                return $statement->fetchAll(PDO::FETCH_ASSOC);
-            } catch (\PDOException $e) {
-                die("Erreur lors de la récupération des étudiants : " . $e->getMessage());
-            }
-        }
-
-    public static function genererCodeAcces(int $idEtudiant): string
+    public function recupererTousLesEtudiants(): array
     {
         $pdo = ConnexionBaseDeDonnees::getPdo();
 
-        $codeAcces = substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6);
+        $sql = 'SELECT etudid, Nom, Prénom FROM Semestre1';
+        $statement = $pdo->prepare($sql);
 
+        try {
+            $statement->execute();
+            return $statement->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die("Erreur lors de la récupération des étudiants : " . $e->getMessage());
+        }
+    }
+
+    public function genererCodeAcces(int $idetudiant): string
+    {
+        $pdo = ConnexionBaseDeDonnees::getPdo();
+        $codeAcces = substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6);
 
         $sql = 'UPDATE etudiants SET codeAcces = :code_acces WHERE id_etudiant = :etudiantId';
         $statement = $pdo->prepare($sql);
         $statement->bindParam(':code_acces', $codeAcces);
-        $statement->bindParam(':etudiantId', $idEtudiant);
+        $statement->bindParam(':etudiantId', $idetudiant);
 
         try {
             $statement->execute();
-            return $codeAcces; // Retourne le code généré
+            return $codeAcces;
         } catch (\PDOException $e) {
             die("Erreur lors de la génération du code d'accès : " . $e->getMessage());
         }
-
     }
-    }
+}

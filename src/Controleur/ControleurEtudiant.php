@@ -23,11 +23,14 @@ class ControleurEtudiant extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherNotes($idetudiant) {
-        $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idetudiant);
+    public static function genererCode($idetudiant) {
+        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
+        $code = (new EtudiantRepository())->genererCodeAcces($idetudiant);
         self::afficherVue('vueGenerale.php', [
-            'notes' => $notes,
-            'cheminCorpsVue' => 'etudiant/detail.php'
+            'titre' => "Code généré",
+            'cheminCorpsVue' => 'etudiant/generationCode.php',
+            'code' => $code,
+            'etudiant' => $etudiant
         ]);
     }
 

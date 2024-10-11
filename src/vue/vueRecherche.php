@@ -1,6 +1,13 @@
+<?php
+use App\Scoleton\Modele\DataObject\Etudiant;
+
+/**
+ * @var Etudiant[] $etudiants
+ */
+?>
 <form action="controleurFrontal.php" method="get">
     <input type="hidden" name="controleur" value="admin">
-    <input type="hidden" name="action" value="consulterNotes">
+    <input type="hidden" name="action" value="afficherProfilEtudiant">
 
     <label for="etudiant-select">Choisissez un étudiant:</label>
     <select name="idetudiant" id="etudiant-select" required>

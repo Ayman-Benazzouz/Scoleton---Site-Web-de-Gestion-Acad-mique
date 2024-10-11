@@ -22,12 +22,6 @@
         </nav>
     </header>
     <main>
-        <?php if (isset($Message)): ?>
-            <div class="alert alert-info">
-                <?= htmlspecialchars($Message) ?>
-            </div>
-        <?php endif; ?>
-
         <?php
         /** * @var string $cheminCorpsVue */
         require __DIR__ . "/$cheminCorpsVue";
