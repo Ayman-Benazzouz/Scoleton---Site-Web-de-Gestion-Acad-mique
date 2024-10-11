@@ -6,6 +6,13 @@ require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 class ControleurAdmin extends ControleurUtilisateur
 {
+    public static function afficherConnexion() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Connexion',
+            'cheminCorpsVue' => 'admin/connexion.php'
+        ]);
+    }
+
     public static function consulterNotes($idEtudiant) {
         $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idEtudiant);
 
