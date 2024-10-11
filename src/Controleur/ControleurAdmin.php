@@ -26,4 +26,14 @@ class ControleurAdmin extends ControleurUtilisateur
             'cheminCorpsVue' => 'etudiant/detail.php'
         ]);
     }
+    public static function genererCodeAcces(int $idEtudiant) {
+
+        $codeAcces = EtudiantRepository::genererCodeAcces($idEtudiant);
+
+        $Message = "Le code d'accès généré pour l'étudiant $idEtudiant est : $codeAcces";
+        self::afficherVue('vueGenerale.php', [
+            'Message' => $Message,
+            'cheminCorpsVue' => 'etudiant/detail.php'
+        ]);
+    }
 }
