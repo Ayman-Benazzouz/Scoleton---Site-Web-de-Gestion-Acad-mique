@@ -13,6 +13,7 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
     <table>
         <thead>
         <tr>
+            <th>Groupes de TD</th>
             <th>Étudiant</th>
             <th>Code NIP</th>
             <th>Rang</th>
@@ -40,7 +41,6 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
             <th>R1.10</th>
             <th>R1.11</th>
             <th>R1.12</th>
-            <th>Groupes de TD</th>
             <th>Code</th>
         </tr>
         </thead>
@@ -56,25 +56,25 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
                 <td><?= htmlspecialchars($note['Prénom'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Abs'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Just.'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['Moy'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['UE 1.1'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['UE 1.2'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['UE 1.3'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['UE 1.4'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['UE 1.5'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['UE 1.6'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.01'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.02'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.03'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.04'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.05'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.06'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.07'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.08'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.09'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.10'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.11'] ?? 'Inconnu') ?></td>
-                <td><?= htmlspecialchars($note['R1.12'] ?? 'Inconnu') ?></td>
+                <td><?= htmlspecialchars(round($note['Moy'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['UE 1.1'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['UE 1.2'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['UE 1.3'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['UE 1.4'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['UE 1.5'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['UE 1.6'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.01'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.02'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.03'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.04'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.05'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.06'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.07'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.08'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.09'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.10'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.11'], 2)) ?></td>
+                <td><?= htmlspecialchars(round($note['R1.12'], 2)) ?></td>
                 <td>
                     <!-- Bouton pour générer un code d'accès -->
                     <form action="controleurFrontal.php" method="get">
