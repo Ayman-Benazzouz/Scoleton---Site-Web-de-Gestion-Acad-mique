@@ -13,13 +13,13 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
     <table>
         <thead>
         <tr>
-            <th>Groupes de TD</th>
             <th>Étudiant</th>
             <th>Code NIP</th>
             <th>Rang</th>
             <th>Civilité</th>
             <th>Nom</th>
             <th>Prénom</th>
+            <th>Groupes de TD</th>
             <th>Absence</th>
             <th>Justification</th>
             <th>Moyenne</th>
@@ -47,13 +47,13 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
         <tbody>
         <?php foreach ($notes as $note): ?>
             <tr>
-                <td><?= htmlspecialchars($note['groupes de TD'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['etudid'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['code_nip'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Rg'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Civ.'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Nom'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Prénom'] ?? 'Inconnu') ?></td>
+                <td><?= htmlspecialchars($note['groupes de TD'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Abs'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars($note['Just.'] ?? 'Inconnu') ?></td>
                 <td><?= htmlspecialchars(round($note['Moy'], 2)) ?></td>
