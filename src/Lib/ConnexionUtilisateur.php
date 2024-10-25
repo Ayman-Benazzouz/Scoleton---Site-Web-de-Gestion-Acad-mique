@@ -43,12 +43,6 @@ class ConnexionUtilisateur
 
     public static function estAdministrateur() : bool {
         /** @var Utilisateur $utilisateur */
-        if (self::estConnecte()) {
-            $utilisateur = (new UtilisateurRepository())->recupererParClePrimaire(self::getLoginUtilisateurConnecte());
-            if ($utilisateur->estAdmin()) {
-                return true;
-            }
-        }
         return false;
     }
 }
