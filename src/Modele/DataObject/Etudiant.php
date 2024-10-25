@@ -9,18 +9,16 @@ class Etudiant extends AbstractDataObject
     private string $nom;
     private string $prenom;
     private string $parcours;
-    private string $groupe_td;
     private string $cursus;
     private string $bac;
 
-    public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $groupetd, string $cursus, string $bac) {
+    public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $cursus, string $bac) {
         $this->id_etudiant = $id;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->parcours = $parcours;
-        $this->groupe_td = $groupetd;
         $this->cursus = $cursus;
         $this->bac = $bac;
     }
@@ -83,16 +81,6 @@ class Etudiant extends AbstractDataObject
     public function setParcours(string $parcours): void
     {
         $this->parcours = $parcours;
-    }
-
-    public function getGroupeTd(): string
-    {
-        return $this->groupe_td;
-    }
-
-    public function setGroupeTd(string $groupe_td): void
-    {
-        $this->groupe_td = $groupe_td;
     }
 
     public function getCursus(): string

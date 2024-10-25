@@ -10,7 +10,7 @@ class EtudiantRepository extends AbstractRepository
 
     protected function getNomTable(): string
     {
-        return 'etudiants';
+        return 'Etudiants';
     }
 
     protected function getNomClePrimaire(): string
@@ -20,7 +20,7 @@ class EtudiantRepository extends AbstractRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'parcours', 'groupe_td', 'cursus', 'bac'];
+        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'parcours', 'cursus', 'bac'];
     }
 
     protected function construireDepuisTableauSQL(array $etudiantFormatTableau): Etudiant
@@ -31,7 +31,6 @@ class EtudiantRepository extends AbstractRepository
             $etudiantFormatTableau['nom'],
             $etudiantFormatTableau['prenom'],
             $etudiantFormatTableau['parcours'],
-            $etudiantFormatTableau['groupe_td'],
             $etudiantFormatTableau['cursus'],
             $etudiantFormatTableau['bac']
         );
@@ -47,7 +46,6 @@ class EtudiantRepository extends AbstractRepository
             "nomTag" => $etudiant->getNom(),
             "prenomTag" => $etudiant->getPrenom(),
             "parcoursTag" => $etudiant->getParcours(),
-            "groupe_tdTag" => $etudiant->getGroupeTd(),
             "cursusTag" => $etudiant->getCursus(),
             "bacTag" => $etudiant->getBac(),
         );
@@ -80,7 +78,7 @@ class EtudiantRepository extends AbstractRepository
     {
         $pdo = ConnexionBaseDeDonnees::getPdo();
 
-        $sql = 'SELECT etudid, Nom, Prénom FROM Semestre1';
+        $sql = 'SELECT id_etudiant, nom, prenom FROM Etudiants';
         $statement = $pdo->prepare($sql);
 
         try {
@@ -96,7 +94,7 @@ class EtudiantRepository extends AbstractRepository
         $pdo = ConnexionBaseDeDonnees::getPdo();
         $codeAcces = substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6);
 
-        $sql = 'UPDATE etudiants SET codeAcces = :code_acces WHERE id_etudiant = :etudiantId';
+        $sql = 'UPDATE Etudiants SET codeAcces = :code_acces WHERE id_etudiant = :etudiantId';
         $statement = $pdo->prepare($sql);
         $statement->bindParam(':code_acces', $codeAcces);
         $statement->bindParam(':etudiantId', $idetudiant);
