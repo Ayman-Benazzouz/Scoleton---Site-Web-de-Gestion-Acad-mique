@@ -1,7 +1,7 @@
 <?php
 namespace App\Scoleton\Modele\DataObject;
 
-class Enseignant
+class Enseignant extends Utilisateur
 {
 
 }

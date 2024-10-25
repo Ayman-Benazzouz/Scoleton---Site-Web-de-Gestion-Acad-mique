@@ -1,12 +1,10 @@
 <?php
 namespace App\Scoleton\Modele\DataObject;
 
-class Etudiant extends AbstractDataObject
+class Etudiant extends Utilisateur
 {
-    private int $id_etudiant;
     private int $code_nip;
     private string $civilite;
-    private string $nom;
     private string $prenom;
     private string $parcours;
     private string $groupe_td;
@@ -14,10 +12,10 @@ class Etudiant extends AbstractDataObject
     private string $bac;
 
     public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $groupetd, string $cursus, string $bac) {
-        $this->id_etudiant = $id;
+        $this->id_utilisateur = $id;
+        $this->nom_utilisateur = $nom;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
-        $this->nom = $nom;
         $this->prenom = $prenom;
         $this->parcours = $parcours;
         $this->groupe_td = $groupetd;
