@@ -7,30 +7,28 @@ class Etudiant extends Utilisateur
     private string $civilite;
     private string $prenom;
     private string $parcours;
-    private string $groupe_td;
     private string $cursus;
     private string $bac;
 
-    public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $groupetd, string $cursus, string $bac) {
+    public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $cursus, string $bac) {
         $this->id_utilisateur = $id;
-        $this->nom_utilisateur = $nom;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
+        $this->nom_utilisateur = $nom;
         $this->prenom = $prenom;
         $this->parcours = $parcours;
-        $this->groupe_td = $groupetd;
         $this->cursus = $cursus;
         $this->bac = $bac;
     }
 
     public function getIdEtudiant(): int
     {
-        return $this->id_etudiant;
+        return $this->id_utilisateur;
     }
 
     public function setIdEtudiant(int $id_etudiant): void
     {
-        $this->id_etudiant = $id_etudiant;
+        $this->id_utilisateur = $id_etudiant;
     }
 
     public function getCodeNip(): int
@@ -55,12 +53,12 @@ class Etudiant extends Utilisateur
 
     public function getNom(): string
     {
-        return $this->nom;
+        return $this->nom_utilisateur;
     }
 
     public function setNom(string $nom): void
     {
-        $this->nom = $nom;
+        $this->nom_utilisateur = $nom;
     }
 
     public function getPrenom(): string
@@ -81,16 +79,6 @@ class Etudiant extends Utilisateur
     public function setParcours(string $parcours): void
     {
         $this->parcours = $parcours;
-    }
-
-    public function getGroupeTd(): string
-    {
-        return $this->groupe_td;
-    }
-
-    public function setGroupeTd(string $groupe_td): void
-    {
-        $this->groupe_td = $groupe_td;
     }
 
     public function getCursus(): string

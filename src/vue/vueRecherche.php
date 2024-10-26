@@ -13,8 +13,8 @@ use App\Scoleton\Modele\DataObject\Etudiant;
     <select name="idetudiant" id="etudiant-select" required>
         <option value="">--Choisissez une option--</option>
         <?php foreach ($etudiants as $etudiant): ?>
-            <option value="<?= $etudiant['etudid'] ?>">
-                <?= $etudiant['etudid']?>
+            <option value="<?= $etudiant['id_etudiant'] ?>">
+                <?= $etudiant['id_etudiant']?>
             </option>
         <?php endforeach; ?>
     </select>
