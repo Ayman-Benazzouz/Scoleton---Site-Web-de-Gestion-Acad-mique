@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 
-use App\Scoleton\Controleur\ControleurAdmin;
+use App\Scoleton\Controleur\ControleurAdministrateur;
 use App\Scoleton\Controleur\ControleurEtudiant;
 use App\Scoleton\Controleur\ControleurUtilisateur;
 
@@ -24,7 +24,7 @@ if (class_exists($nomDeClasseControleur)) {
     if ($controleur === 'admin') {
         $action = $_GET['action'] ?? 'afficherRecherche';
 
-        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdmin::class))) {
+        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdministrateur::class))) {
             $action = 'afficherErreur';
         }
 
@@ -32,9 +32,9 @@ if (class_exists($nomDeClasseControleur)) {
 
         if ($boolEtudiantID) {
             $etudiantID = $_GET['idetudiant'];
-            ControleurAdmin::$action($etudiantID);
+            ControleurAdministrateur::$action($etudiantID);
         } else {
-            ControleurAdmin::$action();
+            ControleurAdministrateur::$action();
         }
     } else if ($controleur === 'etudiant') {
         $action = $_GET['action'] ?? 'afficherNotes';
