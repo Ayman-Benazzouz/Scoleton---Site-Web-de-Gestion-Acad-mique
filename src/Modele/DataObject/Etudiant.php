@@ -5,17 +5,17 @@ class Etudiant extends Utilisateur
 {
     private int $code_nip;
     private string $civilite;
-    private string $prenom;
+    private string $prenom_etudiant;
     private string $parcours;
     private string $cursus;
     private string $bac;
 
-    public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $cursus, string $bac) {
-        $this->id_utilisateur = $id;
+    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $parcours, string $cursus, string $bac) {
+        $this->id_utilisateur = $id_etudiant;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
-        $this->nom_utilisateur = $nom;
-        $this->prenom = $prenom;
+        $this->nom_utilisateur = $nom_etudiant;
+        $this->prenom_etudiant = $prenom_etudiant;
         $this->parcours = $parcours;
         $this->cursus = $cursus;
         $this->bac = $bac;
@@ -56,19 +56,19 @@ class Etudiant extends Utilisateur
         return $this->nom_utilisateur;
     }
 
-    public function setNom(string $nom): void
+    public function setNom(string $nom_etudiant): void
     {
-        $this->nom_utilisateur = $nom;
+        $this->nom_utilisateur = $nom_etudiant;
     }
 
     public function getPrenom(): string
     {
-        return $this->prenom;
+        return $this->prenom_etudiant;
     }
 
-    public function setPrenom(string $prenom): void
+    public function setPrenom(string $prenom_etudiant): void
     {
-        $this->prenom = $prenom;
+        $this->prenom_etudiant = $prenom_etudiant;
     }
 
     public function getParcours(): string
