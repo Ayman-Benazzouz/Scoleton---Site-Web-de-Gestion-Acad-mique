@@ -5,10 +5,11 @@ class Enseignant extends Utilisateur
 {
     private string $prenom_enseignant;
 
-    public function __construct($id_enseignant, $nom_enseignant, $prenom_enseignant) {
+    public function __construct($id_enseignant, $nom_enseignant, $prenom_enseignant, $mdpHache) {
         $this->id_utilisateur = $id_enseignant;
         $this->nom_utilisateur = $nom_enseignant;
         $this->prenom_enseignant = $prenom_enseignant;
+        $this->mdpHache = $mdpHache;
     }
 
     public function getIdEnseignant() : int {
@@ -33,5 +34,13 @@ class Enseignant extends Utilisateur
 
     public function setPrenomEnseignant($prenom_enseignant) : void {
         $this->prenom_enseignant = $prenom_enseignant;
+    }
+
+    public function getMdpHache() : string {
+        return $this->mdpHache;
+    }
+
+    public function setMdpHache($mdpHache): void {
+        $this->mdpHache = $mdpHache;
     }
 }

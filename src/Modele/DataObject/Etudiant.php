@@ -10,12 +10,13 @@ class Etudiant extends Utilisateur
     private string $cursus;
     private string $bac;
 
-    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $parcours, string $cursus, string $bac) {
+    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $mdpHache, string $parcours, string $cursus, string $bac) {
         $this->id_utilisateur = $id_etudiant;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
         $this->nom_utilisateur = $nom_etudiant;
         $this->prenom_etudiant = $prenom_etudiant;
+        $this->mdpHache = $mdpHache;
         $this->parcours = $parcours;
         $this->cursus = $cursus;
         $this->bac = $bac;
@@ -69,6 +70,14 @@ class Etudiant extends Utilisateur
     public function setPrenom(string $prenom_etudiant): void
     {
         $this->prenom_etudiant = $prenom_etudiant;
+    }
+
+    public function getMdpHache() : string {
+        return $this->mdpHache;
+    }
+
+    public function setMdpHache($mdpHache): void {
+        $this->mdpHache = $mdpHache;
     }
 
     public function getParcours(): string
