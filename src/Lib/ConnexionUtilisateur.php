@@ -14,6 +14,7 @@ class ConnexionUtilisateur
     public static function connecter(string $loginUtilisateur): void
     {
         Session::getInstance()->enregistrer(self::$cleConnexion, $loginUtilisateur);
+
     }
 
     public static function estConnecte(): bool
@@ -42,7 +43,13 @@ class ConnexionUtilisateur
     }
 
     public static function estAdministrateur() : bool {
-        /** @var Utilisateur $utilisateur */
+        if (self::estConnecte()) {
+            /** @var Utilisateur $utilisateur */
+            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
+            if ($utilisateur->estAdmin()) {
+                return true;
+            }
+        }
         return false;
     }
 }
