@@ -109,4 +109,9 @@ class Etudiant extends Utilisateur
     {
         $this->bac = $bac;
     }
+
+    public function getControleur(): string
+    {
+        return "etudiant";
+    }
 }

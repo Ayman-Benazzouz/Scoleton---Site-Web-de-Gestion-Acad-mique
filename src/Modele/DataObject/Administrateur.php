@@ -37,4 +37,9 @@ class Administrateur extends Utilisateur
     public function estAdmin() : bool {
         return true;
     }
+
+    public function getControleur(): string
+    {
+        return "administrateur";
+    }
 }

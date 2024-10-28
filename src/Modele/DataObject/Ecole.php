@@ -32,4 +32,9 @@ class Ecole extends Utilisateur
     public function setMdpHache($mdpHache): void {
         $this->mdpHache = $mdpHache;
     }
+
+    public function getControleur(): string
+    {
+        return "ecole";
+    }
 }

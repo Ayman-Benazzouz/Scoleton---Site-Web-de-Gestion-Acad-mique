@@ -8,6 +8,8 @@ abstract class Utilisateur extends AbstractDataObject
     protected string $nom_utilisateur;
     protected string $mdpHache;
 
+    public abstract function getControleur(): string;
+
     public function estAdmin() : bool {
         return false;
     }
