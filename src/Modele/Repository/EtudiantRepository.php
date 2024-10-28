@@ -78,5 +78,4 @@ class EtudiantRepository extends AbstractRepository {
                 die("Erreur lors de la récupération des étudiants : " . $e->getMessage());
             }
         }
-
     }
