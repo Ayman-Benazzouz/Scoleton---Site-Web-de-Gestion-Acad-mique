@@ -11,16 +11,16 @@ use App\Scoleton\Modele\Repository\UtilisateurRepository;
 class ControleurUtilisateur
 {
     public static function connecter() : void {
-        $login = $_REQUEST['login'];
-        $mdp = $_REQUEST['mdp'];
-        if (isset($login) && isset($mdp)) {
+        $id = $_GET['login'];
+        $mdp = $_GET['mdp'];
+        if (isset($id) && isset($mdp)) {
             /** @var Utilisateur $utilisateur */
-            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($login);
-            if (isset($utilisateur) && MotDePasse::verifier($_REQUEST['mdp'], $utilisateur->getMdpHache())) {
-                ConnexionUtilisateur::connecter($login);
-                // MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
-                $loginURL = rawurlencode($login);
-                self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherDetail&login=$loginURL");
+            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
+            if (isset($utilisateur) && MotDePasse::verifier($_GET['mdp'], $utilisateur->getMdpHache())) {
+                ConnexionUtilisateur::connecter($id);
+                MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
+                $loginURL = rawurlencode($id);
+                self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
                 return;
             } else if (!isset($utilisateur)) {
                 MessageFlash::ajouter('warning', "Login inconnu");
@@ -30,7 +30,7 @@ class ControleurUtilisateur
         } else {
             MessageFlash::ajouter('danger', "Login et/ou mot de passe manquant");
         }
-        self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherFormulaireConnexion");
+        self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
     public static function afficherAccueil() {
