@@ -19,13 +19,14 @@ class EcoleRepository extends UtilisateurRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_ecole', 'nom_ecole'];
+        return ['id_ecole', 'nom_ecole', 'mdpHache'];
     }
 
     protected function construireDepuisTableauSQL(array $ecoleFormatTableau): Ecole
     {
         return new Ecole($ecoleFormatTableau['id_ecole'],
-            $ecoleFormatTableau['nom_ecole']
+            $ecoleFormatTableau['nom_ecole'],
+            $ecoleFormatTableau['mdpHache']
         );
     }
 
@@ -35,6 +36,7 @@ class EcoleRepository extends UtilisateurRepository
         return array(
             "id_ecoleTag" => $ecole->getIdEcole(),
             "nom_ecoleTag" => $ecole->getNomEcole(),
+            "mdpHacheTag" => $ecole->getMdpHache()
         );
     }
 }

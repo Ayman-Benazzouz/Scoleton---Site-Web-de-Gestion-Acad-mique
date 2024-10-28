@@ -20,13 +20,14 @@ class AdministrateurRepository extends UtilisateurRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_administrateur', 'nom_administrateur'];
+        return ['id_administrateur', 'nom_administrateur', 'mdpHache'];
     }
 
     protected function construireDepuisTableauSQL(array $administrateurFormatTableau): Administrateur
     {
         return new Administrateur($administrateurFormatTableau['id_administrateur'],
-            $administrateurFormatTableau['nom_administrateur']
+            $administrateurFormatTableau['nom_administrateur'],
+            $administrateurFormatTableau['mdpHache']
         );
     }
 
@@ -35,7 +36,8 @@ class AdministrateurRepository extends UtilisateurRepository
         /** @var Administrateur $administrateur */
         return array(
             'id_administrateurTag' => $administrateur->getIdAdministrateur(),
-            'nom_administrateurTag' => $administrateur->getNomAdministrateur()
+            'nom_administrateurTag' => $administrateur->getNomAdministrateur(),
+            'mdpHacheTag' => $administrateur->getMdpHache()
         );
     }
 }
