@@ -2,6 +2,7 @@
 
 namespace App\Scoleton\Controleur;
 use App\Scoleton\Lib\ConnexionUtilisateur;
+use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Utilisateur;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
@@ -48,6 +49,11 @@ class ControleurUtilisateur
         ]);
     }
 
+    public static function redirectionVersURL($url) : void {
+        header("Location: $url");
+        exit();
+    }
+
     public static function afficherErreur(string $messageErreur = "") : void
     {
         self::afficherVue('vueGenerale.php', [
@@ -59,6 +65,7 @@ class ControleurUtilisateur
 
     protected static function afficherVue(string $cheminVue, array $parametres = []) : void {
         extract($parametres); // Crée des variables à partir du tableau $parametres
+        $messagesFlash = MessageFlash::lireTousMessages();
         require_once __DIR__ . "/../vue/$cheminVue"; // Charge la vue
     }
 }
