@@ -23,32 +23,6 @@ class ControleurAdmin extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherListeCompetences() {
-        $competences = (new CompetenceRepository())->recuperer();
-        self::afficherVue('vueGenerale.php', [
-            'competences' => $competences,
-            'cheminCorpsVue' => 'competence/afficherListeCompetences.php'
-        ]);
-    }
-
-    public static function afficherListeRessourcesParCompetences() {
-        $idCompetence = $_GET['idCompetence'];
-        $ressources = (new CompetenceRepository())->getRessourcesParCompetence($idCompetence);
-        self::afficherVue('vueGenerale.php', [
-            'ressources' => $ressources,
-            'cheminCorpsVue' => 'competence/afficherDetailCompetence.php'
-        ]);
-    }
-
-    public static function afficherFormulaireMiseAJourCoeff() {
-        $idRessource = $_GET['idRessource'];
-        $coeff = (new RessourceRepository())->getCoefficientRessource($idRessource);
-        self::afficherVue('vueGenerale.php', [
-            'coeff' => $coeff,
-            'cheminCorpsVue' => 'ressource/formulaireMiseAJourCoeff.php'
-        ]);
-    }
-
     public static function mettreAJourCoeff(){
         $idRessource = $_GET['idRessource'];
         $nouveauCoeff = $_GET['coeff'];
@@ -59,5 +33,19 @@ class ControleurAdmin extends ControleurUtilisateur
             'cheminCorpsVue' => 'ressource/formulaireMiseAJourCoeff.php'
         ]);
     }
+
+    public static function afficherCoefficientRessources() {
+        $semestre = $_GET['semestre'];
+        $ressources = (new RessourceRepository())->getRessourcesParSemestre($semestre);
+        $competences = (new CompetenceRepository())->recuperer();
+
+        self::afficherVue('vueGenerale.php', [
+            'ressources' => $ressources,
+            'semestre' => $semestre,
+            'competences' => $competences,
+            'cheminCorpsVue' => 'competence/coefficientRessources.php'
+        ]);
+    }
+
 
 }

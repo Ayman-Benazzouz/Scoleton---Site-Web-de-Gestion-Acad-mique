@@ -17,6 +17,26 @@ $controleur = $_GET['controleur'] ?? 'utilisateur';
 // On récupère le nom de la classe du controleur
 $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($controleur);
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['action'] === 'mettreAJourCoeff') {
+    $ressourceRepository = new App\Scoleton\Modele\Repository\RessourceRepository();
+
+    $idRessources = $_POST['idRessources'];
+    $idCompetences = $_POST['idCompetences'];
+    $coefficients = $_POST['coefficients'];
+    $semestre = $_POST['semestre'];
+
+    foreach ($idRessources as $index => $idRessource) {
+        $idCompetence = $idCompetences[$index];
+        $coefficient = $coefficients[$index];
+
+        $ressourceRepository->mettreAJourCoeff($idRessource, $coefficient, $idCompetence);
+    }
+
+    header("Location: controleurFrontal.php?controleur=admin&action=afficherCoefficientRessources&semestre=" . $semestre);
+    exit;
+}
+
+
 if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
     if ($controleur === 'admin') {

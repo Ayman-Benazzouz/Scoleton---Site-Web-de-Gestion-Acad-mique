@@ -32,36 +32,13 @@ class CompetenceRepository extends AbstractRepository
         );
     }
 
-    protected function formatTableauSQL(AbstractDataObject $objet): array
+    protected function formatTableauSQL(AbstractDataObject $competence): array
     {
-        /** @var Competence $ressource */
+        /** @var Competence $competence */
         return array(
-            "id_competenceTag" => $ressource->getIdCompetence(),
-            "nomTag" => $ressource->getNom(),
+            "id_competenceTag" => $competence->getIdCompetence(),
+            "nomTag" => $competence->getNom(),
         );
-    }
-
-    public function getRessourcesParCompetence($idCompetence): ?array {
-        $sql = "SELECT * FROM Ressources WHERE id_ressource IN (SELECT id_ressource FROM CoeffsRessources WHERE id_competence = :id_competenceTag);";
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $values = [':id_competenceTag' => $idCompetence];
-
-        $pdoStatement->execute($values);
-
-        $resultSet = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
-        if (empty($resultSet)) {
-            return null;
-        }
-
-        $resources = [];
-        $ressourceRepository = new RessourceRepository();
-
-        foreach ($resultSet as $row) {
-            $ressources = $ressourceRepository->construireDepuisTableauSQL($row);
-            $resources[] = $ressources;
-        }
-
-        return $resources;
     }
 
 }

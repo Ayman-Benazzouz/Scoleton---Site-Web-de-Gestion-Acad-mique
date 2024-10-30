@@ -16,7 +16,7 @@
         <ul>
             <li><a href="controleurFrontal.php?action=afficherAccueil">Accueil</a></li>
             <li><a href="controleurFrontal.php?action=afficherRecherche">Recherche</a></li>
-            <li><a href="controleurFrontal.php?controleur=admin&action=afficherListeCompetences">Compétences</a></li>
+            <li><a href="controleurFrontal.php?controleur=admin&action=afficherCoefficientRessources&semestre=1">Coefficients</a></li>
             <li><a href="https://iut-montpellier-sete.edu.umontpellier.fr/">L'IUT</a></li>
             <li><a href="#">Contact</a></li>
         </ul>

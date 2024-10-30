@@ -42,16 +42,19 @@ class RessourceRepository extends AbstractRepository
         );
     }
 
-    public function getCoefficientRessource($idRessource) : int {
-
-        $sql = "SELECT coefficient FROM CoeffsRessources WHERE id_ressource = :id_ressourceTag";
+    public function getCoefficientRessource($idRessource, $idCompetence) : int {
+        $sql = "SELECT coefficient FROM CoeffsRessources WHERE id_ressource = :id_ressourceTag AND id_competence = :id_competenceTag";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $values = ['id_ressourceTag' => $idRessource];
+        $values = [
+            'id_ressourceTag' => $idRessource,
+            'id_competenceTag' => $idCompetence
+        ];
 
         $pdoStatement->execute($values);
 
         return $pdoStatement->fetchColumn();
     }
+
 
     public function mettreAJourCoeff($idRessource,$coefficient,$idCompetence){
         $sql = "UPDATE CoeffsRessources SET coefficient  = :coefficient WHERE id_ressource = :id_ressourceTag AND id_competence = :id_competenceTag";
@@ -66,8 +69,19 @@ class RessourceRepository extends AbstractRepository
 
     }
 
+    public function getRessourcesParSemestre($numSemestre): array {
+        $sql = "SELECT * FROM Ressources WHERE semestre = :semestreTag";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $values = ['semestreTag' => $numSemestre];
+        $pdoStatement->execute($values);
+        $resultat = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
 
+        $tableau = [];
+        foreach ($resultat as $ressourceFormatTableau) {
+            $tableau[] = $this->construireDepuisTableauSQL($ressourceFormatTableau);
+        }
 
-
+        return $tableau;
+    }
 
 }
