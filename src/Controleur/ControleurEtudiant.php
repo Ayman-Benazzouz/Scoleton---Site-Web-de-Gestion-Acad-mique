@@ -43,4 +43,6 @@ class ControleurEtudiant extends ControleurUtilisateur
             'etudiant' => $etudiant
         ]);
     }
+
+
 }

@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 use App\Scoleton\Controleur\ControleurAdmin;
 use App\Scoleton\Controleur\ControleurEtudiant;
 use App\Scoleton\Controleur\ControleurUtilisateur;
+use App\Scoleton\Controleur\ControleurEcole;
 
 
 // initialisation en activant l'affichage de débogage
@@ -48,7 +49,10 @@ if (class_exists($nomDeClasseControleur)) {
         } else {
             ControleurEtudiant::$action();
         }
-    } else {
+    } else if($controleur == 'ecole') {
+        ControleurEcole::$action();
+
+    }else {
         ControleurUtilisateur::$action();
     }
 } else {
