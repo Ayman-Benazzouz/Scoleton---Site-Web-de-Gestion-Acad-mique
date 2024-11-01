@@ -7,6 +7,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
  */
 
 $idetudiantURL = urldecode($etudiant->getIdEtudiant());
+$utilisateurRole = $utilisateurRole ?? "etudiant";
 ?>
 <div class="scrollable">
     <h1>Détail de l'Étudiant</h1>
@@ -41,7 +42,9 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
             <th>R1.10</th>
             <th>R1.11</th>
             <th>R1.12</th>
+            <?php if ($utilisateurRole !== 'ecole'): ?>
             <th>Code</th>
+            <?php endif; ?>
         </tr>
         </thead>
         <tbody>
@@ -75,6 +78,7 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
                 <td><?= htmlspecialchars(round($note['R1.10'], 2)) ?></td>
                 <td><?= htmlspecialchars(round($note['R1.11'], 2)) ?></td>
                 <td><?= htmlspecialchars(round($note['R1.12'], 2)) ?></td>
+                <?php if ($utilisateurRole !== 'ecole'): ?>
                 <td>
                     <!-- Bouton pour générer un code d'accès -->
                     <form action="controleurFrontal.php" method="get">
@@ -84,6 +88,7 @@ $idetudiantURL = urldecode($etudiant->getIdEtudiant());
                         <button type="submit">Générer Code Accès</button>
                     </form>
                 </td>
+                <?php endif; ?>
             </tr>
         <?php endforeach ?>
         </tbody>
