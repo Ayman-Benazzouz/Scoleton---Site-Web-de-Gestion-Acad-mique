@@ -74,6 +74,29 @@ class EtudiantRepository extends AbstractRepository
 
     }
 
+    public function recupererEtudiantParCodeAcces(string $codeAcces): array
+    {
+        $sql = 'SELECT id_etudiant FROM Etudiants WHERE codeAcces = :codeAccesTag';
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        if ($codeAcces == null) {
+            throw new \InvalidArgumentException("Le code d'accès ne peut pas être null.");
+        }
+
+        $values = [
+            "codeAccesTag" => $codeAcces
+        ];
+
+        try {
+            $pdoStatement->execute($values);
+            return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        } catch (\PDOException $e) {
+            die("Erreur lors de la récupération de l'id : " . $e->getMessage());
+        }
+
+    }
+
     public function recupererTousLesEtudiants(): array
     {
         $pdo = ConnexionBaseDeDonnees::getPdo();
