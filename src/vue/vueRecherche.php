@@ -13,11 +13,12 @@ use App\Scoleton\Modele\DataObject\Etudiant;
     <select name="idetudiant" id="etudiant-select" required>
         <option value="">--Choisissez une option--</option>
         <?php foreach ($etudiants as $etudiant): ?>
-            <option value="<?= $etudiant['id_etudiant'] ?>">
-                <?= $etudiant['id_etudiant']?>
+            <option value="<?= htmlspecialchars($etudiant['id_etudiant']) ?>">
+                <?= htmlspecialchars($etudiant['id_etudiant'] .':'. ' ' . $etudiant['nom'] . ' ' . $etudiant['prenom']) ?>
             </option>
         <?php endforeach; ?>
     </select>
 
     <button type="submit">Rechercher</button>
 </form>
+
