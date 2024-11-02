@@ -21,7 +21,7 @@ $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($control
 if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
 
-    if ($controleur === 'admin') {
+    if ($controleur === 'administrateur') {
         $action = $_GET['action'] ?? 'afficherRecherche';
 
         if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdministrateur::class))) {
