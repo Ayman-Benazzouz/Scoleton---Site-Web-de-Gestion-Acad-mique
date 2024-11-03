@@ -1,23 +1,22 @@
 <?php
 namespace App\Scoleton\Modele\DataObject;
 
-class Etudiant extends AbstractDataObject
+class Etudiant extends Utilisateur
 {
-    private int $id_etudiant;
     private int $code_nip;
     private string $civilite;
-    private string $nom;
-    private string $prenom;
+    private string $prenom_etudiant;
     private string $parcours;
     private string $cursus;
     private string $bac;
 
-    public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $cursus, string $bac) {
-        $this->id_etudiant = $id;
+    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $mdpHache, string $parcours, string $cursus, string $bac) {
+        $this->id_utilisateur = $id_etudiant;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
-        $this->nom = $nom;
-        $this->prenom = $prenom;
+        $this->nom_utilisateur = $nom_etudiant;
+        $this->prenom_etudiant = $prenom_etudiant;
+        $this->mdpHache = $mdpHache;
         $this->parcours = $parcours;
         $this->cursus = $cursus;
         $this->bac = $bac;
@@ -25,12 +24,12 @@ class Etudiant extends AbstractDataObject
 
     public function getIdEtudiant(): int
     {
-        return $this->id_etudiant;
+        return $this->id_utilisateur;
     }
 
     public function setIdEtudiant(int $id_etudiant): void
     {
-        $this->id_etudiant = $id_etudiant;
+        $this->id_utilisateur = $id_etudiant;
     }
 
     public function getCodeNip(): int
@@ -55,22 +54,30 @@ class Etudiant extends AbstractDataObject
 
     public function getNom(): string
     {
-        return $this->nom;
+        return $this->nom_utilisateur;
     }
 
-    public function setNom(string $nom): void
+    public function setNom(string $nom_etudiant): void
     {
-        $this->nom = $nom;
+        $this->nom_utilisateur = $nom_etudiant;
     }
 
     public function getPrenom(): string
     {
-        return $this->prenom;
+        return $this->prenom_etudiant;
     }
 
-    public function setPrenom(string $prenom): void
+    public function setPrenom(string $prenom_etudiant): void
     {
-        $this->prenom = $prenom;
+        $this->prenom_etudiant = $prenom_etudiant;
+    }
+
+    public function getMdpHache() : string {
+        return $this->mdpHache;
+    }
+
+    public function setMdpHache($mdpHache): void {
+        $this->mdpHache = $mdpHache;
     }
 
     public function getParcours(): string
@@ -101,5 +108,10 @@ class Etudiant extends AbstractDataObject
     public function setBac(string $bac): void
     {
         $this->bac = $bac;
+    }
+
+    public function getControleur(): string
+    {
+        return "etudiant";
     }
 }

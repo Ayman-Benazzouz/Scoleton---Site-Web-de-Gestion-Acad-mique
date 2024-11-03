@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 
-use App\Scoleton\Controleur\ControleurAdmin;
+use App\Scoleton\Controleur\ControleurAdministrateur;
 use App\Scoleton\Controleur\ControleurEtudiant;
 use App\Scoleton\Controleur\ControleurUtilisateur;
 
@@ -21,10 +21,10 @@ $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($control
 if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
 
-    if ($controleur === 'admin') {
+    if ($controleur === 'administrateur') {
         $action = $_GET['action'] ?? 'afficherRecherche';
 
-        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdmin::class))) {
+        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdministrateur::class))) {
             $action = 'afficherErreur';
         }
 
@@ -32,18 +32,18 @@ if (class_exists($nomDeClasseControleur)) {
 
         if ($boolEtudiantID) {
             $etudiantID = $_GET['idetudiant'];
-            ControleurAdmin::$action($etudiantID);
+            ControleurAdministrateur::$action($etudiantID);
         } else {
-            ControleurAdmin::$action();
+            ControleurAdministrateur::$action();
         }
     } else if ($controleur === 'etudiant') {
         $action = $_GET['action'] ?? 'afficherNotes';
         if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurEtudiant::class))) {
             $action = 'afficherErreur';
         }
-        $boolEtudiantID = isset($_GET['idetudiant']);
+        $boolEtudiantID = isset($_GET['id']);
         if ($boolEtudiantID) {
-            $etudiantID = $_GET['idetudiant'];
+            $etudiantID = $_GET['id'];
             ControleurEtudiant::$action($etudiantID);
         } else {
             ControleurEtudiant::$action();

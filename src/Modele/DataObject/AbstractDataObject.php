@@ -2,7 +2,8 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class AbstractDataObject
+abstract class AbstractDataObject
 {
-
+    private int $id_utilisateur;
+    private string $nom_utilisateur;
 }
