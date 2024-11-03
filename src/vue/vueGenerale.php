@@ -8,11 +8,11 @@
 </head>
 <body>
     <header>
-        <a class="logoUM" href="controleurFrontal.php?action=afficherAccueil">
-            <img src="../ressources/image/logoAutre/logoUM.png" alt="logoUM" class="logo">
-            Scoleton
-        </a>
         <nav>
+            <a class="logoUM" href="controleurFrontal.php?action=afficherAccueil">
+                <img src="../ressources/image/logoAutre/logoUM.png" alt="logoUM" class="logo">
+                Scoleton
+            </a>
             <ul>
                 <li><a href="controleurFrontal.php?action=afficherAccueil">Accueil</a></li>
                 <li><a href="controleurFrontal.php?action=afficherRecherche">Recherche</a></li>
@@ -20,7 +20,7 @@
                 <li><a href="#">Contact</a></li>
             </ul>
         </nav>
-        <div>
+        <div class="messages-flash">
             <?php
             /** @var string[][] $messagesFlash */
             foreach($messagesFlash as $type => $messagesFlashPourUnType) {
