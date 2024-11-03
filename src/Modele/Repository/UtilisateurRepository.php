@@ -7,7 +7,7 @@ use App\Scoleton\Modele\DataObject\AbstractDataObject;
 abstract class UtilisateurRepository extends AbstractRepository
 {
     public static function recupererUtilisateurParClePrimaire($id) : ?AbstractDataObject {
-        $sql = 'SELECT * FROM find_user_table(:idTag)';
+        $sql = 'SELECT find_user_table(:idTag)';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
         $values = [
@@ -15,9 +15,9 @@ abstract class UtilisateurRepository extends AbstractRepository
         ];
 
         $pdoStatement->execute($values);
-        $pdoStatement->fetchColumn();
+        $tableName = $pdoStatement->fetchColumn();
 
-        switch($pdoStatement) {
+        switch($tableName) {
             case 'Etudiants':
                 return (new EtudiantRepository())->recupererParClePrimaire($id);
             case 'Ecoles':
