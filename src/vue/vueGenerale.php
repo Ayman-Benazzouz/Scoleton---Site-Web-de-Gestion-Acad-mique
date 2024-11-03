@@ -15,6 +15,7 @@
             </a>
             <ul>
                 <li><a href="controleurFrontal.php?action=afficherAccueil">Accueil</a></li>
+                <li><a href="controleurFrontal.php?action=afficherConnexion">Connexion</a></li>
                 <li><a href="controleurFrontal.php?action=afficherRecherche">Recherche</a></li>
                 <li><a href="https://iut-montpellier-sete.edu.umontpellier.fr/">L'IUT</a></li>
                 <li><a href="#">Contact</a></li>

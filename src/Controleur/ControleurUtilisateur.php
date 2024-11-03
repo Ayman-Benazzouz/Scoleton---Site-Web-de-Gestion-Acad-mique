@@ -54,6 +54,13 @@ class ControleurUtilisateur
         exit();
     }
 
+    public static function afficherConnexion() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Connexion',
+            'cheminCorpsVue' => 'vueConnexion.php'
+        ]);
+    }
+
     public static function afficherErreur(string $messageErreur = "") : void
     {
         self::afficherVue('vueGenerale.php', [
