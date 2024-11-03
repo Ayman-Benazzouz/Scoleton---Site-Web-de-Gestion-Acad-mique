@@ -41,13 +41,10 @@ class EtudiantRepository extends AbstractRepository
         /** @var Etudiant $etudiant */
         return array(
             "id_etudiantTag" => $etudiant->getIdEtudiant(),
-            "code_nipTag" => $etudiant->getCodeNip(),
-            "civiliteTag" => $etudiant->getCivilite(),
-            "nomTag" => $etudiant->getNom(),
-            "prenomTag" => $etudiant->getPrenom(),
-            "parcoursTag" => $etudiant->getParcours(),
-            "cursusTag" => $etudiant->getCursus(),
-            "bacTag" => $etudiant->getBac(),
+            "nomEtudiantTag" => $etudiant->getNomEtudiant(),
+            "prenomEtudiantTag" => $etudiant->getPrenomEtudiant(),
+            "codenipTag" => $etudiant->getCodenip(),
+            "rangTag" => $etudiant->getRang(),
         );
     }
 
