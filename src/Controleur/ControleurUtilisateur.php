@@ -11,12 +11,12 @@ use App\Scoleton\Modele\Repository\UtilisateurRepository;
 class ControleurUtilisateur
 {
     public static function connecter() : void {
-        $id = $_GET['login'];
+        $id = $_GET['id'];
         $mdp = $_GET['mdp'];
         if (isset($id) && isset($mdp)) {
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
-            if (isset($utilisateur) && MotDePasse::verifier($_GET['mdp'], $utilisateur->getMdpHache())) {
+            if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
                 ConnexionUtilisateur::connecter($id);
                 MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
                 $loginURL = rawurlencode($id);
