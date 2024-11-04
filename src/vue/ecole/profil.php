@@ -29,7 +29,6 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
         <form action="/sae3a-base/web/controleurFrontal.php" method="get">
             <input type="hidden" name="controleur" value="ecole">
             <input type="hidden" name="action" value="envoyerMessage">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken) ?>">
 
             <div class="form-group required">
                 <label for="code_etudiant_message" class="control-label">Étudiant :</label>
@@ -55,3 +54,4 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
     </section>
 
 </main>
+
