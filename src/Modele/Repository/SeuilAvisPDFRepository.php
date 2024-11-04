@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Scoleton\Modele\Repository;
+
+use App\Scoleton\Modele\DataObject\AbstractDataObject;
+use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
+use PDO;
+
+class SeuilAvisPDFRepository extends AbstractRepository
+{
+
+    protected function getNomTable(): string
+    {
+        return 'SeuilsAvisPDF';
+    }
+
+    protected function getNomClePrimaire(): string
+    {
+        return 'id_Seuil';
+    }
+
+    protected function getNomsColonnes(): array
+    {
+        return [
+            'id_Seuil',
+            'id_Competence',
+            'poursuiteEtude',
+            'valeurSeuil'
+        ];
+    }
+
+    protected function construireDepuisTableauSQL(array $seuilTableau): AbstractDataObject
+    {
+        return new SeuilAvisPDF(
+            $seuilTableau['id_Seuil'],
+            $seuilTableau['id_Competence'],
+            $seuilTableau['poursuiteEtude'],
+            $seuilTableau['valeurSeuil']
+        );
+    }
+
+    protected function formatTableauSQL(AbstractDataObject $seuil): array
+    {
+        /** @var SeuilAvisPDF $seuil */
+        return array(
+            $seuil->getIdSeuil(),
+            $seuil->getIdCompetence(),
+            $seuil->getPoursuiteEtude(),
+            $seuil->getValeurSeuil()
+        );
+    }
+
+    public function getSeuilParPoursuiteEtude($idPoursuiteEtude, $idCompetence): int {
+        $sql = "SELECT valeurSeuil FROM SeuilsAvisPDF WHERE nomPoursuite = :idPoursuiteEtude AND id_Competence = :idCompetence";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $values = ['idPoursuiteEtude' => $idPoursuiteEtude, 'idCompetence' => $idCompetence];
+        $pdoStatement->execute($values);
+
+        $resultat = $pdoStatement->fetchColumn();
+
+        return $resultat !== false ? (int)$resultat : 0;
+    }
+
+
+    public function mettreAJourSeuil(string $poursuiteEtude, int $idCompetence, float $valeurSeuil): void {
+        $sql = "UPDATE SeuilsAvisPDF SET valeurSeuil = :valeurSeuil 
+            WHERE nomPoursuite = :nomPoursuite AND id_Competence = :idCompetence";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $values = [
+            'valeurSeuil' => $valeurSeuil,
+            'nomPoursuite' => $poursuiteEtude,
+            'idCompetence' => $idCompetence
+        ];
+        $pdoStatement->execute($values);
+    }
+
+
+    public function getPoursuiteEtudes(): array {
+        $sql = "SELECT DISTINCT nomPoursuite FROM SeuilsAvisPDF";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
+        return $pdoStatement->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+
+}
