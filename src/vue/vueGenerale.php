@@ -8,18 +8,35 @@
 </head>
 <body>
     <header>
-        <a class="logoUM" href="controleurFrontal.php?action=afficherAccueil">
-            <img src="../ressources/image/logoAutre/logoUM.png" alt="logoUM" class="logo">
-            Scoleton
-        </a>
         <nav>
+            <a class="logoUM" href="controleurFrontal.php?action=afficherAccueil">
+                <img src="../ressources/image/logoAutre/logoUM.png" alt="logoUM" class="logo">
+                Scoleton
+            </a>
             <ul>
                 <li><a href="controleurFrontal.php?action=afficherAccueil">Accueil</a></li>
+                <li><a href="controleurFrontal.php?action=afficherConnexion">Connexion</a></li>
                 <li><a href="controleurFrontal.php?action=afficherRecherche">Recherche</a></li>
                 <li><a href="https://iut-montpellier-sete.edu.umontpellier.fr/">L'IUT</a></li>
                 <li><a href="#">Contact</a></li>
             </ul>
         </nav>
+        <div class="messages-flash">
+            <?php
+            /** @var string[][] $messagesFlash */
+            foreach($messagesFlash as $type => $messagesFlashPourUnType) {
+                // $type est l'une des valeurs suivantes : "success", "info", "warning", "danger"
+                // $messagesFlashPourUnType est la liste des messages flash d'un type
+                foreach ($messagesFlashPourUnType as $messageFlash) {
+                    echo <<< HTML
+            <div class="alert alert-$type">
+               $messageFlash
+            </div>
+            HTML;
+                }
+            }
+            ?>
+        </div>
     </header>
     <main>
         <?php

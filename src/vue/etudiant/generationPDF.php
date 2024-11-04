@@ -19,8 +19,8 @@ $pdf = new FPDF();
 $pdf->SetTitle(mb_convert_encoding("Avis poursuite d'étude", 'ISO-8859-1', 'UTF-8'));
 $pdf->AddPage();
 
-$pdf->Image('http://localhost/SAE3A/ressources/image/logoAutre/imagePDF1.png', 5, 5, 60);
-$pdf->Image('http://localhost/SAE3A/ressources/image/logoAutre/imagePDF2.png', 150, 2, 60);
+$pdf->Image('ressources/image/logoAutre/imagePDF1.png', 5, 5, 60);
+$pdf->Image('ressources/image/logoAutre/imagePDF2.png', 150, 2, 60);
 
 $pdf->SetFont('Arial', 'B', 15);
 $pdf->Ln(20);

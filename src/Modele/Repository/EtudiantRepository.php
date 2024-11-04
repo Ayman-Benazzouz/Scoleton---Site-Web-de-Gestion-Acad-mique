@@ -20,7 +20,7 @@ class EtudiantRepository extends AbstractRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'parcours', 'cursus', 'bac'];
+        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'mdpHache', 'parcours', 'cursus', 'bac'];
     }
 
     protected function construireDepuisTableauSQL(array $etudiantFormatTableau): Etudiant
@@ -30,6 +30,7 @@ class EtudiantRepository extends AbstractRepository
             $etudiantFormatTableau['civilite'],
             $etudiantFormatTableau['nom'],
             $etudiantFormatTableau['prenom'],
+            $etudiantFormatTableau['mdpHache'],
             $etudiantFormatTableau['parcours'],
             $etudiantFormatTableau['cursus'],
             $etudiantFormatTableau['bac'],
@@ -45,6 +46,7 @@ class EtudiantRepository extends AbstractRepository
             "civiliteTag" => $etudiant->getCivilite(),
             "nomTag" => $etudiant->getNom(),
             "prenomTag" => $etudiant->getPrenom(),
+            "mdpHacheTag" => $etudiant->getMdpHache(),
             "parcoursTag" => $etudiant->getParcours(),
             "cursusTag" => $etudiant->getCursus(),
             "bacTag" => $etudiant->getBac(),

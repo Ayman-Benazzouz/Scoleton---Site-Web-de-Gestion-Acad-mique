@@ -13,17 +13,17 @@
     <div class="form-container">
         <form class="form" method="get" action="../web/controleurFrontal.php">
             <input type="hidden" name="controleur" value="etudiant">
-            <input type="hidden" name="action" value="afficherProfil">
+            <input type="hidden" name="action" value="connecter">
 
             <div class="form-group required">
                 <label for="etudiantid" class="control-label">ID Etudiant</label>
-                <input type="text" id="etudiantid" name="idetudiant" class="form-control" required placeholder="Votre ID etudiant">
+                <input type="text" id="etudiantid" name="id" class="form-control" placeholder="Votre ID etudiant" required>
             </div>
 
-            <!--<div class="form-group required">
+            <div class="form-group required">
                 <label for="password" class="control-label">Mot de passe</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="Votre mot de passe">
-            </div>-->
+                <input type="password" id="password" name="mdp" class="form-control" placeholder="Votre mot de passe">
+            </div>
 
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" value="Connexion">

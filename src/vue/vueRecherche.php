@@ -6,7 +6,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
  */
 ?>
 <form action="controleurFrontal.php" method="get">
-    <input type="hidden" name="controleur" value="admin">
+    <input type="hidden" name="controleur" value="administrateur">
     <input type="hidden" name="action" value="afficherProfilEtudiant">
 
     <label for="etudiant-select">Choisissez un étudiant:</label>
