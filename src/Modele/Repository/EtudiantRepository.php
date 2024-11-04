@@ -32,7 +32,7 @@ class EtudiantRepository extends AbstractRepository
             $etudiantFormatTableau['prenom'],
             $etudiantFormatTableau['parcours'],
             $etudiantFormatTableau['cursus'],
-            $etudiantFormatTableau['bac']
+            $etudiantFormatTableau['bac'],
         );
     }
 
@@ -96,6 +96,32 @@ class EtudiantRepository extends AbstractRepository
         }
 
     }
+
+
+    public function recupererAdresseEmailParId(int $idEtudiant): array
+    {
+        $sql = 'SELECT adresseMail FROM Etudiants WHERE id_etudiant = :idEtudiant';
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        if ($idEtudiant <= 0) {
+            throw new \InvalidArgumentException("L'ID de l'étudiant doit être valide.");
+        }
+
+        $values = [
+            "idEtudiant" => $idEtudiant
+        ];
+
+        try {
+            $pdoStatement->execute($values);
+            return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+
+
+        } catch (\PDOException $e) {
+            die("Erreur lors de la récupération de l'adresse email : " . $e->getMessage());
+        }
+    }
+
 
     public function recupererTousLesEtudiants(): array
     {
