@@ -12,6 +12,7 @@ class Etudiant extends AbstractDataObject
     private string $cursus;
     private string $bac;
 
+
     public function __construct(int $id, int $codenip, string $civilite, string $nom, string $prenom, string $parcours, string $cursus, string $bac) {
         $this->id_etudiant = $id;
         $this->code_nip = $codenip;
