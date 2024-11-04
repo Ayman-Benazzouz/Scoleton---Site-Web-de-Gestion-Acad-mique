@@ -7,7 +7,6 @@ use App\Scoleton\Modele\Repository\SeuilAvisPDFRepository;
 
 $thresholdsByPoursuite = [];
 
-// Récupérer les seuils pour chaque poursuite et compétence
 foreach ($poursuitesEtudes as $poursuite) {
     foreach ($competences as $competence) {
         $valeurSeuil = (new SeuilAvisPDFRepository())->getSeuilParPoursuiteEtude($poursuite, $competence->getIdCompetence());
