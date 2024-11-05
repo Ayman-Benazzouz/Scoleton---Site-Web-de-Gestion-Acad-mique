@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 
 use App\Scoleton\Controleur\ControleurAdministrateur;
+use App\Scoleton\Controleur\ControleurEcole;
 use App\Scoleton\Controleur\ControleurEtudiant;
 use App\Scoleton\Controleur\ControleurUtilisateur;
 
@@ -92,6 +93,8 @@ if (class_exists($nomDeClasseControleur)) {
         } else {
             ControleurEtudiant::$action();
         }
+    } else if ($controleur === 'ecole') {
+        ControleurEcole::$action();
     } else {
         ControleurUtilisateur::$action();
     }

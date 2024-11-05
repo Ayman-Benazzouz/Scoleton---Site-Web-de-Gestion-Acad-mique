@@ -27,7 +27,7 @@
         </form>
 
         <div>
-            <a href="/sae3a-base/src/vue/ecole/formulaireCreation.php" class="btn btn-secondary">Créer un compte</a>
+            <a href="controleurFrontal.php?action=afficherFormulaireCreation&controleur=ecole" class="btn btn-secondary">Créer un compte</a>
         </div>
     </div>
 </div>
