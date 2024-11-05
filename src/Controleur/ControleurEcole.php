@@ -31,12 +31,6 @@ class ControleurEcole extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherFormulaireCreation() {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Creation',
-            'cheminCorpsVue' => 'ecole/formulaireCreation.php'
-        ]);
-    }
 
     public static function afficherNotesEtudiant()
     {
