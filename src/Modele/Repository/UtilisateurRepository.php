@@ -7,6 +7,10 @@ use App\Scoleton\Modele\DataObject\AbstractDataObject;
 abstract class UtilisateurRepository extends AbstractRepository
 {
     public static function recupererUtilisateurParClePrimaire($id) : ?AbstractDataObject {
+        if(!is_numeric($id)){
+           $id = self::recupererIdParNom($id);
+           echo $id;
+        }
         $sql = 'SELECT find_user_table(:idTag)';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
@@ -30,4 +34,24 @@ abstract class UtilisateurRepository extends AbstractRepository
                 return null;
         }
     }
+
+    public static function recupererIdParNom(string $nomEcole): ?int {
+
+        $sql = 'SELECT id_ecole FROM Ecoles WHERE nom_ecole = :nomEcole';
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+
+        $values = [
+            "nomEcole" => $nomEcole
+        ];
+
+
+        $pdoStatement->execute($values);
+
+
+        return $pdoStatement->fetchColumn() ?: null;
+    }
+
+
+
 }
