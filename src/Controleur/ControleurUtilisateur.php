@@ -34,8 +34,6 @@ class ControleurUtilisateur
     }
 
 
-
-
     public static function creerDepuisFormulaire() : void
     {
 
@@ -47,55 +45,30 @@ class ControleurUtilisateur
             if($_GET['mdp'] != $_GET['mdp2']){
                 self::afficherErreur("Mots de passe distincts");
             } else {
-                try {
-
-                    if (!class_exists($classeCibleTest)) {
-                        throw new \Exception("Classe cible $classeCible inexistante.");
-                    }
-
 
                     $donneesFormulaire = $_GET;
-
                     $controleurClass = 'App\Scoleton\Controleur\\' . 'Controleur' . $classeCible;
-                    echo $controleurClass;
 
                     if (method_exists($controleurClass, 'construireDepuisFormulaire')) {
                         $objet = $controleurClass::construireDepuisFormulaire($donneesFormulaire);
-                    } else {
-                        throw new \Exception("La méthode construireDepuisFormulaire n'existe pas pour $classeCible.");
                     }
-
 
                     $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
                     if (class_exists($repositoryClass)) {
                         $repository = new $repositoryClass();
                         $repository->ajouter($objet);
-                    } else {
-                        throw new \Exception("Le repository $repositoryClass n'existe pas.");
                     }
-
-
-                    echo "<h1>Création réussie pour : $objet</h1>";
+                     MessageFlash::ajouter('success', "Le compte a bien été créé");
                     self::afficherVue('vueGenerale.php', [
                         'objet' => $objet,
                         'titre' => 'Création réussie',
-                        'cheminCorpsVue' => 'vueConfirmationCreation.php'
+                        'cheminCorpsVue' => 'vueAccueil.php'
                     ]);
-
-                } catch (\Exception $e) {
-                    self::afficherErreur("Erreur lors de la création : " . $e->getMessage());
-                }
             }
         } else {
             self::afficherErreur("Données manquantes pour créer l'objet ou classe cible non spécifiée.");
         }
     }
-
-
-
-
-
-
 
 
     public static function afficherAccueil() {
