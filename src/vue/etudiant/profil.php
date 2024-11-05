@@ -94,6 +94,6 @@ $utilisateurRole = $utilisateurRole ?? "etudiant";
         </tbody>
     </table>
     <div class="buttons-container">
-        <a href="http://localhost/SAE3A/web/controleurFrontal.php?controleur=etudiant&action=creerAvisPDF&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">Générer PDF Avis Poursuite D'Etude</a>
+        <a href="controleurFrontal.php?controleur=etudiant&action=creerAvisPDF&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">Générer PDF Avis Poursuite D'Etude</a>
     </div>
 </div>
