@@ -4,11 +4,12 @@
 
 Suivez les étapes ci-dessous pour installer et déployer le site sur le conteneur `serveurWebIUT`.
 
-1. **Cloner le dépôt :**
+1. **Cloner le dépôt dans votre dossier public_html :**
    ```bash
    git clone https://gitlabinfo.iutmontp.univ-montp2.fr/sae3a/projets/benazzouza-dupinn-marzewskia-perlesa/sae3a-base.git
-   cd sae3a-base
    ```
+
+S
 
 2. **Configuration de la base de données** : Renseigner un login et un mot de passe enfin d'accéder a la base de données.
 
@@ -16,15 +17,19 @@ Suivez les étapes ci-dessous pour installer et déployer le site sur le contene
 
 ## URL de déploiement
 
-Le site est déployé à l'URL suivant sur webinfo : http://test
+Le site est déployé à l'URL suivant sur webinfo : https://webinfo.iutmontp.univ-montp2.fr/~dupinn/sae3a-base/web/controleurFrontal.php
 
 ## Fonctionnalités principales
 
 Le site web inclut les fonctionnalités suivantes pour les utilisateurs :
 
 1. **Recherche d'étudiant et visualisation de leur dossier** : Un menu de recherche réservé aux enseignants et aux administrateurs qui liste tout les étudiants et qui permet d'avoir accès à leurs dossiers
-2. **Système de création et de connexion pour tous les utilisateurs** : Un menu qui permet à chaque utilisateur de pouvoir se connecter à son compte ou de pouvoir en créer un.
+2. **Système de création et de connexion pour les écoles** : Un menu qui permet aux écoles de pouvoir se connecter à leur compte ou de pouvoir en créer un.
 3. **Code d'accès pour le partage de résultats** : Les écoles peuvent demander un code d'accès sécurisé afin de pouvoir consulter les résultats de l'étudiant de manière confidentielle.
 4. **Génération de PDF pour les avis de poursuite d’études** : Un fichier PDF récapitulatif des avis pour la poursuite d’études peut être généré à partir du dossier de chaque étudiant.
 5. **Définition des seuils pour les avis automatiques** : Permet aux administrateurs de mettre à jour les seuils pour les poursuites d'études afin que les avis automatiques reflètent mieux les réalités académiques.
 6. **Définition des coefficients pour le calcul des notes** : Permet aux administrateurs de définir les coefficients pour chaque matière et calculer les moyennes des étudiants en fonction de ces coefficients afin d'évaluer leurs performances
+
+## Compléments
+
+Certaines fonctionnalités du site ne marche pas lorsque déployer sur webinfo pour des raisons inconnus. Mais ces fonctionnalités devraient marcher en local.
