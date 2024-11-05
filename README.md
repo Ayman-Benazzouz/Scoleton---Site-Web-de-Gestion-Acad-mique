@@ -1,3 +1,28 @@
-# sae3a-base
+# Scoleton - Site Web de Gestion Académique
 
-Dépôt de base de votre SAE3A.
+## Installation
+
+Suivez les étapes ci-dessous pour installer et déployer le site sur le conteneur `serveurWebIUT`.
+
+1. **Cloner le dépôt :**
+   ```bash
+   git clone https://gitlabinfo.iutmontp.univ-montp2.fr/sae3a/projets/benazzouza-dupinn-marzewskia-perlesa/sae3a-base.git
+   cd sae3a-base
+   ```
+
+2. **Configuration de la base de données** : Renseigner un login et un mot de passe enfin d'accéder a la base de données.
+
+3. **Configuration du site** : Spécifiez l’URL absolue qui sera assignée au site une fois déployé sur le serveur.
+
+## URL de déploiement
+
+Le site est déployé à l'URL suivant sur webinfo : http://test
+
+## Fonctionnalités principales
+
+Le site web inclut les fonctionnalités suivantes pour les utilisateurs :
+
+1. **Recherche d'étudiant et visualisation de leur dossier** : Un menu de recherche réservé aux enseignants et aux administrateurs qui liste tout les étudiants et qui permet d'avoir accès à leurs dossiers
+2. **Système de création et de connexion pour tous les utilisateurs** : Un menu qui permet à chaque utilisateur de pouvoir se connecter à son compte ou de pouvoir en créer un.
+3. **Code d'accès pour le partage de résultats** : Les écoles peuvent demander un code d'accès sécurisé afin de pouvoir consulter les résultats de l'étudiant de manière confidentielle.
+4. **Génération de PDF pour les avis de poursuite d’études** : Un fichier PDF récapitulatif des avis pour la poursuite d’études peut être généré à partir du dossier de chaque étudiant.

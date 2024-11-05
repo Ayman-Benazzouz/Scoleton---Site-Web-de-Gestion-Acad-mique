@@ -4,7 +4,7 @@ namespace App\Scoleton\Controleur;
 require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 
 use App\Scoleton\Modele\Repository\EtudiantRepository;
-class ControleurAdmin extends ControleurUtilisateur
+class ControleurAdministrateur extends ControleurUtilisateur
 {
     public static function afficherConnexion() {
         self::afficherVue('vueGenerale.php', [
