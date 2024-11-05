@@ -1,6 +1,8 @@
 <?php
 namespace App\Scoleton\Controleur;
 
+use App\Scoleton\Lib\MotDePasse;
+use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 
 class ControleurEtudiant extends ControleurUtilisateur
@@ -44,5 +46,16 @@ class ControleurEtudiant extends ControleurUtilisateur
         ]);
     }
 
+    public static function afficherFormulaireCreation() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Creation',
+            'cheminCorpsVue' => 'etudiant/formulaireCreation.php'
+        ]);
+    }
 
+    public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Etudiant {
+        $mdp = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
+        $id_etudiant = $tableauDonneesFormulaire['id'] ?? null;
+        return new Etudiant($id_etudiant, $tableauDonneesFormulaire['codenip'], 'M.', $tableauDonneesFormulaire['nom'], $tableauDonneesFormulaire['prenom'], $mdp, $tableauDonneesFormulaire['parcours'], $tableauDonneesFormulaire['cursus'], $tableauDonneesFormulaire['bac']);
+    }
 }

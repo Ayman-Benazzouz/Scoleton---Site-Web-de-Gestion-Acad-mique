@@ -29,5 +29,9 @@
                 <input type="submit" class="btn btn-primary" value="Connexion">
             </div>
         </form>
+
+        <div>
+            <a href="controleurFrontal.php?action=afficherFormulaireCreation&controleur=etudiant" class="btn btn-secondary">Créer un compte</a>
+        </div>
     </div>
 </div>
