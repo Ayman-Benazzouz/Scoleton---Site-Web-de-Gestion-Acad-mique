@@ -32,4 +32,6 @@ Le site web inclut les fonctionnalités suivantes pour les utilisateurs :
 
 ## Compléments
 
+Login d'une école : IUTPezenas 1234
+
 Certaines fonctionnalités du site ne marche pas lorsque déployer sur webinfo pour des raisons inconnus. Mais ces fonctionnalités devraient marcher en local.
