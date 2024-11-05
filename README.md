@@ -9,7 +9,7 @@ Suivez les étapes ci-dessous pour installer et déployer le site sur le contene
    git clone https://gitlabinfo.iutmontp.univ-montp2.fr/sae3a/projets/benazzouza-dupinn-marzewskia-perlesa/sae3a-base.git
    ```
 
-S
+Dans le dossier src/Configuration faire les modifications suivantes (si nécessaire) :
 
 2. **Configuration de la base de données** : Renseigner un login et un mot de passe enfin d'accéder a la base de données.
 
