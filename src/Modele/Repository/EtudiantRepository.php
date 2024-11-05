@@ -188,4 +188,28 @@ class EtudiantRepository extends AbstractRepository
             die("Erreur lors de la génération du code d'accès : " . $e->getMessage());
         }
     }
+
+    public function recupererEtudiantParCodeAcces(string $codeAcces): ?Etudiant
+    {
+        $sql = "SELECT * FROM Etudiants WHERE codeAcces = :code_acces_tag";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        $values = [
+            "code_acces_tag" => $codeAcces
+        ];
+
+        try {
+            $pdoStatement->execute($values);
+            $etudiantData = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+            if ($etudiantData) {
+                return $this->construireDepuisTableauSQL($etudiantData);
+            } else {
+                return null;
+            }
+        } catch (\PDOException $e) {
+            throw new \RuntimeException("Erreur lors de la récupération de l'étudiant par code d'accès : " . $e->getMessage());
+        }
+    }
+
 }

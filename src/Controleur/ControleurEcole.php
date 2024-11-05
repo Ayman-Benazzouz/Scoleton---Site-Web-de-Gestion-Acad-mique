@@ -38,25 +38,36 @@ class ControleurEcole extends ControleurUtilisateur
 
         if ($codeAcces == null) {
             ControleurUtilisateur::afficherErreur("Veuillez mettre le code d'accès dans le champ dédié. Merci.");
+            return;
         }
-        $idetudiantArray = (new EtudiantRepository())->recupererEtudiantParCodeAcces($codeAcces);
-        $idetudiant = $idetudiantArray[0]['id_etudiant'];
-        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
-        $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idetudiant);
-        $role = 'ecole';
-        if ($notes) {
-            self::afficherVue('vueGenerale.php', [
-                'utilisateurRole' => $role,
-                'titre' => 'Profil',
-                'cheminCorpsVue' => 'etudiant/profil.php',
-                'notes' => $notes,
-                'etudiant' => $etudiant
-            ]);
-        } else {
-            ControleurUtilisateur::afficherErreur("Code d'accès invalide ou notes non disponibles.");
-        }
-    }
 
+        $etudiantRepository = new EtudiantRepository();
+        $etudiant = $etudiantRepository->recupererEtudiantParCodeAcces($codeAcces);
+
+        if (!$etudiant) {
+            ControleurUtilisateur::afficherErreur("Code d'accès invalide ou étudiant non trouvé.");
+            return;
+        }
+
+        $idetudiant = $etudiant->getIdEtudiant();
+        $notesCompetences = [];
+        for ($semestre = 1; $semestre <= 4; $semestre++) {
+            $notesCompetences[$semestre] = $etudiantRepository->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
+        }
+
+        $notesRessources = $etudiantRepository->recupererNotesRessourcesParEtudiant($idetudiant);
+        $coeffsRessources = $etudiantRepository->recupererCoeffsRessourcesParEtudiant($idetudiant);
+
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Profil',
+            'cheminCorpsVue' => 'etudiant/profils.php',
+            'notesCompetences' => [$idetudiant => $notesCompetences],
+            'notesRessources' => [$idetudiant => $notesRessources],
+            'coeffsRessources' => [$idetudiant => $coeffsRessources],
+            'etudiants' => [$etudiant],
+            'utilisateurRole' => 'ecole'
+        ]);
+    }
 
     public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Ecole {
         $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
