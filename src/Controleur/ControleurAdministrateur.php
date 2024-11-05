@@ -9,13 +9,11 @@ use App\Scoleton\Modele\Repository\RessourceRepository;
 use App\Scoleton\Modele\Repository\SeuilAvisPDFRepository;
 
 class ControleurAdministrateur extends ControleurUtilisateur
-
-
 {
     public static function afficherConnexion() {
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Connexion',
-            'cheminCorpsVue' => 'admin/connexion.php'
+            'cheminCorpsVue' => 'administrateur/connexion.php'
         ]);
     }
 
@@ -62,7 +60,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
             'ressources' => $ressources,
             'semestre' => $semestre,
             'competences' => $competences,
-            'cheminCorpsVue' => 'admin/coefficientRessources.php'
+            'cheminCorpsVue' => 'administrateur/coefficientRessources.php'
         ]);
     }
 
@@ -76,7 +74,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
         self::afficherVue('vueGenerale.php', [
             'poursuitesEtudes' => $poursuitesEtudes,
             'competences' => $competences,
-            'cheminCorpsVue' => 'admin/formulaireMiseAJourSeuil.php'
+            'cheminCorpsVue' => 'administrateur/formulaireMiseAJourSeuil.php'
         ]);
     }
 

@@ -16,7 +16,7 @@ foreach ($poursuitesEtudes as $poursuite) {
 
 echo '<div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">';
 echo '<form method="POST" action="controleurFrontal.php">';
-echo '<input type="hidden" name="controleur" value="admin">';
+echo '<input type="hidden" name="controleur" value="administrateur">';
 echo '<input type="hidden" name="action" value="mettreAJourSeuil">';
 
 echo '<table style="border-collapse: collapse; width: 100%;">';

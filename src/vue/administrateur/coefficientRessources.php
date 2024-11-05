@@ -10,7 +10,7 @@ use App\Scoleton\Modele\Repository\RessourceRepository;
 $semestres = [1, 2, 3, 4];
 echo '<div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">';
 echo '<form method="GET" action="controleurFrontal.php">';
-echo '<input type="hidden" name="controleur" value="admin">';
+echo '<input type="hidden" name="controleur" value="administrateur">';
 echo '<input type="hidden" name="action" value="afficherCoefficientRessources">';
 
 echo '<label for="semestre">Choisir Semestre:</label>';
@@ -23,7 +23,7 @@ echo '</select>';
 echo '</form>';
 
 echo '<form method="POST" action="controleurFrontal.php">';
-echo '<input type="hidden" name="controleur" value="admin">';
+echo '<input type="hidden" name="controleur" value="administrateur">';
 echo '<input type="hidden" name="action" value="mettreAJourCoeff">';
 echo '<input type="hidden" name="semestre" value="' . htmlspecialchars($semestre) . '">';
 

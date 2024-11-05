@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 
-use App\Scoleton\Controleur\ControleurAdmin;
+use App\Scoleton\Controleur\ControleurAdministrateur;
 use App\Scoleton\Controleur\ControleurEtudiant;
 use App\Scoleton\Controleur\ControleurUtilisateur;
 
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        header("Location: controleurFrontal.php?controleur=admin&action=afficherCoefficientRessources&semestre=" . htmlspecialchars($semestre));
+        header("Location: controleurFrontal.php?controleur=administrateur&action=afficherCoefficientRessources&semestre=" . htmlspecialchars($semestre));
         exit;
     }
 
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        header("Location: controleurFrontal.php?controleur=admin&action=afficherFormulaireSeuils");
+        header("Location: controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
         exit;
     }
 }
@@ -66,19 +66,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
 
-    if ($controleur === 'admin') {
+    if ($controleur === 'administrateur') {
         $action = $_POST['action'] ?? $_GET['action'] ?? 'afficherRecherche';
 
-        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdmin::class))) {
+        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdministrateur::class))) {
             $action = 'afficherErreur';
         }
 
         $etudiantsSelectionnes = $_GET['etudiants_selectionnes'] ?? []; // a changer peut etre (get ou post)
 
         if ($action === 'afficherProfilsEtudiants' && !empty($etudiantsSelectionnes)) {
-            ControleurAdmin::afficherProfilsEtudiants($etudiantsSelectionnes);
+            ControleurAdministrateur::afficherProfilsEtudiants($etudiantsSelectionnes);
         } else {
-            ControleurAdmin::$action();
+            ControleurAdministrateur::$action();
         }
     } else if ($controleur === 'etudiant') {
         $action = $_GET['action'] ?? 'afficherNotes';
