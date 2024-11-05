@@ -9,6 +9,8 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 /*---------------------------------------------*/
 use App\Scoleton\Modele\Repository\EtudiantRepository;
+use App\Scoleton\Lib\MotDePasse;
+use App\Scoleton\Modele\DataObject\Ecole;
 
 
 class ControleurEcole extends ControleurUtilisateur
@@ -55,6 +57,14 @@ class ControleurEcole extends ControleurUtilisateur
             ControleurUtilisateur::afficherErreur("Code d'accès invalide ou notes non disponibles.");
         }
     }
+
+
+    public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Ecole {
+        $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
+        $id_ecole = $tableauDonneesFormulaire['login'] ?? null;
+        return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser);
+    }
+
 
 
 
@@ -118,7 +128,6 @@ class ControleurEcole extends ControleurUtilisateur
             self::afficherErreur("Erreur : Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
         }
     }
-
 
 
 
