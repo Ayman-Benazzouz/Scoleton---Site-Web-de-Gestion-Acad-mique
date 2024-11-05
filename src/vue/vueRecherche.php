@@ -28,7 +28,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
 </style>
 
 <form id="formulaireSelectionEtudiants" method="get" action="../web/controleurFrontal.php" style="width: 100%;">
-    <input type="hidden" name="controleur" value="admin">
+    <input type="hidden" name="controleur" value="administrateur">
     <input type="hidden" name="action" value="afficherProfilsEtudiants">
     <table id="listeEtudiants">
         <thead>
