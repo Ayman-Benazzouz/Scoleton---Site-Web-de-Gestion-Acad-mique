@@ -1,2 +1,2 @@
 <?php
-echo 'utilisateur a bien été créé !';
+echo 'Utilisateur a bien été créé !';
