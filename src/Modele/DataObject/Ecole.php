@@ -3,13 +3,18 @@ namespace App\Scoleton\Modele\DataObject;
 
 class Ecole extends Utilisateur
 {
-    public function __construct($id_ecole, $nom_ecole, $mdpHache) {
-        $this->id_utilisateur = $id_ecole;
-        $this->nom_utilisateur = $nom_ecole;
+
+    protected ?int $id_utilisateur; // Propriété peut être null
+    protected string $nom_utilisateur;
+    protected string $mdpHache;
+
+    public function __construct(?int $id_utilisateur, string $nom_utilisateur, string $mdpHache) {
+        $this->id_utilisateur = $id_utilisateur; // Peut être null
+        $this->nom_utilisateur = $nom_utilisateur;
         $this->mdpHache = $mdpHache;
     }
 
-    public function getIdEcole() : int {
+    public function getIdEcole() : ?int {
         return $this->id_utilisateur;
     }
 
@@ -37,4 +42,10 @@ class Ecole extends Utilisateur
     {
         return "ecole";
     }
+
+    public function __toString(): string {
+        return "Utilisateur: {$this->nom_utilisateur}";
+    }
+
+
 }
