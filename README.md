@@ -26,3 +26,5 @@ Le site web inclut les fonctionnalités suivantes pour les utilisateurs :
 2. **Système de création et de connexion pour tous les utilisateurs** : Un menu qui permet à chaque utilisateur de pouvoir se connecter à son compte ou de pouvoir en créer un.
 3. **Code d'accès pour le partage de résultats** : Les écoles peuvent demander un code d'accès sécurisé afin de pouvoir consulter les résultats de l'étudiant de manière confidentielle.
 4. **Génération de PDF pour les avis de poursuite d’études** : Un fichier PDF récapitulatif des avis pour la poursuite d’études peut être généré à partir du dossier de chaque étudiant.
+5. **Définition des seuils pour les avis automatiques** : Permet aux administrateurs de mettre à jour les seuils pour les poursuites d'études afin que les avis automatiques reflètent mieux les réalités académiques.
+6. **Définition des coefficients pour le calcul des notes** : Permet aux administrateurs de définir les coefficients pour chaque matière et calculer les moyennes des étudiants en fonction de ces coefficients afin d'évaluer leurs performances
