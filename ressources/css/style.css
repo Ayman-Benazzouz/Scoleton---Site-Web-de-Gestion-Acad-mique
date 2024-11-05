@@ -18,25 +18,12 @@ body {
 
 header {
     display: flex;
-    flex-direction: column; /* Aligne les éléments de header en colonne */
-    background-color: #ECF0F1;
-}
-
-h1 {
-    font-family: 'Oswald', sans-serif;
-    font-size: 2rem;
-    margin-left: 20px;
-    flex-grow: 1;
-}
-
-nav {
-    display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px;
     background-color: #E7314B;
     color: #fff;
-    width: 100%;
+    flex-wrap: wrap;
 }
 
 .logoUM {
@@ -55,11 +42,17 @@ nav {
     height: 40px;
 }
 
+h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    margin-left: 20px;
+    flex-grow: 1;
+}
+
 nav ul {
     list-style-type: none;
     display: flex;
     gap: 15px;
-    margin-left: auto;
 }
 
 nav ul li a {
@@ -273,54 +266,8 @@ iframe {
     background-color: #c42a3f;
 }
 
-/* Message flash */
+/* vueRecherche */
 
-/*.alert {
-    padding: 15px;
-    margin-bottom: 20px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-}*/
-
-.messages-flash {
-    width: 100%; /* Prend toute la largeur de l'écran */
-    margin-top: 10px;
-    display: flex;
-    background-color: #ECF0F1;
-    flex-direction: column;
-}
-
-.alert {
-    box-sizing: border-box;
-    padding: 15px;
-    margin-bottom: 10px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-}
-
-.alert-success {
-    color: #3c763d;
-    background-color: #dff0d8;
-    border-color: #d6e9c6;
-}
-
-.alert-info {
-    color: #31708f;
-    background-color: #d9edf7;
-    border-color: #bce8f1;
-}
-
-.alert-warning {
-    color: #8a6d3b;
-    background-color: #fcf8e3;
-    border-color: #faebcc;
-}
-
-.alert-danger {
-    color: #a94442;
-    background-color: #f2dede;
-    border-color: #ebccd1;
-}
 
 /* responsive */
 

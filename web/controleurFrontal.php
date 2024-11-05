@@ -1,10 +1,9 @@
 <?php
 require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 
-use App\Scoleton\Controleur\ControleurAdministrateur;
+use App\Scoleton\Controleur\ControleurAdmin;
 use App\Scoleton\Controleur\ControleurEtudiant;
 use App\Scoleton\Controleur\ControleurUtilisateur;
-use App\Scoleton\Controleur\ControleurEcole;
 
 
 // initialisation en activant l'affichage de débogage
@@ -67,37 +66,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
 
-    if ($controleur === 'administrateur') {
-        $action = $_GET['action'] ?? 'afficherRecherche';
+    if ($controleur === 'admin') {
+        $action = $_POST['action'] ?? $_GET['action'] ?? 'afficherRecherche';
 
-        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdministrateur::class))) {
+        if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdmin::class))) {
             $action = 'afficherErreur';
         }
 
-        $boolEtudiantID = isset($_GET['idetudiant']);
+        $etudiantsSelectionnes = $_GET['etudiants_selectionnes'] ?? []; // a changer peut etre (get ou post)
 
-        if ($boolEtudiantID) {
-            $etudiantID = $_GET['idetudiant'];
-            ControleurAdministrateur::$action($etudiantID);
+        if ($action === 'afficherProfilsEtudiants' && !empty($etudiantsSelectionnes)) {
+            ControleurAdmin::afficherProfilsEtudiants($etudiantsSelectionnes);
         } else {
-            ControleurAdministrateur::$action();
+            ControleurAdmin::$action();
         }
     } else if ($controleur === 'etudiant') {
         $action = $_GET['action'] ?? 'afficherNotes';
         if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurEtudiant::class))) {
             $action = 'afficherErreur';
         }
-        $boolEtudiantID = isset($_GET['id']);
+        $boolEtudiantID = isset($_GET['idetudiant']);
         if ($boolEtudiantID) {
-            $etudiantID = $_GET['id'];
+            $etudiantID = $_GET['idetudiant'];
             ControleurEtudiant::$action($etudiantID);
         } else {
             ControleurEtudiant::$action();
         }
-    } else if($controleur == 'ecole') {
-        ControleurEcole::$action();
-
-    }else {
+    } else {
         ControleurUtilisateur::$action();
     }
 } else {
