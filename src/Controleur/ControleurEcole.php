@@ -129,5 +129,4 @@ class ControleurEcole extends ControleurUtilisateur
     }
 
 
-
 }

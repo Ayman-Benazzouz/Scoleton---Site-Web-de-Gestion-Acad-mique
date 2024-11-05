@@ -39,4 +39,6 @@ class EcoleRepository extends UtilisateurRepository
             "mdpHacheTag" => $ecole->getMdpHache()
         );
     }
+
+
 }
