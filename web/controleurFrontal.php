@@ -22,17 +22,16 @@ if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
 
     if ($controleur === 'admin') {
-        $action = $_GET['action'] ?? 'afficherRecherche';
+        $action = $_POST['action'] ?? $_GET['action'] ?? 'afficherRecherche';
 
         if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdmin::class))) {
             $action = 'afficherErreur';
         }
 
-        $boolEtudiantID = isset($_GET['idetudiant']);
+        $etudiantsSelectionnes = $_GET['etudiants_selectionnes'] ?? []; // a changer peut etre (get ou post)
 
-        if ($boolEtudiantID) {
-            $etudiantID = $_GET['idetudiant'];
-            ControleurAdmin::$action($etudiantID);
+        if ($action === 'afficherProfilsEtudiants' && !empty($etudiantsSelectionnes)) {
+            ControleurAdmin::afficherProfilsEtudiants($etudiantsSelectionnes);
         } else {
             ControleurAdmin::$action();
         }

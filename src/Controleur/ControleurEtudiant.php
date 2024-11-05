@@ -17,7 +17,7 @@ class ControleurEtudiant extends ControleurUtilisateur
         $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
-            'cheminCorpsVue' => 'etudiant/profil.php',
+            'cheminCorpsVue' => 'etudiant/profils.php',
             'notes' => $notes,
             'etudiant' => $etudiant
         ]);
