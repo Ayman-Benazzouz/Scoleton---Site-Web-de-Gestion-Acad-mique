@@ -10,6 +10,7 @@ use PHPMailer\PHPMailer\Exception;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Ecole;
+use App\Scoleton\Lib\MessageFlash;
 
 
 class ControleurEcole extends ControleurUtilisateur
@@ -133,7 +134,11 @@ class ControleurEcole extends ControleurUtilisateur
 
             // Tenter d'envoyer l'email
             $mailSender->send();
-            echo "Le message a été envoyé avec succès à $nomEtudiant.";
+            MessageFlash::ajouter('success', "Le mail a bien été envoyé");
+            self::afficherVue('vueGenerale.php', [
+                'titre' => 'Profil',
+                'cheminCorpsVue' => 'ecole/profil.php',
+            ]);
         } catch (Exception $e) {
             self::afficherErreur("Erreur : Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
         }

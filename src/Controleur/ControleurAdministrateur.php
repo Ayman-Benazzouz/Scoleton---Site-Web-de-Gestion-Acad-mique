@@ -78,4 +78,26 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
+    public static function afficherCourbeProgression() {
+        $etudiantRepository = new EtudiantRepository();
+
+        $idetudiant = $_GET['idetudiant'];
+
+        $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
+        $notesCompetences = [];
+
+        for ($semestre = 1; $semestre <= 4; $semestre++) {
+            $notesCompetences[$semestre] = $etudiantRepository->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
+        }
+
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Courbe de Progression',
+            'cheminCorpsVue' => 'administrateur/courbeProgression.php',
+            'notesCompetences' => $notesCompetences,
+            'etudiant' => $etudiant
+        ]);
+    }
+
+
+
 }
