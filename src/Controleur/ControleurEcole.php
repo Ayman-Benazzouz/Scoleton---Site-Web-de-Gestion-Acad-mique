@@ -5,6 +5,7 @@ require_once __DIR__ . '/../Lib/phpmailer/src/Exception.php';
 require_once __DIR__ . '/../Lib/phpmailer/src/PHPMailer.php';
 require_once __DIR__ . '/../Lib/phpmailer/src/SMTP.php';
 
+use App\Scoleton\Modele\DataObject\Etudiant;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
@@ -20,14 +21,6 @@ class ControleurEcole extends ControleurUtilisateur
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Connexion',
             'cheminCorpsVue' => 'ecole/connexion.php'
-        ]);
-    }
-
-    public static function afficherProfil()
-    {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Profil',
-            'cheminCorpsVue' => 'ecole/profil.php',
         ]);
     }
 
@@ -75,22 +68,24 @@ class ControleurEcole extends ControleurUtilisateur
         return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser);
     }
 
-
-
+    public static function afficherFormulaireCreation() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Creation Ecole',
+            'cheminCorpsVue' => 'ecole/formulaireCreation.php'
+        ]);
+    }
 
     public static function envoyerMessage() {
         // Récupérer et valider les paramètres
         $idEtudiant = $_GET['idetudiant'] ?? null;
         $message = $_GET['message'] ?? '';
 
-        if (is_null($idEtudiant) || !is_numeric($idEtudiant) || $idEtudiant <= 0) {
+        if (!is_numeric($idEtudiant) || $idEtudiant <= 0) {
             self::afficherErreur("Erreur : ID d'étudiant invalide.");
             return;
         }
 
-        // Étape 1 : Récupérer l'adresse email de l'étudiant
-        $etudiantRepo = new EtudiantRepository();
-        $mailArray = $etudiantRepo->recupererAdresseEmailParId($idEtudiant);
+        $mailArray = (new EtudiantRepository())->recupererAdresseEmailParId($idEtudiant);
 
         if (!$mailArray || !isset($mailArray['adresseMail'])) {
             self::afficherErreur("Erreur : Email non trouvé pour cet étudiant.");
@@ -99,14 +94,13 @@ class ControleurEcole extends ControleurUtilisateur
 
         $mail = $mailArray['adresseMail'];
 
-        // Vérifier si l'email est valide
         if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
             self::afficherErreur("Erreur : L'adresse email est invalide.");
             return;
         }
 
-        // Récupérer les informations de l'étudiant
-        $etudiant = $etudiantRepo->recupererParClePrimaire($idEtudiant);
+        /** @var Etudiant $etudiant */
+        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idEtudiant);
         $nomEtudiant = $etudiant->getNom() . ' ' . $etudiant->getPrenom();
 
         // Configuration de PHPMailer pour envoyer l'email
