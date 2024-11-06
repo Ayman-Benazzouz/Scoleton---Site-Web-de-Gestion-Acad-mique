@@ -9,7 +9,6 @@ abstract class UtilisateurRepository extends AbstractRepository
     public static function recupererUtilisateurParClePrimaire($id) : ?AbstractDataObject {
         if(!is_numeric($id)){
            $id = self::recupererIdParNom($id);
-           echo $id;
         }
         $sql = 'SELECT find_user_table(:idTag)';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
