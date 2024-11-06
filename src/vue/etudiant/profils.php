@@ -102,6 +102,9 @@ use App\Scoleton\Modele\DataObject\Etudiant;
     <?php endfor; ?>
         <div class="buttons-container" >
             <a href="http://localhost/SAE3A/web/controleurFrontal.php?controleur=etudiant&action=creerAvisPDF&idetudiant=<?= $idetudiantURL ?>" class="btn-primary" style="margin-bottom: 75px;"> Générer PDF Avis Poursuite D'Etude pour <?= htmlspecialchars($etudiant->getPrenom() . ' ' . $etudiant->getNom())?></a>
+            <a href="http://localhost/SAE3A/web/controleurFrontal.php?controleur=administrateur&action=afficherCourbeProgression&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">
+                Voir Courbe de Progression
+            </a>
         </div>
     <?php endforeach; ?>
 </div>
