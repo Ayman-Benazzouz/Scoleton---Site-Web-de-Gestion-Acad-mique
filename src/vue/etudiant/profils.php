@@ -105,14 +105,11 @@ use App\Scoleton\Modele\DataObject\Etudiant;
         <div class="buttons-container" >
             <?php if (ConnexionUtilisateur::getLoginUtilisateurConnecte() === $etudiant->getIdEtudiant() || ConnexionUtilisateur::estAdministrateur()): ?>
                 <a href="controleurFrontal.php?controleur=etudiant&action=genererCode&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">
-                    Générer code
+                    Générer Code d'Accès
                 </a>
             <?php endif; ?>
             <a href="../web/controleurFrontal.php?controleur=etudiant&action=creerAvisPDF&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">
                 Générer PDF Avis Poursuite D'Etudes
-            </a>
-            <a href="../web/controleurFrontal.php?controleur=etudiant&action=genererCode&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">
-                Générer Code d'Accès
             </a>
             <a href="../web/controleurFrontal.php?controleur=administrateur&action=afficherCourbeProgression&idetudiant=<?= $idetudiantURL ?>" class="btn-primary" style="margin-bottom: 75px;">
                 Voir Courbe de Progression
