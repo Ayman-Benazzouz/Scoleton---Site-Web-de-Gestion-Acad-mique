@@ -75,9 +75,13 @@ if (class_exists($nomDeClasseControleur)) {
         }
 
         $etudiantsSelectionnes = $_GET['etudiants_selectionnes'] ?? []; // a changer peut etre (get ou post)
+        $boolAdministrateurID = isset($_GET['id']);
 
         if ($action === 'afficherProfilsEtudiants' && !empty($etudiantsSelectionnes)) {
             ControleurAdministrateur::afficherProfilsEtudiants($etudiantsSelectionnes);
+        } else if ($boolAdministrateurID) {
+            $adminID = $_GET['id'];
+            ControleurAdministrateur::$action($adminID);
         } else {
             ControleurAdministrateur::$action();
         }
@@ -94,9 +98,21 @@ if (class_exists($nomDeClasseControleur)) {
             ControleurEtudiant::$action();
         }
     } else if ($controleur === 'ecole') {
-        ControleurEcole::$action();
+        $boolEcoleID = isset($_GET['id']);
+        if ($boolEcoleID) {
+            $ecoleID = $_GET['id'];
+            ControleurEcole::$action($ecoleID);
+        } else {
+            ControleurEcole::$action();
+        }
     } else {
-        ControleurUtilisateur::$action();
+        $boolUtilisateurID = isset($_GET['id']);
+        if ($boolUtilisateurID) {
+            $utilisateurID = $_GET['id'];
+            ControleurUtilisateur::$action($utilisateurID);
+        } else {
+            ControleurUtilisateur::$action();
+        }
     }
 } else {
     ControleurUtilisateur::afficherErreur("Ce controleur n'existe pas");

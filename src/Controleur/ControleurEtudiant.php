@@ -1,6 +1,7 @@
 <?php
 namespace App\Scoleton\Controleur;
 
+use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
@@ -15,25 +16,30 @@ class ControleurEtudiant extends ControleurUtilisateur
     }
 
     public static function afficherProfil($idetudiant) {
-        $notes = (new EtudiantRepository())->recupererNotesParEtudiant($idetudiant);
         $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
+
+        $notesCompetences = [];
+        for ($semestre = 1; $semestre <= 4; $semestre++) {
+            $notesCompetences[$semestre] = (new EtudiantRepository())->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
+        }
+
+        $notesRessources = (new EtudiantRepository())->recupererNotesRessourcesParEtudiant($idetudiant);
+        $coeffsRessources = (new EtudiantRepository())->recupererCoeffsRessourcesParEtudiant($idetudiant);
+
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
             'cheminCorpsVue' => 'etudiant/profils.php',
-            'notes' => $notes,
-            'etudiant' => $etudiant
+            'notesCompetences' => [$idetudiant => $notesCompetences],
+            'notesRessources' => [$idetudiant => $notesRessources],
+            'coeffsRessources' => [$idetudiant => $coeffsRessources],
+            'etudiants' => [$etudiant],
         ]);
     }
 
     public static function genererCode($idetudiant) {
-        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
         $code = (new EtudiantRepository())->genererCodeAcces($idetudiant);
-        self::afficherVue('vueGenerale.php', [
-            'titre' => "Code généré",
-            'cheminCorpsVue' => 'etudiant/generationCode.php',
-            'code' => $code,
-            'etudiant' => $etudiant
-        ]);
+        MessageFlash::ajouter('success', "Le code d'accès généré est $code");
+        self::redirectionVersURL("controleurFrontal.php?controleur=etudiant&action=afficherProfil&idetudiant=$idetudiant");
     }
 
     public static function creerAvisPDF($idetudiant): void
@@ -43,13 +49,6 @@ class ControleurEtudiant extends ControleurUtilisateur
             'titre' => "Génération PDF",
             'cheminCorpsVue' => 'etudiant/generationPDF.php',
             'etudiant' => $etudiant
-        ]);
-    }
-
-    public static function afficherFormulaireCreation() {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Creation',
-            'cheminCorpsVue' => 'etudiant/formulaireCreation.php'
         ]);
     }
 

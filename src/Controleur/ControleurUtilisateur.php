@@ -33,6 +33,21 @@ class ControleurUtilisateur
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
+    public static function deconnecter() {
+        ConnexionUtilisateur::deconnecter();
+        MessageFlash::ajouter('success', "L'utilisateur a bien été déconnecté");
+        self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
+    }
+
+    public static function afficherProfil($id) {
+        /** @var Utilisateur $utilisateur */
+        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Profil',
+            'cheminCorpsVue' => "{$utilisateur->getControleur()}/profil.php",
+        ]);
+    }
+
 
     public static function creerDepuisFormulaire() : void
     {

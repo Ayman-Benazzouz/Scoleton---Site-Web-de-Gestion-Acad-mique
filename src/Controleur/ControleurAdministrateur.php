@@ -3,6 +3,8 @@ namespace App\Scoleton\Controleur;
 
 require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 
+use App\Scoleton\Lib\MotDePasse;
+use App\Scoleton\Modele\DataObject\Administrateur;
 use App\Scoleton\Modele\Repository\CompetenceRepository;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\RessourceRepository;
@@ -99,5 +101,18 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
 
+
+    public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Administrateur {
+        $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
+        $id_administrateur = 1000;
+        return new Administrateur($id_administrateur , $tableauDonneesFormulaire['nom'], $mdpUser);
+    }
+
+    public static function afficherFormulaireCreation() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Creation Administrateur',
+            'cheminCorpsVue' => 'administrateur/formulaireCreation.php'
+        ]);
+    }
 
 }

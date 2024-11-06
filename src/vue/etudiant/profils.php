@@ -1,4 +1,6 @@
 <?php
+
+use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Modele\DataObject\Etudiant;
 
 /**
@@ -101,6 +103,11 @@ use App\Scoleton\Modele\DataObject\Etudiant;
         <?php endif; ?>
     <?php endfor; ?>
         <div class="buttons-container" >
+            <?php if (ConnexionUtilisateur::getLoginUtilisateurConnecte() === $etudiant->getIdEtudiant() || ConnexionUtilisateur::estAdministrateur()): ?>
+                <a href="controleurFrontal.php?controleur=etudiant&action=genererCode&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">
+                    Générer code
+                </a>
+            <?php endif; ?>
             <a href="../web/controleurFrontal.php?controleur=etudiant&action=creerAvisPDF&idetudiant=<?= $idetudiantURL ?>" class="btn-primary">
                 Générer PDF Avis Poursuite D'Etudes
             </a>
