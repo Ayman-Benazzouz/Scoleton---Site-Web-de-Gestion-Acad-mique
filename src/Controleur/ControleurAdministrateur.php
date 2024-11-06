@@ -92,7 +92,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Courbe de Progression',
-            'cheminCorpsVue' => 'courbeProgression.php',
+            'cheminCorpsVue' => 'administrateur/courbeProgression.php',
             'notesCompetences' => $notesCompetences,
             'etudiant' => $etudiant
         ]);
