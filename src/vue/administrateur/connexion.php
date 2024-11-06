@@ -6,23 +6,28 @@
     </div>
 
     <div class="form-container">
-        <form action="" method="post" class="form" role="form">
-            <input id="next" name="next" type="hidden" value="https://example.com/dashboard">
-            <input id="csrf_token" name="csrf_token" type="hidden" value="example_csrf_token_value">
+        <form class="form" method="get" action="../web/controleurFrontal.php">
+            <input type="hidden" name="controleur" value="administrateur">
+            <input type="hidden" name="action" value="connecter">
+
 
             <div class="form-group required">
-                <label for="user_name" class="control-label">Nom d'utilisateur</label>
-                <input type="text" id="user_name" name="user_name" class="form-control" required placeholder="Votre nom d'utilisateur">
+                <label for="user_name" class="control-label">ID de l'administrateur</label>
+                <input type="text" id="user_name" name="id" class="form-control" required placeholder="Votre ID d'administrateur">
             </div>
 
             <div class="form-group required">
                 <label for="password" class="control-label">Mot de passe</label>
-                <input type="password" id="password" name="password" class="form-control" required placeholder="Votre mot de passe">
+                <input type="password" id="password" name="mdp" class="form-control" required placeholder="Votre mot de passe">
             </div>
 
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" value="Connexion">
             </div>
         </form>
+
+        <div>
+            <a href="controleurFrontal.php?controleur=administrateur&action=afficherFormulaireCreation" class="btn btn-secondary">Créer un compte</a>
+        </div>
     </div>
 </div>
