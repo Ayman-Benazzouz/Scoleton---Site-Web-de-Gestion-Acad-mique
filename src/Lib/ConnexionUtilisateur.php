@@ -2,6 +2,7 @@
 
 namespace App\Scoleton\Lib;
 
+use App\Scoleton\Modele\DataObject\Enseignant;
 use App\Scoleton\Modele\DataObject\Utilisateur;
 use App\Scoleton\Modele\HTTP\Session;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
@@ -47,6 +48,17 @@ class ConnexionUtilisateur
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
             if ($utilisateur->estAdmin()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static function estEnseignant() : bool {
+        if (self::estConnecte()) {
+            /** @var Utilisateur $utilisateur */
+            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
+            if ($utilisateur instanceof Enseignant) {
                 return true;
             }
         }
