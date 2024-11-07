@@ -3,6 +3,7 @@ namespace App\Scoleton\Controleur;
 
 require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 
+use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Administrateur;
 use App\Scoleton\Modele\Repository\CompetenceRepository;
@@ -25,6 +26,14 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $allNotesRessources = [];
         $allCoeffsRessources = [];
         $etudiantRepository = new EtudiantRepository();
+
+        if (in_array(999999999, $_GET['etudiants_selectionnes'])) {
+            MessageFlash::ajouter('warning', "Veuillez choisir au moins un étudiant.");
+            self::afficherVue('vueGenerale.php', [
+                'titre' => 'Profils',
+                'cheminCorpsVue' => 'administrateur/profil.php',
+            ]);
+        }
 
         foreach ($idsetudiants as $idetudiant) {
             $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
@@ -84,6 +93,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $etudiantRepository = new EtudiantRepository();
 
         $idetudiant = $_GET['idetudiant'];
+
 
         $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
         $notesCompetences = [];

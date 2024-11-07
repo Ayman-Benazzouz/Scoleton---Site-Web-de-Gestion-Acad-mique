@@ -42,6 +42,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
         </tr>
         </thead>
         <tbody>
+        <input type="hidden" name="etudiants_selectionnes[]" value= "999999999">
         <?php foreach ($etudiants as $etudiant): ?>
             <tr>
                 <td>
