@@ -21,13 +21,14 @@ use App\Scoleton\Lib\ConnexionUtilisateur;
             <ul>
                 <li><a href="controleurFrontal.php?action=afficherAccueil">Accueil</a></li>
                 <?php if (!ConnexionUtilisateur::estConnecte()): ?>
-                    <li><a href="controleurFrontal.php?action=afficherConnexion">Connexion</a></li>
+                    <li><a href="controleurFrontal.php?action=afficherPageConnexion">Connexion</a></li>
                 <?php else: ?>
                     <li><a href="controleurFrontal.php?controleur=utilisateur&action=afficherProfil&id=<?= rawurlencode(ConnexionUtilisateur::getLoginUtilisateurConnecte()) ?>">Profil</a></li>
                     <li><a href="controleurFrontal.php?controleur=utilisateur&action=deconnecter">Deconnexion</a></li>
                 <?php endif; ?>
-                <?php if (ConnexionUtilisateur::estAdministrateur()): ?>
+                <?php if (ConnexionUtilisateur::estAdministrateur() || ConnexionUtilisateur::estEnseignant()): ?>
                     <li><a href="controleurFrontal.php?action=afficherRecherche">Recherche</a></li>
+                <?php endif; if (ConnexionUtilisateur::estAdministrateur()): ?>
                     <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils">Seuils</a></li>
                     <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherCoefficientRessources&semestre=1">Coefficients</a></li>
                 <?php endif; ?>

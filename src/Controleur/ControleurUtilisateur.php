@@ -60,25 +60,23 @@ class ControleurUtilisateur
             if($_GET['mdp'] != $_GET['mdp2']){
                 self::afficherErreur("Mots de passe distincts");
             } else {
+                $donneesFormulaire = $_GET;
+                $controleurClass = 'App\Scoleton\Controleur\\' . 'Controleur' . $classeCible;
+                if (method_exists($controleurClass, 'construireDepuisFormulaire')) {
+                    $objet = $controleurClass::construireDepuisFormulaire($donneesFormulaire);
+                }
 
-                    $donneesFormulaire = $_GET;
-                    $controleurClass = 'App\Scoleton\Controleur\\' . 'Controleur' . $classeCible;
-
-                    if (method_exists($controleurClass, 'construireDepuisFormulaire')) {
-                        $objet = $controleurClass::construireDepuisFormulaire($donneesFormulaire);
-                    }
-
-                    $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
-                    if (class_exists($repositoryClass)) {
-                        $repository = new $repositoryClass();
-                        $repository->ajouter($objet);
-                    }
-                     MessageFlash::ajouter('success', "Le compte a bien été créé");
-                    self::afficherVue('vueGenerale.php', [
-                        'objet' => $objet,
-                        'titre' => 'Création réussie',
-                        'cheminCorpsVue' => 'vueAccueil.php'
-                    ]);
+                $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
+                if (class_exists($repositoryClass)) {
+                    $repository = new $repositoryClass();
+                    $repository->ajouter($objet);
+                }
+                MessageFlash::ajouter('success', "Le compte a bien été créé");
+                self::afficherVue('vueGenerale.php', [
+                    'objet' => $objet,
+                    'titre' => 'Création réussie',
+                    'cheminCorpsVue' => 'vueAccueil.php'
+                ]);
             }
         } else {
             self::afficherErreur("Données manquantes pour créer l'objet ou classe cible non spécifiée.");
@@ -107,7 +105,7 @@ class ControleurUtilisateur
         exit();
     }
 
-    public static function afficherConnexion() {
+    public static function afficherPageConnexion() {
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Connexion',
             'cheminCorpsVue' => 'vueConnexion.php'
