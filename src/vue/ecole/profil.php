@@ -7,7 +7,7 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
     <h1>Profil de l'École</h1>
 
     <!-- Formulaire pour consulter les informations d'un étudiant avec un code -->
-    <section>
+    <section class="section-note-etudiant-ecole">
         <h2>Accéder aux Notes de l'Étudiant</h2>
         <form action="../web/controleurFrontal.php" method="get">
             <input type="hidden" name="controleur" value="ecole">
@@ -24,7 +24,7 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
     </section>
 
     <!-- Formulaire pour envoyer un message à un étudiant -->
-    <section>
+    <section class="section-mail-etudiant-ecole">
         <h2>Envoyer un message à un étudiant</h2>
         <form action="../web/controleurFrontal.php" method="get">
             <input type="hidden" name="controleur" value="ecole">
