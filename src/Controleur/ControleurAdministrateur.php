@@ -61,7 +61,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function afficherCoefficientRessources() {
-        $semestre = $_GET['semestre'];
+        $semestre = $_GET['semestre'] ?? 1;
         $ressources = (new RessourceRepository())->getRessourcesParSemestre($semestre);
         $competences = (new CompetenceRepository())->recuperer();
 
@@ -123,4 +123,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
+    public static function reinitialiserCoefficients(): void {
+        $ressourceRepo = new RessourceRepository();
+        $ressourceRepo->reinitialiserCoefficients();
+        self::afficherCoefficientRessources();
+    }
 }
