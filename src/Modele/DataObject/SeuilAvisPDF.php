@@ -7,20 +7,20 @@ class SeuilAvisPDF extends AbstractDataObject
     private int $id_seuil;
     private int $id_competence;
     private string $poursuiteEtude;
-    private int $valeurSeuil;
+    private int $valeur_seuil;
 
     /**
      * @param int $id_seuil
      * @param int $id_competence
      * @param string $poursuiteEtude
-     * @param int $valeurSeuil
+     * @param int $valeur_seuil
      */
-    public function __construct(int $id_seuil, int $id_competence, string $poursuiteEtude, int $valeurSeuil)
+    public function __construct(int $id_seuil, int $id_competence, string $poursuiteEtude, int $valeur_seuil)
     {
         $this->id_seuil = $id_seuil;
         $this->id_competence = $id_competence;
         $this->poursuiteEtude = $poursuiteEtude;
-        $this->valeurSeuil = $valeurSeuil;
+        $this->valeur_seuil = $valeur_seuil;
     }
 
     public function getIdSeuil(): int
@@ -55,12 +55,12 @@ class SeuilAvisPDF extends AbstractDataObject
 
     public function getValeurSeuil(): int
     {
-        return $this->valeurSeuil;
+        return $this->valeur_seuil;
     }
 
-    public function setValeurSeuil(int $valeurSeuil): void
+    public function setValeurSeuil(int $valeur_seuil): void
     {
-        $this->valeurSeuil = $valeurSeuil;
+        $this->valeur_seuil = $valeur_seuil;
     }
 
 }
