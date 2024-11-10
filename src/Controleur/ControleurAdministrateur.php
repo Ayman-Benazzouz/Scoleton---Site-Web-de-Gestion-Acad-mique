@@ -20,19 +20,17 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherProfilsEtudiants($idsetudiants) {
+    public static function afficherProfilsEtudiants($idsetudiants = []) {
         $etudiants = [];
         $allNotesCompetences = [];
         $allNotesRessources = [];
         $allCoeffsRessources = [];
         $etudiantRepository = new EtudiantRepository();
 
-        if (in_array(999999999, $_GET['etudiants_selectionnes'])) {
+        if (empty($idsetudiants)) {
             MessageFlash::ajouter('warning', "Veuillez choisir au moins un étudiant.");
-            self::afficherVue('vueGenerale.php', [
-                'titre' => 'Profils',
-                'cheminCorpsVue' => 'administrateur/profil.php',
-            ]);
+            self::afficherRecherche();
+            return;
         }
 
         foreach ($idsetudiants as $idetudiant) {
@@ -40,7 +38,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
             $etudiants[] = $etudiant;
 
             $allNotesCompetences[$idetudiant] = [];
-            for ($semestre = 1; $semestre <= 4; $semestre++) {
+            for ($semestre = 1; $semestre <= 5; $semestre++) {
                 $notesCompetences = $etudiantRepository->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
                 $allNotesCompetences[$idetudiant][$semestre] = $notesCompetences;
             }

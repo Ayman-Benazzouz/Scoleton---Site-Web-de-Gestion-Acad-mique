@@ -7,7 +7,7 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
     <h1>Profil de l'École</h1>
 
     <!-- Formulaire pour consulter les informations d'un étudiant avec un code -->
-    <section class="section-note-etudiant-ecole">
+    <section style="margin-right: 200px">
         <h2>Accéder aux Notes de l'Étudiant</h2>
         <form action="../web/controleurFrontal.php" method="get">
             <input type="hidden" name="controleur" value="ecole">
