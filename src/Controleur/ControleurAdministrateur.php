@@ -13,14 +13,16 @@ use App\Scoleton\Modele\Repository\SeuilAvisPDFRepository;
 
 class ControleurAdministrateur extends ControleurUtilisateur
 {
-    public static function afficherConnexion() {
+    public static function afficherConnexion()
+    {
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Connexion',
             'cheminCorpsVue' => 'administrateur/connexion.php'
         ]);
     }
 
-    public static function afficherProfilsEtudiants($idsetudiants = []) {
+    public static function afficherProfilsEtudiants($idsetudiants = [])
+    {
         $etudiants = [];
         $allNotesCompetences = [];
         $allNotesRessources = [];
@@ -60,7 +62,8 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherCoefficientRessources() {
+    public static function afficherCoefficientRessources()
+    {
         $semestre = $_GET['semestre'] ?? 1;
         $ressources = (new RessourceRepository())->getRessourcesParSemestre($semestre);
         $competences = (new CompetenceRepository())->recuperer();
@@ -73,7 +76,8 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherFormulaireSeuils() {
+    public static function afficherFormulaireSeuils()
+    {
         $seuilRepo = new SeuilAvisPDFRepository();
         $competenceRepo = new CompetenceRepository();
 
@@ -87,7 +91,8 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherCourbeProgression() {
+    public static function afficherCourbeProgression()
+    {
         $etudiantRepository = new EtudiantRepository();
 
         $idetudiant = $_GET['idetudiant'];
@@ -127,5 +132,82 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $ressourceRepo = new RessourceRepository();
         $ressourceRepo->reinitialiserCoefficients();
         self::afficherCoefficientRessources();
+    }
+
+
+    static function afficherMatieres(): void
+    {
+        $repo = new RessourceRepository();
+        $matieres = $repo->recupererToutesLesMatieres();
+
+
+        self::afficherVue('vueGenerale.php', [
+            'matieres' => $matieres,
+            'cheminCorpsVue' => 'administrateur/formulaireGestionAgregation.php'
+        ]);
+    }
+
+    static public function ajouterMatiere(): void
+    {
+        $nomMatiere = $_GET['nomMatiere'] ?? '';
+
+        if (empty($nomMatiere)) {
+            die("Le nom de la matière est requis !");
+        }
+
+        $repo = new RessourceRepository();
+        $repo->ajouterMatiere($nomMatiere);
+
+        self::afficherMatieres();
+    }
+
+  static public function afficherRessourcesMatiere(): void {
+        $nomMatiere = $_GET['nomMatiere'] ?? null;
+        $semestre = $_GET['semestre'] ?? null;
+
+        if (!$nomMatiere) {
+            die("Le nom de la matière est requis !");
+        }
+
+        $ressourceRepo = new RessourceRepository();
+        $ressources = $ressourceRepo->recupererToutesLesRessources($nomMatiere, $semestre);
+
+      self::afficherVue('vueGenerale.php', [
+          'nomMatiere' => $nomMatiere,
+          'ressources' => $ressources,
+          'semestre' => $semestre,
+          'cheminCorpsVue' => 'administrateur/formulaireGestionRessource.php'
+      ]);
+    }
+
+    static function mettreAJourRessourcesMatiere(): void {
+        $nomMatiere = $_GET['nomMatiere'] ?? null;
+        $associer = $_GET['associer'] ?? [];
+        $coefficients = $_GET['coef'] ?? [];
+
+        if (!$nomMatiere) {
+            die("Le nom de la matière est requis !");
+        }
+
+        $argCoefRepo = new RessourceRepository();
+
+        //$ressourcesAssociees = $argCoefRepo->recupererRessourcesAssociees($nomMatiere);
+        if(!empty($associer)) {
+            $ressourcesAssociees = $argCoefRepo->recupererToutesLesRessources($nomMatiere, '');
+            $ressourcesADissocier = array_diff(array_column($ressourcesAssociees, 'id_ressource'), $associer);
+
+
+            // Supprimer les anciennes associations
+            foreach ($ressourcesADissocier as $idRessource) {
+                $argCoefRepo->dissocierRessourceDeMatiere($nomMatiere, $idRessource);
+            }
+        }
+        // Ajouter les nouvelles associations
+        foreach ($associer as $idRessource) {
+            $coef = $coefficients[$idRessource] ?? 1;
+            $argCoefRepo->associerRessourceAMatiere($nomMatiere, $idRessource, $coef);
+        }
+
+        self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherRessourcesMatiere&nomMatiere=" . urlencode($nomMatiere));
     }
 }
