@@ -45,7 +45,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profils',
-            'cheminCorpsVue' => 'etudiant/profils.php',
+            'cheminCorpsVue' => 'etudiant/profil.php',
             'notesCompetences' => $allNotesCompetences,
             'notesRessources' => $allNotesRessources,
             'coeffsRessources' => $allCoeffsRessources,
@@ -83,7 +83,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
     public static function afficherCourbeProgression() {
         $etudiantRepository = new EtudiantRepository();
 
-        $idetudiant = $_GET['idetudiant'];
+        $idetudiant = $_GET['id'];
 
         $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
         $notesCompetences = [];
