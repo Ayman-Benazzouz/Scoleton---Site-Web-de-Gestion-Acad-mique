@@ -237,4 +237,67 @@ class RessourceRepository extends AbstractRepository
         $pdoStatement->execute();
     }
 
+    public function recupererToutesLesRessources(string $nomMatiere, ?string $semestre): array {
+
+        $sql = "
+        SELECT r.id_ressource, acr.nom_agregation, r.nom, r.semestre,
+            IFNULL(acr.coefficient, 0) AS coef,
+            IF(acr.nom_agregation IS NOT NULL, 1, 0) AS associee
+        FROM Ressources r
+        LEFT JOIN AgrCoeffsRessources acr
+        ON r.id_ressource = acr.id_ressource AND acr.nom_agregation = :nomMatiere
+    ";
+        $params = ['nomMatiere' => $nomMatiere];
+
+        if (!empty($semestre)) {
+            $sql .= " WHERE r.semestre = :semestre";
+            $params['semestre'] = $semestre;
+        }
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute($params);
+        return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function associerRessourceAMatiere(string $nomMatiere, string $idRessource, float $coef): void {
+        $sql = "
+        INSERT INTO AgrCoeffsRessources (nom_agregation, id_ressource, coefficient)
+        VALUES (:nomMatiere, :idRessource, :coef)
+        ON DUPLICATE KEY UPDATE coefficient = :coef
+    ";
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute([
+            'nomMatiere' => $nomMatiere,
+            'idRessource' => $idRessource,
+            'coef' => $coef
+        ]);
+    }
+
+    public function dissocierRessourceDeMatiere(string $nomMatiere, string $idRessource): void {
+        $sql = "
+        DELETE FROM AgrCoeffsRessources
+        WHERE nom_agregation = :nomMatiere AND id_ressource = :idRessource
+    ";
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute([
+            'nomMatiere' => $nomMatiere,
+            'idRessource' => $idRessource
+        ]);
+    }
+
+    public function recupererToutesLesMatieres(): array {
+        $sql = "SELECT nom_agregation FROM Agregation ORDER BY nom_agregation";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
+        return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function ajouterMatiere(string $nomMatiere): void {
+        $sql = "INSERT INTO Agregation (nom_agregation) VALUES (:nomMatiere)";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['nomMatiere' => $nomMatiere]);
+    }
+
+
 }
