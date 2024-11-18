@@ -1,6 +1,7 @@
 <?php
 namespace App\Scoleton\Controleur;
 
+use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Etudiant;
@@ -13,6 +14,26 @@ class ControleurEtudiant extends ControleurUtilisateur
             'titre' => 'Connexion',
             'cheminCorpsVue' => 'etudiant/connexion.php'
         ]);
+    }
+
+    public static function connecter() : void {
+        $id = $_GET['id'];
+        if (isset($id)) {
+            /** @var Etudiant $utilisateur */
+            $utilisateur = (new EtudiantRepository())->recupererParClePrimaire($id);
+            if (isset($utilisateur)) {
+                ConnexionUtilisateur::connecter($id);
+                MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
+                $loginURL = rawurlencode($id);
+                self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
+                return;
+            } else {
+                MessageFlash::ajouter('warning', "Login inconnu");
+            }
+        } else {
+            MessageFlash::ajouter('danger', "Login manquant");
+        }
+        self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
     public static function afficherProfil($idetudiant) {
@@ -28,7 +49,7 @@ class ControleurEtudiant extends ControleurUtilisateur
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
-            'cheminCorpsVue' => 'etudiant/profils.php',
+            'cheminCorpsVue' => 'etudiant/profil.php',
             'notesCompetences' => [$idetudiant => $notesCompetences],
             'notesRessources' => [$idetudiant => $notesRessources],
             'coeffsRessources' => [$idetudiant => $coeffsRessources],
@@ -39,12 +60,12 @@ class ControleurEtudiant extends ControleurUtilisateur
     public static function genererCode($idetudiant) {
         $code = (new EtudiantRepository())->genererCodeAcces($idetudiant);
         MessageFlash::ajouter('success', "Le code d'accès généré est $code");
-        self::redirectionVersURL("controleurFrontal.php?controleur=etudiant&action=afficherProfil&idetudiant=$idetudiant");
+        self::redirectionVersURL("controleurFrontal.php?controleur=etudiant&action=afficherProfil&id=$idetudiant");
     }
 
-    public static function creerAvisPDF($idetudiant): void
+    public static function creerAvisPDF($id): void
     {
-        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
+        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($id);
         self::afficherVue('vueGenerale.php', [
             'titre' => "Génération PDF",
             'cheminCorpsVue' => 'etudiant/generationPDF.php',
