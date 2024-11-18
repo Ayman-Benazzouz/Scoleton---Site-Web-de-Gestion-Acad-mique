@@ -8,61 +8,55 @@ use App\Scoleton\Modele\DataObject\Ressource;
 use App\Scoleton\Modele\Repository\RessourceRepository;
 
 $semestres = [1, 2, 3, 4];
-echo '<div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">';
-echo '<form method="GET" action="controleurFrontal.php">';
-echo '<input type="hidden" name="controleur" value="administrateur">';
-echo '<input type="hidden" name="action" value="afficherCoefficientRessources">';
-
-echo '<label for="semestre">Choisir Semestre:</label>';
-echo '<select name="semestre" id="semestre" onchange="this.form.submit()">';
-foreach ($semestres as $semestreOption) {
-    $selected = ($semestreOption == $semestre) ? 'selected' : '';
-    echo '<option value="' . $semestreOption . '" ' . $selected . '>' . $semestreOption . '</option>';
-}
-echo '</select>';
-echo '</form>';
-
-echo '<form method="POST" action="controleurFrontal.php">';
-echo '<input type="hidden" name="controleur" value="administrateur">';
-echo '<input type="hidden" name="action" value="mettreAJourCoeff">';
-echo '<input type="hidden" name="semestre" value="' . htmlspecialchars($semestre) . '">';
-
-
-echo '<table style="border-collapse: collapse; width: 100%;">';
-echo '<thead>';
-echo '<tr>';
-echo '<th style="border: 1px solid #ddd; padding: 8px;">Id Ressource</th>';
-echo '<th style="border: 1px solid #ddd; padding: 8px;">Nom Ressource</th>';
-
-foreach ($competences as $competence) {
-    echo '<th style="border: 1px solid #ddd; padding: 8px;">' . htmlspecialchars($competence->getIdCompetence()) . '</th>';
-}
-
-echo '</tr>';
-echo '</thead>';
-echo '<tbody>';
-
-foreach ($ressources as $ressource) {
-    echo '<tr>';
-    echo '<td style="border: 1px solid #ddd; padding: 8px;">' . htmlspecialchars($ressource->getIdRessource()) . '</td>';
-    echo '<td style="border: 1px solid #ddd; padding: 8px;">' . htmlspecialchars($ressource->getNom()) . '</td>';
-
-    foreach ($competences as $competence) {
-        $coefficient = (new RessourceRepository())->getCoefficientRessource($ressource->getIdRessource(), $competence->getIdCompetence());
-
-        echo '<td style="border: 1px solid #ddd; padding: 8px; text-align: center;">';
-        echo '<input type="hidden" name="idRessources[]" value="' . htmlspecialchars($ressource->getIdRessource()) . '">';
-        echo '<input type="hidden" name="idCompetences[]" value="' . htmlspecialchars($competence->getIdCompetence()) . '">';
-        echo '<input type="number" name="coefficients[]" value="' . htmlspecialchars($coefficient) . '" required style="width: 60px; text-align: center;">';
-        echo '</td>';
-    }
-
-    echo '</tr>';
-}
-
-echo '</tbody>';
-echo '</table>';
-echo '<input type="submit" value="Mettre à Jour" style="padding: 5px 10px;">';
-echo '</form>';
-echo '</div>';
 ?>
+
+<div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+    <form method="GET" action="controleurFrontal.php">
+        <input type="hidden" name="controleur" value="administrateur">
+        <input type="hidden" name="action" value="afficherCoefficientRessources">
+
+        <label for="semestre">Choisir Semestre:</label>
+        <select name="semestre" id="semestre" onchange="this.form.submit()">
+            <?php foreach ($semestres as $semestreOption): ?>
+                <option value="<?= $semestreOption ?>" <?= ($semestreOption == $semestre) ? 'selected' : '' ?>><?= $semestreOption ?></option>
+            <?php endforeach; ?>
+        </select>
+    </form>
+
+    <form method="POST" action="controleurFrontal.php">
+        <input type="hidden" name="controleur" value="administrateur">
+        <input type="hidden" name="action" value="mettreAJourCoeff">
+        <input type="hidden" name="semestre" value="<?= htmlspecialchars($semestre) ?>">
+
+        <table style="border-collapse: collapse; width: 100%;">
+            <thead>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px;">Id Ressource</th>
+                <th style="border: 1px solid #ddd; padding: 8px;">Nom Ressource</th>
+                <?php foreach ($competences as $competence): ?>
+                    <th style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($competence->getIdCompetence()) ?></th>
+                <?php endforeach; ?>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($ressources as $ressource): ?>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($ressource->getIdRessource()) ?></td>
+                    <td style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($ressource->getNom()) ?></td>
+                    <?php foreach ($competences as $competence):
+                        $coefficient = (new RessourceRepository())->getCoefficientRessource($ressource->getIdRessource(), $competence->getIdCompetence());
+                        ?>
+                        <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
+                            <input type="hidden" name="idRessources[]" value="<?= htmlspecialchars($ressource->getIdRessource()) ?>">
+                            <input type="hidden" name="idCompetences[]" value="<?= htmlspecialchars($competence->getIdCompetence()) ?>">
+                            <input type="number" name="coefficients[]" value="<?= htmlspecialchars($coefficient) ?>" required style="width: 60px; text-align: center;">
+                        </td>
+                    <?php endforeach; ?>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        <input type="submit" value="Mettre à Jour" style="padding: 5px 10px;">
+        <a class="btn-primary" href="controleurFrontal.php?controleur=administrateur&action=reinitialiserCoefficients">Réinitialiser les coefficients</a>
+    </form>
+</div>

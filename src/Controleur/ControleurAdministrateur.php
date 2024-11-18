@@ -3,6 +3,7 @@ namespace App\Scoleton\Controleur;
 
 require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 
+use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Administrateur;
 use App\Scoleton\Modele\Repository\CompetenceRepository;
@@ -19,19 +20,25 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
-    public static function afficherProfilsEtudiants($idsetudiants) {
+    public static function afficherProfilsEtudiants($idsetudiants = []) {
         $etudiants = [];
         $allNotesCompetences = [];
         $allNotesRessources = [];
         $allCoeffsRessources = [];
         $etudiantRepository = new EtudiantRepository();
 
+        if (empty($idsetudiants)) {
+            MessageFlash::ajouter('warning', "Veuillez choisir au moins un étudiant.");
+            self::afficherRecherche();
+            return;
+        }
+
         foreach ($idsetudiants as $idetudiant) {
             $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
             $etudiants[] = $etudiant;
 
             $allNotesCompetences[$idetudiant] = [];
-            for ($semestre = 1; $semestre <= 4; $semestre++) {
+            for ($semestre = 1; $semestre <= 5; $semestre++) {
                 $notesCompetences = $etudiantRepository->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
                 $allNotesCompetences[$idetudiant][$semestre] = $notesCompetences;
             }
@@ -54,7 +61,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function afficherCoefficientRessources() {
-        $semestre = $_GET['semestre'];
+        $semestre = $_GET['semestre'] ?? 1;
         $ressources = (new RessourceRepository())->getRessourcesParSemestre($semestre);
         $competences = (new CompetenceRepository())->recuperer();
 
@@ -84,6 +91,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $etudiantRepository = new EtudiantRepository();
 
         $idetudiant = $_GET['id'];
+
 
         $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
         $notesCompetences = [];
@@ -115,4 +123,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
         ]);
     }
 
+    public static function reinitialiserCoefficients(): void {
+        $ressourceRepo = new RessourceRepository();
+        $ressourceRepo->reinitialiserCoefficients();
+        self::afficherCoefficientRessources();
+    }
 }

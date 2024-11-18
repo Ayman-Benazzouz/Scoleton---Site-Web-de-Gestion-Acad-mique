@@ -4,43 +4,43 @@ namespace App\Scoleton\Modele\DataObject;
 
 class SeuilAvisPDF extends AbstractDataObject
 {
-    private int $id_Seuil;
-    private int $id_Competence;
+    private int $id_seuil;
+    private int $id_competence;
     private string $poursuiteEtude;
-    private int $valeurSeuil;
+    private int $valeur_seuil;
 
     /**
-     * @param int $id_Seuil
-     * @param int $id_Competence
+     * @param int $id_seuil
+     * @param int $id_competence
      * @param string $poursuiteEtude
-     * @param int $valeurSeuil
+     * @param int $valeur_seuil
      */
-    public function __construct(int $id_Seuil, int $id_Competence, string $poursuiteEtude, int $valeurSeuil)
+    public function __construct(int $id_seuil, int $id_competence, string $poursuiteEtude, int $valeur_seuil)
     {
-        $this->id_Seuil = $id_Seuil;
-        $this->id_Competence = $id_Competence;
+        $this->id_seuil = $id_seuil;
+        $this->id_competence = $id_competence;
         $this->poursuiteEtude = $poursuiteEtude;
-        $this->valeurSeuil = $valeurSeuil;
+        $this->valeur_seuil = $valeur_seuil;
     }
 
     public function getIdSeuil(): int
     {
-        return $this->id_Seuil;
+        return $this->id_seuil;
     }
 
-    public function setIdSeuil(int $id_Seuil): void
+    public function setIdSeuil(int $id_seuil): void
     {
-        $this->id_Seuil = $id_Seuil;
+        $this->id_seuil = $id_seuil;
     }
 
     public function getIdCompetence(): int
     {
-        return $this->id_Competence;
+        return $this->id_competence;
     }
 
-    public function setIdCompetence(int $id_Competence): void
+    public function setIdCompetence(int $id_competence): void
     {
-        $this->id_Competence = $id_Competence;
+        $this->id_competence = $id_competence;
     }
 
     public function getPoursuiteEtude(): string
@@ -55,12 +55,12 @@ class SeuilAvisPDF extends AbstractDataObject
 
     public function getValeurSeuil(): int
     {
-        return $this->valeurSeuil;
+        return $this->valeur_seuil;
     }
 
-    public function setValeurSeuil(int $valeurSeuil): void
+    public function setValeurSeuil(int $valeur_seuil): void
     {
-        $this->valeurSeuil = $valeurSeuil;
+        $this->valeur_seuil = $valeur_seuil;
     }
 
 }

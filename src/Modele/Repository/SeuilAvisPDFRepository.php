@@ -23,9 +23,9 @@ class SeuilAvisPDFRepository extends AbstractRepository
     {
         return [
             'id_Seuil',
-            'id_Competence',
+            'id_competence',
             'poursuiteEtude',
-            'valeurSeuil'
+            'valeur_seuil'
         ];
     }
 
@@ -33,9 +33,9 @@ class SeuilAvisPDFRepository extends AbstractRepository
     {
         return new SeuilAvisPDF(
             $seuilTableau['id_Seuil'],
-            $seuilTableau['id_Competence'],
+            $seuilTableau['id_competence'],
             $seuilTableau['poursuiteEtude'],
-            $seuilTableau['valeurSeuil']
+            $seuilTableau['valeur_seuil']
         );
     }
 
@@ -50,10 +50,10 @@ class SeuilAvisPDFRepository extends AbstractRepository
         );
     }
 
-    public function getSeuilParPoursuiteEtude($idPoursuiteEtude, $idCompetence): int {
-        $sql = "SELECT valeurSeuil FROM SeuilsAvisPDF WHERE nomPoursuite = :idPoursuiteEtude AND id_Competence = :idCompetence";
+    public function getSeuilParPoursuiteEtude($idPoursuiteEtude, $id_competence): int {
+        $sql = "SELECT valeur_seuil FROM SeuilsAvisPDF WHERE nom_poursuite = :idPoursuiteEtude AND id_competence = :id_competence";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $values = ['idPoursuiteEtude' => $idPoursuiteEtude, 'idCompetence' => $idCompetence];
+        $values = ['idPoursuiteEtude' => $idPoursuiteEtude, 'id_competence' => $id_competence];
         $pdoStatement->execute($values);
 
         $resultat = $pdoStatement->fetchColumn();
@@ -62,21 +62,21 @@ class SeuilAvisPDFRepository extends AbstractRepository
     }
 
 
-    public function mettreAJourSeuil(string $poursuiteEtude, int $idCompetence, float $valeurSeuil): void {
-        $sql = "UPDATE SeuilsAvisPDF SET valeurSeuil = :valeurSeuil 
-            WHERE nomPoursuite = :nomPoursuite AND id_Competence = :idCompetence";
+    public function mettreAJourSeuil(string $poursuiteEtude, int $id_competence, float $valeur_seuil): void {
+        $sql = "UPDATE SeuilsAvisPDF SET valeur_seuil = :valeur_seuil 
+            WHERE nom_poursuite = :nom_poursuite AND id_competence = :id_competence";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $values = [
-            'valeurSeuil' => $valeurSeuil,
-            'nomPoursuite' => $poursuiteEtude,
-            'idCompetence' => $idCompetence
+            'valeur_seuil' => $valeur_seuil,
+            'nom_poursuite' => $poursuiteEtude,
+            'id_competence' => $id_competence
         ];
         $pdoStatement->execute($values);
     }
 
 
     public function getPoursuiteEtudes(): array {
-        $sql = "SELECT DISTINCT nomPoursuite FROM SeuilsAvisPDF";
+        $sql = "SELECT DISTINCT nom_poursuite FROM SeuilsAvisPDF";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
         return $pdoStatement->fetchAll(PDO::FETCH_COLUMN);
     }

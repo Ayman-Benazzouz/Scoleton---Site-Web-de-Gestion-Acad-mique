@@ -69,7 +69,7 @@ if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
 
     if ($controleur === 'administrateur') {
-        $action = $_POST['action'] ?? $_GET['action'] ?? 'afficherRecherche';
+        $action = $_POST['action'] ?? $_GET['action'] ?? 'afficherAccueil';
 
         if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurAdministrateur::class))) {
             $action = 'afficherErreur';
