@@ -44,12 +44,12 @@ class ControleurEtudiant extends ControleurUtilisateur
             $notesCompetences[$semestre] = (new EtudiantRepository())->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
         }
 
-        $notesRessources = (new EtudiantRepository())->recupererNotesRessourcesParEtudiant($idetudiant);
+        $notesRessources = (new EtudiantRepository())->recupererNotesModulesParEtudiant($idetudiant);
         $coeffsRessources = (new EtudiantRepository())->recupererCoeffsRessourcesParEtudiant($idetudiant);
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
-            'cheminCorpsVue' => 'etudiant/profil.php',
+            'cheminCorpsVue' => 'etudiant/detailNotes.php',
             'notesCompetences' => [$idetudiant => $notesCompetences],
             'notesRessources' => [$idetudiant => $notesRessources],
             'coeffsRessources' => [$idetudiant => $coeffsRessources],

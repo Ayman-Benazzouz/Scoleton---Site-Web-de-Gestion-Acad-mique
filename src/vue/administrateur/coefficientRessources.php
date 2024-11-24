@@ -13,7 +13,7 @@ $semestres = [1, 2, 3, 4];
 <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
     <form method="GET" action="controleurFrontal.php">
         <input type="hidden" name="controleur" value="administrateur">
-        <input type="hidden" name="action" value="afficherCoefficientRessources">
+        <input type="hidden" name="action" value="afficherCoefficientsModules">
 
         <label for="semestre">Choisir Semestre:</label>
         <select name="semestre" id="semestre" onchange="this.form.submit()">
@@ -44,7 +44,7 @@ $semestres = [1, 2, 3, 4];
                     <td style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($ressource->getIdRessource()) ?></td>
                     <td style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($ressource->getNom()) ?></td>
                     <?php foreach ($competences as $competence):
-                        $coefficient = (new RessourceRepository())->getCoefficientRessource($ressource->getIdRessource(), $competence->getIdCompetence());
+                        $coefficient = (new RessourceRepository())->getCoefficientModule($ressource->getIdRessource(), $competence->getIdCompetence());
                         ?>
                         <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
                             <input type="hidden" name="idRessources[]" value="<?= htmlspecialchars($ressource->getIdRessource()) ?>">

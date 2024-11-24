@@ -25,8 +25,8 @@ class ControleurAdministrateur extends ControleurUtilisateur
     {
         $etudiants = [];
         $allNotesCompetences = [];
-        $allNotesRessources = [];
-        $allCoeffsRessources = [];
+        $allNotesModules = [];
+        $allCoeffsModules = [];
         $etudiantRepository = new EtudiantRepository();
 
         if (empty($idsetudiants)) {
@@ -45,19 +45,19 @@ class ControleurAdministrateur extends ControleurUtilisateur
                 $allNotesCompetences[$idetudiant][$semestre] = $notesCompetences;
             }
 
-            $notesRessources = $etudiantRepository->recupererNotesRessourcesParEtudiant($idetudiant);
-            $allNotesRessources[$idetudiant] = $notesRessources;
+            $notesRessources = $etudiantRepository->recupererNotesModulesParEtudiant($idetudiant);
+            $allNotesModules[$idetudiant] = $notesRessources;
 
             $coeffsRessources = $etudiantRepository->recupererCoeffsRessourcesParEtudiant($idetudiant);
-            $allCoeffsRessources[$idetudiant] = $coeffsRessources;
+            $allCoeffsModules[$idetudiant] = $coeffsRessources;
         }
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profils',
-            'cheminCorpsVue' => 'etudiant/profil.php',
+            'cheminCorpsVue' => 'etudiant/detailNotes.php',
             'notesCompetences' => $allNotesCompetences,
-            'notesRessources' => $allNotesRessources,
-            'coeffsRessources' => $allCoeffsRessources,
+            'notesModules' => $allNotesModules,
+            'coeffsModules' => $allCoeffsModules,
             'etudiants' => $etudiants
         ]);
     }
@@ -65,7 +65,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
     public static function afficherCoefficientRessources()
     {
         $semestre = $_GET['semestre'] ?? 1;
-        $ressources = (new RessourceRepository())->getRessourcesParSemestre($semestre);
+        $ressources = (new RessourceRepository())->getModuleParSemestre($semestre);
         $competences = (new CompetenceRepository())->recuperer();
 
         self::afficherVue('vueGenerale.php', [

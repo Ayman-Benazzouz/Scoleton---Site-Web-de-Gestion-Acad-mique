@@ -10,43 +10,43 @@ class RessourceRepository extends AbstractRepository
 {
     protected function getNomTable(): string
     {
-        return 'ressources';
+        return 'modules';
     }
 
     protected function getNomClePrimaire(): string
     {
-        return 'id_ressource';
+        return 'id_module';
     }
 
     protected function getNomsColonnes(): array
     {
-        return ['id_ressource', 'semestre', 'nom'];
+        return ['id_module', 'semestre', 'nom'];
     }
 
-    protected function construireDepuisTableauSQL(array $ressourceFormatTableau): AbstractDataObject
+    protected function construireDepuisTableauSQL(array $moduleFormatTableau): AbstractDataObject
     {
         return new Ressource(
-            $ressourceFormatTableau['id_ressource'],
-            $ressourceFormatTableau['semestre'],
-            $ressourceFormatTableau['nom'],
+            $moduleFormatTableau['id_module'],
+            $moduleFormatTableau['semestre'],
+            $moduleFormatTableau['nom'],
         );
     }
 
-    protected function formatTableauSQL(AbstractDataObject $ressource): array
+    protected function formatTableauSQL(AbstractDataObject $module): array
     {
-        /** @var Ressource $ressource */
+        /** @var Ressource $module */
         return array(
-            "id_ressourceTag" => $ressource->getIdRessource(),
-            "semestreTag" => $ressource->getSemestre(),
-            "nomTag" => $ressource->getNom(),
+            "id_moduleTag" => $module->getIdRessource(),
+            "semestreTag" => $module->getSemestre(),
+            "nomTag" => $module->getNom(),
         );
     }
 
-    public function getCoefficientRessource($idRessource, $idCompetence) : int {
-        $sql = "SELECT coefficient FROM CoeffsRessources WHERE id_ressource = :id_ressourceTag AND id_competence = :id_competenceTag";
+    public function getCoefficientModule($idModule, $idCompetence) : int {
+        $sql = "SELECT coefficient FROM CoeffsModules WHERE id_module = :id_moduleTag AND id_competence = :id_competenceTag";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $values = [
-            'id_ressourceTag' => $idRessource,
+            'id_moduleTag' => $idModule,
             'id_competenceTag' => $idCompetence
         ];
 
@@ -56,12 +56,12 @@ class RessourceRepository extends AbstractRepository
     }
 
 
-    public function mettreAJourCoeff($idRessource,$coefficient,$idCompetence){
-        $sql = "UPDATE CoeffsRessources SET coefficient  = :coefficient WHERE id_ressource = :id_ressourceTag AND id_competence = :id_competenceTag";
+    public function mettreAJourCoeff($idModule, $coefficient, $idCompetence){
+        $sql = "UPDATE CoeffsModules SET coefficient  = :coefficient WHERE id_module = :id_moduleTag AND id_competence = :id_competenceTag";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $values = [
             'coefficient' => $coefficient,
-            'id_ressourceTag' => $idRessource,
+            'id_moduleTag' => $idModule,
             'id_competenceTag' => $idCompetence,
         ];
 
@@ -69,24 +69,24 @@ class RessourceRepository extends AbstractRepository
 
     }
 
-    public function getRessourcesParSemestre($numSemestre): array {
-        $sql = "SELECT * FROM Ressources WHERE semestre = :semestreTag";
+    public function getModuleParSemestre($numSemestre): array {
+        $sql = "SELECT * FROM Modules WHERE semestre = :semestreTag";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $values = ['semestreTag' => $numSemestre];
         $pdoStatement->execute($values);
         $resultat = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
 
         $tableau = [];
-        foreach ($resultat as $ressourceFormatTableau) {
-            $tableau[] = $this->construireDepuisTableauSQL($ressourceFormatTableau);
+        foreach ($resultat as $moduleFormatTableau) {
+            $tableau[] = $this->construireDepuisTableauSQL($moduleFormatTableau);
         }
 
         return $tableau;
     }
 
     public function reinitialiserCoefficients(): void {
-        $sql = "TRUNCATE TABLE CoeffsRessources;
-            INSERT INTO `CoeffsRessources` (`id_competence`, `id_ressource`, `coefficient`) VALUES
+        $sql = "TRUNCATE TABLE CoeffsModules;
+            INSERT INTO `CoeffsModules` (`id_competence`, `id_module`, `coefficient`) VALUES
                 (1, 'R1.01', 42),
                 (1, 'R1.02', 12),
                 (1, 'R1.10', 6),

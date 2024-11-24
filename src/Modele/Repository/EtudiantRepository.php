@@ -83,12 +83,12 @@ class EtudiantRepository extends AbstractRepository
         }
     }
 
-    public function recupererNotesRessourcesParEtudiant(int $idEtudiant): array
+    public function recupererNotesModulesParEtudiant(int $idEtudiant): array
     {
-        $sql = 'SELECT nr.id_ressource, r.nom, r.semestre, nr.note 
-            FROM NotesRessources nr
-            JOIN Ressources r ON nr.id_ressource = r.id_ressource
-            WHERE nr.id_etudiant = :id_etudiantTag';
+        $sql = 'SELECT nm.id_module, m.nom, m.semestre, nm.note 
+            FROM NotesModules nm
+            JOIN Modules m ON nm.id_module = m.id_module
+            WHERE nm.id_etudiant = :id_etudiantTag';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
         if ($idEtudiant <= 0) {
@@ -109,12 +109,12 @@ class EtudiantRepository extends AbstractRepository
 
     public function recupererCoeffsRessourcesParEtudiant(int $idEtudiant): array
     {
-        $sql = 'SELECT cr.id_competence, cr.id_ressource, cr.coefficient, r.nom as nom_ressource, c.nom as nom_competence
-            FROM CoeffsRessources cr
-            JOIN Ressources r ON cr.id_ressource = r.id_ressource
-            JOIN Competences c ON cr.id_competence = c.id_competence
-            JOIN NotesRessources nr ON cr.id_ressource = nr.id_ressource
-            WHERE nr.id_etudiant = :id_etudiantTag';
+        $sql = 'SELECT cm.id_competence, cm.id_module, cm.coefficient, m.nom as nom_module, c.nom as nom_competence
+            FROM CoeffsModules cm
+            JOIN Modules m ON cm.id_module = m.id_module
+            JOIN Competences c ON cm.id_competence = c.id_competence
+            JOIN NotesModules nm ON cm.id_module = nm.id_module
+            WHERE nm.id_etudiant = :id_etudiantTag';
 
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 

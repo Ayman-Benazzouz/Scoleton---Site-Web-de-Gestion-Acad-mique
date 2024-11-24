@@ -5,8 +5,8 @@ use App\Scoleton\Modele\DataObject\Etudiant;
 
 /**
  * @var array $notesCompetences
- * @var array $notesRessources
- * @var array $coeffsRessources
+ * @var array $notesModules
+ * @var array $coeffsModules
  * @var Etudiant[] $etudiants
  */
 ?>
@@ -15,8 +15,8 @@ use App\Scoleton\Modele\DataObject\Etudiant;
     <?php foreach ($etudiants as $etudiant):
         $idetudiantURL = urlencode($etudiant->getIdEtudiant());
         $etudiantNotesCompetences = $notesCompetences[$etudiant->getIdEtudiant()];
-        $etudiantNotesRessources = $notesRessources[$etudiant->getIdEtudiant()];
-        $etudiantCoeffsRessources = $coeffsRessources[$etudiant->getIdEtudiant()];
+        $etudiantNotesModules = $notesModules[$etudiant->getIdEtudiant()];
+        $etudiantCoeffsModules = $coeffsModules[$etudiant->getIdEtudiant()];
         ?>
         <h2>Informations de l'Étudiant</h2>
         <table>
@@ -41,11 +41,11 @@ use App\Scoleton\Modele\DataObject\Etudiant;
                 <td><?= htmlspecialchars($etudiant->getBac()) ?></td>
             </tr>
         </table>
-        <?php for ($semestre = 1; $semestre <= 4; $semestre++): ?>
+        <?php for ($semestre = 1; $semestre <= 5; $semestre++): ?>
         <?php
-        $competences = array_unique(array_column($etudiantCoeffsRessources, 'nom_competence'));
-        $ressources = array_filter($etudiantNotesRessources, function($r) use ($semestre) { return $r['semestre'] == $semestre; });
-        if (!empty($ressources)):
+        $competences = array_unique(array_column($etudiantCoeffsModules, 'nom_competence'));
+        $modules = array_filter($etudiantNotesModules, function($m) use ($semestre) { return $m['semestre'] == $semestre; });
+        if (!empty($modules)):
             ?>
             <h3>Semestre <?= $semestre ?></h3>
             <table>
@@ -79,18 +79,18 @@ use App\Scoleton\Modele\DataObject\Etudiant;
                 </tr>
                 </thead>
                 <tbody>
-                <?php foreach ($ressources as $ressource): ?>
+                <?php foreach ($modules as $module): ?>
                     <tr>
-                        <td><?= htmlspecialchars($ressource['id_ressource'] . ' - ' . $ressource['nom']) ?></td>
+                        <td><?= htmlspecialchars($module['id_module'] . ' - ' . $module['nom']) ?></td>
                         <?php foreach ($competences as $competence): ?>
                             <td>
                                 <?php
-                                $coeff = array_filter($etudiantCoeffsRessources, function($cr) use ($ressource, $competence) {
-                                    return $cr['id_ressource'] == $ressource['id_ressource'] && $cr['nom_competence'] == $competence;
+                                $coeff = array_filter($etudiantCoeffsModules, function($cm) use ($module, $competence) {
+                                    return $cm['id_module'] == $module['id_module'] && $cm['nom_competence'] == $competence;
                                 });
                                 if (!empty($coeff)) {
                                     $coeffValue = current($coeff)['coefficient'];
-                                    echo htmlspecialchars(round($ressource['note'], 2));
+                                    echo htmlspecialchars(round($module['note'], 2));
                                     echo ' <span style="color: gray; font-size: 0.8em;">(' . htmlspecialchars($coeffValue) . ')</span>';
                                 }
                                 ?>
