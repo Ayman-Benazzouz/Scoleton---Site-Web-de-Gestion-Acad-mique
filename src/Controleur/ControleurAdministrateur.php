@@ -150,13 +150,30 @@ class ControleurAdministrateur extends ControleurUtilisateur
     static public function ajouterMatiere(): void
     {
         $nomMatiere = $_GET['nomMatiere'] ?? '';
+        $parcours = $_GET['parcours'] ?? null;
+
+
+        if (empty($nomMatiere) || empty($parcours)) {
+            die("Le nom de la matière et du parcours sont requis !");
+        }
+
+        $repo = new RessourceRepository();
+        $repo->ajouterMatiere($nomMatiere,$parcours);
+
+        self::afficherMatieres();
+    }
+
+    static public function supprimerMatiere(): void
+    {
+        $nomMatiere = $_GET['nomMatiere'] ?? '';
+
 
         if (empty($nomMatiere)) {
             die("Le nom de la matière est requis !");
         }
 
         $repo = new RessourceRepository();
-        $repo->ajouterMatiere($nomMatiere);
+        $repo->supprimerMatiere($nomMatiere);
 
         self::afficherMatieres();
     }
@@ -184,18 +201,17 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $nomMatiere = $_GET['nomMatiere'] ?? null;
         $associer = $_GET['associer'] ?? [];
         $coefficients = $_GET['coef'] ?? [];
+        $semestre = $_GET['semestre'] ?? '';
 
         if (!$nomMatiere) {
             die("Le nom de la matière est requis !");
         }
-
         $argCoefRepo = new RessourceRepository();
 
-        //$ressourcesAssociees = $argCoefRepo->recupererRessourcesAssociees($nomMatiere);
-        if(!empty($associer)) {
-            $ressourcesAssociees = $argCoefRepo->recupererToutesLesRessources($nomMatiere, '');
-            $ressourcesADissocier = array_diff(array_column($ressourcesAssociees, 'id_ressource'), $associer);
 
+        if(!empty($associer)) {
+            $ressourcesAssociees = $argCoefRepo->recupererToutesLesRessources($nomMatiere, $semestre);
+            $ressourcesADissocier = array_diff(array_column($ressourcesAssociees, 'id_ressource'), $associer);
 
             // Supprimer les anciennes associations
             foreach ($ressourcesADissocier as $idRessource) {
