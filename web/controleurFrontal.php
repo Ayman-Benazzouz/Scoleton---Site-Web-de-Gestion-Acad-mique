@@ -91,9 +91,9 @@ if (class_exists($nomDeClasseControleur)) {
         if (!in_array($action, get_class_methods(App\Scoleton\Controleur\ControleurEtudiant::class))) {
             $action = 'afficherErreur';
         }
-        $boolEtudiantID = isset($_GET['idetudiant']);
+        $boolEtudiantID = isset($_GET['id']);
         if ($boolEtudiantID) {
-            $etudiantID = $_GET['idetudiant'];
+            $etudiantID = $_GET['id'];
             ControleurEtudiant::$action($etudiantID);
         } else {
             ControleurEtudiant::$action();

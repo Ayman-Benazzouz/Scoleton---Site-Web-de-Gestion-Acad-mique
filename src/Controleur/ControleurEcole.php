@@ -54,7 +54,7 @@ class ControleurEcole extends ControleurUtilisateur
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
-            'cheminCorpsVue' => 'etudiant/profils.php',
+            'cheminCorpsVue' => 'etudiant/profil.php',
             'notesCompetences' => [$idetudiant => $notesCompetences],
             'notesRessources' => [$idetudiant => $notesRessources],
             'coeffsRessources' => [$idetudiant => $coeffsRessources],
