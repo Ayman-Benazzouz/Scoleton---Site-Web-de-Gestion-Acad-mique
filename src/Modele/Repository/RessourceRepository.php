@@ -240,12 +240,12 @@ class RessourceRepository extends AbstractRepository
     public function recupererToutesLesRessources(string $nomMatiere, ?string $semestre): array {
 
         $sql = "
-        SELECT r.id_ressource, acr.nom_agregation, r.nom, r.semestre,
+        SELECT r.id_module, acr.nom_agregation, r.nom, r.semestre,
             IFNULL(acr.coefficient, 0) AS coef,
             IF(acr.nom_agregation IS NOT NULL, 1, 0) AS associee
-        FROM Ressources r
-        LEFT JOIN AgrCoeffsRessources acr
-        ON r.id_ressource = acr.id_ressource AND acr.nom_agregation = :nomMatiere
+        FROM Modules r
+        LEFT JOIN AgrCoeffsModules acr
+        ON r.id_module = acr.id_module AND acr.nom_agregation = :nomMatiere
     ";
         $params = ['nomMatiere' => $nomMatiere];
 
@@ -261,7 +261,7 @@ class RessourceRepository extends AbstractRepository
 
     public function associerRessourceAMatiere(string $nomMatiere, string $idRessource, float $coef): void {
         $sql = "
-        INSERT INTO AgrCoeffsRessources (nom_agregation, id_ressource, coefficient)
+        INSERT INTO AgrCoeffsModules (nom_agregation, id_module, coefficient)
         VALUES (:nomMatiere, :idRessource, :coef)
         ON DUPLICATE KEY UPDATE coefficient = :coef
     ";
@@ -276,8 +276,8 @@ class RessourceRepository extends AbstractRepository
 
     public function dissocierRessourceDeMatiere(string $nomMatiere, string $idRessource): void {
         $sql = "
-        DELETE FROM AgrCoeffsRessources
-        WHERE nom_agregation = :nomMatiere AND id_ressource = :idRessource
+        DELETE FROM AgrCoeffsModules
+        WHERE nom_agregation = :nomMatiere AND id_module = :idRessource
     ";
 
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
@@ -288,13 +288,19 @@ class RessourceRepository extends AbstractRepository
     }
 
     public function recupererToutesLesMatieres(): array {
-        $sql = "SELECT nom_agregation FROM Agregation ORDER BY nom_agregation";
+        $sql = "SELECT nom_agregation, parcours FROM Agregation ORDER BY nom_agregation";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
         return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function ajouterMatiere(string $nomMatiere): void {
-        $sql = "INSERT INTO Agregation (nom_agregation) VALUES (:nomMatiere)";
+    public function ajouterMatiere(string $nomMatiere, string $parcours): void {
+        $sql = "INSERT INTO Agregation (nom_agregation, parcours) VALUES (:nomMatiere, :parcours)";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['nomMatiere' => $nomMatiere, 'parcours' => $parcours]);
+    }
+
+    public function supprimerMatiere(string $nomMatiere): void {
+        $sql = "DELETE FROM Agregation WHERE nom_agregation = (:nomMatiere)";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $pdoStatement->execute(['nomMatiere' => $nomMatiere]);
     }
