@@ -381,6 +381,42 @@ iframe {
     border-color: #ebccd1;
 }
 
+
+/* agrégation */
+
+.elementajouter {
+    flex-direction: column; !important;
+}
+
+.matiere-link {
+    color: #c42a3f;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.matiere-link:hover {
+    background-color: #f8d7da;
+    color: #8b1d2b;
+}
+
+.matiere-nom {
+    font-weight: bold;
+}
+
+.matiere-parcours {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
+
 /* responsive */
 
 @media (max-width: 768px) {
