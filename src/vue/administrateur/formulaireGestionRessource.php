@@ -25,6 +25,7 @@
         <input type="hidden" name="controleur" value="administrateur">
         <input type="hidden" name="action" value="mettreAJourRessourcesMatiere">
         <input type="hidden" name="nomMatiere" value="<?= htmlspecialchars($nomMatiere) ?>">
+        <input type="hidden" name="semestre" value="<?= htmlspecialchars($semestre) ?>">
 
         <table>
             <thead>
@@ -39,17 +40,17 @@
             <tbody>
             <?php foreach ($ressources as $ressource): ?>
                 <tr>
-                  <td><?= htmlspecialchars($ressource['id_ressource']) ?></td>
+                  <td><?= htmlspecialchars($ressource['id_module']) ?></td>
                     <td><?= htmlspecialchars($ressource['nom']) ?></td>
                      <td> <?= htmlspecialchars($ressource['semestre']) ?></td>
                     <td>
-                        <input type="number" name="coef[<?= $ressource['id_ressource'] ?>]"
+                        <input type="number" name="coef[<?= $ressource['id_module'] ?>]"
                                value="<?= htmlspecialchars($ressource['coef'] ?? 1) ?>"
                                step="1" min="0">
                     </td>
                     <td>
                         <input type="checkbox" name="associer[]"
-                               value="<?= htmlspecialchars($ressource['id_ressource']) ?>"
+                               value="<?= htmlspecialchars($ressource['id_module']) ?>"
                         <?= !empty($ressource['associee']) && $ressource['associee'] == 1 ? 'checked' : '' ?>
                     </td>
                 </tr>
