@@ -23,7 +23,7 @@ $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($control
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Mise à jour des coefficients
     if (isset($_POST['action']) && $_POST['action'] === 'mettreAJourCoeff') {
-        $ressourceRepository = new App\Scoleton\Modele\Repository\RessourceRepository();
+        $ressourceRepository = new App\Scoleton\Modele\Repository\ModuleRepository();
 
         $idRessources = $_POST['idRessources'] ?? [];
         $idCompetences = $_POST['idCompetences'] ?? [];

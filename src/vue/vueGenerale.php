@@ -31,7 +31,7 @@ use App\Scoleton\Lib\ConnexionUtilisateur;
                 <?php endif; if (ConnexionUtilisateur::estAdministrateur()): ?>
                     <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils">Seuils</a></li>
                     <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherCoefficientRessources&semestre=1">Coefficients</a></li>
-                    <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherMatieres">Agregation</a></li>
+                    <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherAgregations">Agregation</a></li>
                 <?php endif; ?>
                 <li><a href="https://iut-montpellier-sete.edu.umontpellier.fr/">L'IUT</a></li>
                 <li><a href="#">Contact</a></li>

@@ -1,11 +1,11 @@
 <?php
-/** @var Ressource[] $ressources */
+/** @var Module[] $ressources */
 /** @var int $semestre */
 /** @var Competence[] $competences */
 
 use App\Scoleton\Modele\DataObject\Competence;
-use App\Scoleton\Modele\DataObject\Ressource;
-use App\Scoleton\Modele\Repository\RessourceRepository;
+use App\Scoleton\Modele\DataObject\Module;
+use App\Scoleton\Modele\Repository\ModuleRepository;
 
 $semestres = [1, 2, 3, 4];
 ?>
@@ -41,13 +41,13 @@ $semestres = [1, 2, 3, 4];
             <tbody>
             <?php foreach ($ressources as $ressource): ?>
                 <tr>
-                    <td style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($ressource->getIdRessource()) ?></td>
+                    <td style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($ressource->getIdModule()) ?></td>
                     <td style="border: 1px solid #ddd; padding: 8px;"><?= htmlspecialchars($ressource->getNom()) ?></td>
                     <?php foreach ($competences as $competence):
-                        $coefficient = (new RessourceRepository())->getCoefficientModule($ressource->getIdRessource(), $competence->getIdCompetence());
+                        $coefficient = (new ModuleRepository())->getCoefficientModule($ressource->getIdModule(), $competence->getIdCompetence());
                         ?>
                         <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">
-                            <input type="hidden" name="idRessources[]" value="<?= htmlspecialchars($ressource->getIdRessource()) ?>">
+                            <input type="hidden" name="idRessources[]" value="<?= htmlspecialchars($ressource->getIdModule()) ?>">
                             <input type="hidden" name="idCompetences[]" value="<?= htmlspecialchars($competence->getIdCompetence()) ?>">
                             <input type="number" name="coefficients[]" value="<?= htmlspecialchars($coefficient) ?>" required style="width: 60px; text-align: center;">
                         </td>
