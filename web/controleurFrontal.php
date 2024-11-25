@@ -15,7 +15,7 @@ $chargeurDeClasse->register();
 $chargeurDeClasse->addNamespace('App\Scoleton', __DIR__ . '/../src');
 
 // On récupère le controleur passée dans l'URL
-$controleur = $_GET['controleur'] ?? 'utilisateur';
+$controleur = $_GET['controleur'] ?? $_POST['controleur'] ?? 'utilisateur';
 
 // On récupère le nom de la classe du controleur
 $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($controleur);
@@ -66,8 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 if (class_exists($nomDeClasseControleur)) {
-    $action = $_GET['action'] ?? 'afficherAccueil';
-
+    $action = $_GET['action'] ?? $_POST['action'] ?? 'afficherAccueil';
+    
     if ($controleur === 'administrateur') {
         $action = $_POST['action'] ?? $_GET['action'] ?? 'afficherAccueil';
 
