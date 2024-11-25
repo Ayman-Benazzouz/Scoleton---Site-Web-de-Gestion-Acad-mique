@@ -3,14 +3,14 @@
 namespace App\Scoleton\Modele\Repository;
 
 use App\Scoleton\Modele\DataObject\AbstractDataObject;
-use App\Scoleton\Modele\DataObject\Ressource;
+use App\Scoleton\Modele\DataObject\Module;
 use PDO;
 
-class RessourceRepository extends AbstractRepository
+class ModuleRepository extends AbstractRepository
 {
     protected function getNomTable(): string
     {
-        return 'modules';
+        return 'Modules';
     }
 
     protected function getNomClePrimaire(): string
@@ -25,7 +25,7 @@ class RessourceRepository extends AbstractRepository
 
     protected function construireDepuisTableauSQL(array $moduleFormatTableau): AbstractDataObject
     {
-        return new Ressource(
+        return new Module(
             $moduleFormatTableau['id_module'],
             $moduleFormatTableau['semestre'],
             $moduleFormatTableau['nom'],
@@ -34,9 +34,9 @@ class RessourceRepository extends AbstractRepository
 
     protected function formatTableauSQL(AbstractDataObject $module): array
     {
-        /** @var Ressource $module */
+        /** @var Module $module */
         return array(
-            "id_moduleTag" => $module->getIdRessource(),
+            "id_moduleTag" => $module->getIdModule(),
             "semestreTag" => $module->getSemestre(),
             "nomTag" => $module->getNom(),
         );
@@ -285,23 +285,5 @@ class RessourceRepository extends AbstractRepository
             'nomMatiere' => $nomMatiere,
             'idRessource' => $idRessource
         ]);
-    }
-
-    public function recupererToutesLesMatieres(): array {
-        $sql = "SELECT nom_agregation, parcours FROM Agregation ORDER BY nom_agregation";
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
-        return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    public function ajouterMatiere(string $nomMatiere, string $parcours): void {
-        $sql = "INSERT INTO Agregation (nom_agregation, parcours) VALUES (:nomMatiere, :parcours)";
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $pdoStatement->execute(['nomMatiere' => $nomMatiere, 'parcours' => $parcours]);
-    }
-
-    public function supprimerMatiere(string $nomMatiere): void {
-        $sql = "DELETE FROM Agregation WHERE nom_agregation = (:nomMatiere)";
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $pdoStatement->execute(['nomMatiere' => $nomMatiere]);
     }
 }

@@ -6,9 +6,11 @@ require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Administrateur;
+use App\Scoleton\Modele\DataObject\Agregation;
+use App\Scoleton\Modele\Repository\AgregationRepository;
 use App\Scoleton\Modele\Repository\CompetenceRepository;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
-use App\Scoleton\Modele\Repository\RessourceRepository;
+use App\Scoleton\Modele\Repository\ModuleRepository;
 use App\Scoleton\Modele\Repository\SeuilAvisPDFRepository;
 
 class ControleurAdministrateur extends ControleurUtilisateur
@@ -65,7 +67,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
     public static function afficherCoefficientRessources()
     {
         $semestre = $_GET['semestre'] ?? 1;
-        $ressources = (new RessourceRepository())->getModuleParSemestre($semestre);
+        $ressources = (new ModuleRepository())->getModuleParSemestre($semestre);
         $competences = (new CompetenceRepository())->recuperer();
 
         self::afficherVue('vueGenerale.php', [
@@ -78,11 +80,8 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function afficherFormulaireSeuils()
     {
-        $seuilRepo = new SeuilAvisPDFRepository();
-        $competenceRepo = new CompetenceRepository();
-
-        $poursuitesEtudes = $seuilRepo->getPoursuiteEtudes();
-        $competences = $competenceRepo->recuperer();
+        $poursuitesEtudes = (new SeuilAvisPDFRepository())->getPoursuiteEtudes();
+        $competences = (new CompetenceRepository())->recuperer();
 
         self::afficherVue('vueGenerale.php', [
             'poursuitesEtudes' => $poursuitesEtudes,
@@ -129,53 +128,42 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function reinitialiserCoefficients(): void {
-        $ressourceRepo = new RessourceRepository();
+        $ressourceRepo = new ModuleRepository();
         $ressourceRepo->reinitialiserCoefficients();
         self::afficherCoefficientRessources();
     }
 
 
-    static function afficherMatieres(): void
-    {
-        $repo = new RessourceRepository();
-        $matieres = $repo->recupererToutesLesMatieres();
+    // GESTION DES AGREGATIONS
 
+    static function afficherAgregations(): void
+    {
+        $agregations = (new AgregationRepository())->recuperer();
 
         self::afficherVue('vueGenerale.php', [
-            'matieres' => $matieres,
+            'agregations' => $agregations,
             'cheminCorpsVue' => 'administrateur/formulaireGestionAgregation.php'
         ]);
     }
 
-    static public function ajouterMatiere(): void
+    static public function ajouterAgregation(): void
     {
-        $nomMatiere = $_GET['nomMatiere'] ?? '';
-        $parcours = $_GET['parcours'] ?? null;
+        $nom_agregation = $_GET['nom_agregation'];
+        $parcours = $_GET['parcours'];
 
+        $agregation = new Agregation($nom_agregation, $parcours);
+        (new AgregationRepository())->ajouter($agregation);
 
-        if (empty($nomMatiere) || empty($parcours)) {
-            die("Le nom de la matière et du parcours sont requis !");
-        }
-
-        $repo = new RessourceRepository();
-        $repo->ajouterMatiere($nomMatiere,$parcours);
-
-        self::afficherMatieres();
+        self::afficherAgregations();
     }
 
-    static public function supprimerMatiere(): void
+    static public function supprimerAgregation(): void
     {
-        $nomMatiere = $_GET['nomMatiere'] ?? '';
+        $nom_agregation = $_GET['nom_agregation'];
 
+        (new AgregationRepository())->supprimer($nom_agregation);
 
-        if (empty($nomMatiere)) {
-            die("Le nom de la matière est requis !");
-        }
-
-        $repo = new RessourceRepository();
-        $repo->supprimerMatiere($nomMatiere);
-
-        self::afficherMatieres();
+        self::afficherAgregations();
     }
 
   static public function afficherRessourcesMatiere(): void {
@@ -186,7 +174,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
             die("Le nom de la matière est requis !");
         }
 
-        $ressourceRepo = new RessourceRepository();
+        $ressourceRepo = new ModuleRepository();
         $ressources = $ressourceRepo->recupererToutesLesRessources($nomMatiere, $semestre);
 
       self::afficherVue('vueGenerale.php', [
@@ -206,7 +194,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
         if (!$nomMatiere) {
             die("Le nom de la matière est requis !");
         }
-        $argCoefRepo = new RessourceRepository();
+        $argCoefRepo = new ModuleRepository();
 
 
         if(!empty($associer)) {

@@ -1,33 +1,39 @@
-<main class="elementajouter">
-    <h1>Gestion des Matières</h1>
+<?php
 
-    <!-- Liste des matières -->
+use App\Scoleton\Modele\DataObject\Agregation;
+
+/** @var Agregation[] $agregations */
+?>
+<main class="elementajouter">
+    <h1>Gestion des Agrégations</h1>
+
+    <!-- Liste des agrégations -->
     <section style="margin-right: 500px">
-        <h2>Liste des matières</h2>
+        <h2>Liste des agrégations</h2>
         <ul>
-            <?php /** @var Array $matieres */ foreach ($matieres as $matiere): ?>
+            <?php foreach ($agregations as $agregation): ?>
                 <li>
-                    <a href="/sae3a-base/web/controleurFrontal.php?controleur=administrateur&action=afficherRessourcesMatiere&nomMatiere=<?= urlencode($matiere['nom_agregation']) ?>"
+                    <a href="/sae3a-base/web/controleurFrontal.php?controleur=administrateur&action=afficherRessourcesMatiere&nomMatiere=<?= urlencode($agregation->getNomAgregation()) ?>"
                        class="matiere-link">
-                        <span class="matiere-nom"><?= htmlspecialchars($matiere['nom_agregation']) ?></span>
-                        <span class="matiere-parcours"><?= htmlspecialchars($matiere['parcours']) ?></span>
+                        <span class="matiere-nom"><?= htmlspecialchars($agregation->getNomAgregation()) ?></span>
+                        <span class="matiere-parcours"><?= htmlspecialchars($agregation->getParcours()) ?></span>
                     </a>
-                    <a href="controleurFrontal.php?action=supprimerMatiere&controleur=administrateur&nomMatiere=<?= urlencode($matiere['nom_agregation']) ?>" style="color: #eaaa0b;">Supprimer</a><br>
+                    <a href="controleurFrontal.php?action=supprimerAgregation&controleur=administrateur&nom_agregation=<?= urlencode($agregation->getNomAgregation()) ?>" style="color: #eaaa0b;">Supprimer</a><br>
 
                 </li>
             <?php endforeach; ?>
         </ul>
     </section>
 
-    <!-- Ajouter une nouvelle matière -->
+    <!-- Ajouter une nouvelle agrégation -->
     <section>
-        <h2>Ajouter une matière</h2>
+        <h2>Ajouter une agrégation</h2>
         <form action="controleurFrontal.php" method="get">
             <input type="hidden" name="controleur" value="administrateur">
-            <input type="hidden" name="action" value="ajouterMatiere">
+            <input type="hidden" name="action" value="ajouterAgregation">
 
-            <label for="nomMatiere">Nom de la matière :</label>
-            <input type="text" id="nomMatiere" name="nomMatiere" required>
+            <label for="nomAgregation">Nom de l'agrégation :</label>
+            <input type="text" id="nomAgregation" name="nom_agregation" required>
 
             <label for="parcours">Choisissez un parcours :</label>
             <select id="parcours" name="parcours">
