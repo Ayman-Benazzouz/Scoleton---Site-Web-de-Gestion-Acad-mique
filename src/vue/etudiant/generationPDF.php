@@ -125,4 +125,3 @@ $pdf->Cell(0, 10, mb_convert_encoding("Signature du Responsable des Poursuites d
 $pdf->Cell(0, 10, mb_convert_encoding("par délégation du chef de département", 'ISO-8859-1', 'UTF-8'), 0, 1, 'R'); // Deuxième ligne, alignée à droite
 
 $pdf->Output();
-?>

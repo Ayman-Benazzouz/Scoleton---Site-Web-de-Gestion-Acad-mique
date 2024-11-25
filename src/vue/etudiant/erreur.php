@@ -5,4 +5,3 @@ if(empty($messageErreur)) {
     /** @var String  $messageErreur */
     echo "Problème avec l’utilisateur : $messageErreur";
 }
-?>

@@ -52,6 +52,4 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
             </div>
         </form>
     </section>
-
 </main>
-

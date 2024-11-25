@@ -137,6 +137,4 @@ class ControleurEcole extends ControleurUtilisateur
             self::afficherErreur("Erreur : Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
         }
     }
-
-
 }

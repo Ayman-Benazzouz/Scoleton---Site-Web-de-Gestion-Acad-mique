@@ -50,6 +50,4 @@ class Ressource extends AbstractDataObject
     {
         $this->nom = $nom;
     }
-
-
 }

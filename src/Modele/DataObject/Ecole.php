@@ -46,6 +46,4 @@ class Ecole extends Utilisateur
     public function __toString(): string {
         return "Utilisateur: {$this->nom_utilisateur}";
     }
-
-
 }

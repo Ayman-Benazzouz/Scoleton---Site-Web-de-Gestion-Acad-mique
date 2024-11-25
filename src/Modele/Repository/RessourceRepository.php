@@ -304,6 +304,4 @@ class RessourceRepository extends AbstractRepository
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $pdoStatement->execute(['nomMatiere' => $nomMatiere]);
     }
-
-
 }

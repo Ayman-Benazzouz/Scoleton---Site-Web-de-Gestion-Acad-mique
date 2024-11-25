@@ -50,7 +50,4 @@ abstract class UtilisateurRepository extends AbstractRepository
 
         return $pdoStatement->fetchColumn() ?: null;
     }
-
-
-
 }

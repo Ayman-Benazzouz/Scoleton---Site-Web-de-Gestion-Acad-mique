@@ -126,4 +126,3 @@ if (class_exists($nomDeClasseControleur)) {
 } else {
     ControleurUtilisateur::afficherErreur("Ce controleur n'existe pas");
 }
-?>

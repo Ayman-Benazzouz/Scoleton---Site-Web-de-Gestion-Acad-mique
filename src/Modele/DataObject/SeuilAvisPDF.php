@@ -62,5 +62,4 @@ class SeuilAvisPDF extends AbstractDataObject
     {
         $this->valeur_seuil = $valeur_seuil;
     }
-
 }

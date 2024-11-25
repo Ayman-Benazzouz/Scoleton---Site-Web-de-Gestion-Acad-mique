@@ -80,6 +80,4 @@ class SeuilAvisPDFRepository extends AbstractRepository
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
         return $pdoStatement->fetchAll(PDO::FETCH_COLUMN);
     }
-
-
 }

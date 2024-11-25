@@ -54,4 +54,3 @@ echo '</table>';
 echo '<input type="submit" value="Mettre à jour les seuils" style="margin-top: 20px; padding: 5px 10px;">';
 echo '</form>';
 echo '</div>';
-?>
