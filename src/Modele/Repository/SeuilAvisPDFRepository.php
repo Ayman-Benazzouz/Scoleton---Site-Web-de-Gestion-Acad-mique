@@ -99,6 +99,33 @@ class SeuilAvisPDFRepository extends AbstractRepository
         ];
         $pdoStatement->execute($values);
     }
+    public function getNotesAgregationParEtudiant(int $idEtudiant): array {
+        $sql = "
+        SELECT semestre, nom_agregation, note 
+        FROM NotesAgregation 
+        WHERE id_etudiant = :idEtudiant
+        ORDER BY semestre, nom_agregation";
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['idEtudiant' => $idEtudiant]);
+
+        $result = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        $agregations = [];
+        foreach ($result as $row) {
+            $semestre = (int)$row['semestre'];
+            $nomAgregation = $row['nom_agregation'];
+            $note = (float)$row['note'];
+
+            if (!isset($agregations[$semestre])) {
+                $agregations[$semestre] = [];
+            }
+            $agregations[$semestre][$nomAgregation] = $note;
+        }
+
+        return $agregations;
+    }
+
 
 
 

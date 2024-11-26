@@ -2,10 +2,12 @@
 use App\Scoleton\Modele\DataObject\Etudiant;
 
 /** @var Etudiant $etudiant */
-/** @var array $notesCompetences */
+/** @var array $notesAgregations */
+/** @var array $agregations */
 ?>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <body>
 
 <div class="chart-container" style="width: 100%; height: 80vh; display: flex; justify-content: center; align-items: center;">
@@ -13,80 +15,61 @@ use App\Scoleton\Modele\DataObject\Etudiant;
 </div>
 
 <script>
-    const notesCompetences = <?php echo json_encode($notesCompetences); ?>;
+    const notesAgregation = <?php echo json_encode($notesAgregations); ?>;
     const labels = [1, 2, 3, 4]; // Semestres
+    const agregations = <?php echo json_encode($agregations); ?>;
 
-    const datasets = [];
+    const ctx = document.getElementById('progressionChart').getContext('2d');
+    let progressionChart = null;
 
-    const competences = ['Réaliser', 'Optimiser', 'Administrer', 'Gérer', 'Conduire', 'Collaborer'];
+    // Fonction pour récupérer les données d'une agrégation spécifique
+    function getAgregationData(agregation) {
+        return labels.map(semestre => {
+            const semestreNotes = notesAgregation[semestre] || {}; // Si le semestre n'existe pas, un objet vide est retourné
+            const agregationData = semestreNotes[agregation]; // Récupère la note pour l'agrégation
+            return agregationData !== undefined ? agregationData : null; // Si aucune donnée n'est trouvée, renvoie null
+        });
+    }
 
-    competences.forEach((competence, index) => {
-        const data = labels.map(semestre => {
-            const semestreNotes = notesCompetences[semestre] || [];
-            const competenceData = semestreNotes.find(note => note.nom === competence);
-            return competenceData ? parseFloat(competenceData.note) : null;
+    // Créer le graphique initialement
+    function createChart() {
+        const datasets = agregations.map(agregation => {
+            const data = getAgregationData(agregation); // Récupère les données pour l'agrégation
+            return {
+                label: agregation,
+                data: data,
+                fill: false,
+                borderColor: 'hsl(' + Math.random() * 360 + ', 70%, 50%)', // Couleur aléatoire pour chaque agrégation
+                tension: 0.1
+            };
         });
 
-        datasets.push({
-            label: competence,
-            data: data,
-            fill: false,
-            borderColor: `hsl(${(index * 60) % 360}, 70%, 50%)`,
-            tension: 0.1
-        });
-    });
-
-    const config = {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: datasets
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    min: 0,
-                    max: 20,
-                    title: { display: true, text: 'Notes' }
-                },
-                x: {
-                    title: { display: true, text: 'Semestres' },
-                }
+        progressionChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels, // Semestres
+                datasets: datasets // Ajouter toutes les courbes d'agrégations
             },
-            plugins: {
-                legend: {
-                    labels: {
-                        usePointStyle: true,
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: 20,
+                        title: { display: true, text: 'Notes' }
                     },
-                    onClick: function(e, legendItem, legend) {
-                        const index = legendItem.datasetIndex;
-                        const ci = legend.chart;
-                        const meta = ci.getDatasetMeta(index);
-
-                        if (meta.hidden === null) {
-                            ci.data.datasets.forEach((dataset, i) => {
-                                if (i !== index) {
-                                    ci.getDatasetMeta(i).hidden = true;
-                                }
-                            });
-                            meta.hidden = false;
-                        } else {
-                            meta.hidden = null;
-                            ci.data.datasets.forEach((dataset, i) => {
-                                if (i !== index) {
-                                    ci.getDatasetMeta(i).hidden = false;
-                                }
-                            });
-                        }
-                        ci.update();
+                    x: {
+                        title: { display: true, text: 'Semestres' },
                     }
                 }
             }
-        }
-    };
-    new Chart(document.getElementById('progressionChart'), config);
+        });
+    }
+
+    // Initialiser le graphique
+    createChart();
+
 </script>
 
 </body>
