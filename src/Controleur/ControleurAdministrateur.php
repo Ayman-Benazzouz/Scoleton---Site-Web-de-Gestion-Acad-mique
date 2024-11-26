@@ -79,17 +79,17 @@ class ControleurAdministrateur extends ControleurUtilisateur
     public static function afficherFormulaireSeuils()
     {
         $seuilRepo = new SeuilAvisPDFRepository();
-        $competenceRepo = new CompetenceRepository();
 
         $poursuitesEtudes = $seuilRepo->getPoursuiteEtudes();
-        $competences = $competenceRepo->recuperer();
+        $agregations = $seuilRepo->getAgregation();
 
         self::afficherVue('vueGenerale.php', [
             'poursuitesEtudes' => $poursuitesEtudes,
-            'competences' => $competences,
+            'agregations' => $agregations,
             'cheminCorpsVue' => 'administrateur/formulaireMiseAJourSeuil.php'
         ]);
     }
+
 
     public static function afficherCourbeProgression()
     {
@@ -226,4 +226,24 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
         self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherRessourcesMatiere&nomMatiere=" . urlencode($nomMatiere));
     }
+
+    public static function creerSeuil() {
+        if (isset($_GET['nom_poursuite'], $_GET['nom_agregation'], $_GET['valeur_seuil'])) {
+            $nomPoursuite = $_GET['nom_poursuite'];
+            $nomAgregation = $_GET['nom_agregation'];
+            $valeurSeuil = (float)$_GET['valeur_seuil'];
+
+            $seuilRepo = new SeuilAvisPDFRepository();
+
+            $seuilExistant = $seuilRepo->getSeuilParPoursuiteEtude($nomPoursuite, $nomAgregation);
+            if ($seuilExistant > 0) {
+                $seuilRepo->mettreAJourSeuil($nomPoursuite, $nomAgregation, $valeurSeuil);
+            } else {
+                $seuilRepo->creerSeuil($nomPoursuite, $nomAgregation, $valeurSeuil);
+            }
+        }
+        self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
+
+    }
+
 }

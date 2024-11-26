@@ -20,51 +20,6 @@ $controleur = $_GET['controleur'] ?? 'utilisateur';
 // On récupère le nom de la classe du controleur
 $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($controleur);
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Mise à jour des coefficients
-    if (isset($_POST['action']) && $_POST['action'] === 'mettreAJourCoeff') {
-        $ressourceRepository = new App\Scoleton\Modele\Repository\RessourceRepository();
-
-        $idRessources = $_POST['idRessources'] ?? [];
-        $idCompetences = $_POST['idCompetences'] ?? [];
-        $coefficients = $_POST['coefficients'] ?? [];
-        $semestre = $_POST['semestre'] ?? '';
-
-        foreach ($idRessources as $index => $idRessource) {
-            $idCompetence = $idCompetences[$index] ?? null;
-            $coefficient = $coefficients[$index] ?? null;
-
-            if ($idRessource && $idCompetence && $coefficient !== null) {
-                $ressourceRepository->mettreAJourCoeff($idRessource, $coefficient, $idCompetence);
-            }
-        }
-
-        header("Location: controleurFrontal.php?controleur=administrateur&action=afficherCoefficientRessources&semestre=" . htmlspecialchars($semestre));
-        exit;
-    }
-
-    // Mise à jour des seuils
-    if (isset($_POST['action']) && $_POST['action'] === 'mettreAJourSeuil') {
-        $seuilAvisPDFRepository = new App\Scoleton\Modele\Repository\SeuilAvisPDFRepository();
-
-        $valeurSeuil = $_POST['valeurSeuil'] ?? [];
-        $idCompetences = $_POST['idCompetence'] ?? [];
-
-        foreach ($valeurSeuil as $poursuite => $competences) {
-            foreach ($competences as $idCompetence => $seuil) {
-                if (is_numeric($seuil)) {
-                    $seuilAvisPDFRepository->mettreAJourSeuil($poursuite, $idCompetence, $seuil);
-                }
-            }
-        }
-
-        header("Location: controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
-        exit;
-    }
-}
-
-
-
 if (class_exists($nomDeClasseControleur)) {
     $action = $_GET['action'] ?? 'afficherAccueil';
 
@@ -126,4 +81,3 @@ if (class_exists($nomDeClasseControleur)) {
 } else {
     ControleurUtilisateur::afficherErreur("Ce controleur n'existe pas");
 }
-?>
