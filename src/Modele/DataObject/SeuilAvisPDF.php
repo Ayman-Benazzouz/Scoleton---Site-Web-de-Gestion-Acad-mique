@@ -4,53 +4,40 @@ namespace App\Scoleton\Modele\DataObject;
 
 class SeuilAvisPDF extends AbstractDataObject
 {
-    private int $id_seuil;
-    private int $id_competence;
-    private string $poursuiteEtude;
+    private int $nom_agregation;
+    private string $nom_poursuite;
     private int $valeur_seuil;
 
     /**
-     * @param int $id_seuil
-     * @param int $id_competence
-     * @param string $poursuiteEtude
+     * @param string $nom_agregation
+     * @param string $nom_poursuite
      * @param int $valeur_seuil
      */
-    public function __construct(int $id_seuil, int $id_competence, string $poursuiteEtude, int $valeur_seuil)
+    public function __construct(string $nom_agregation, string $nom_poursuite, int $valeur_seuil)
     {
-        $this->id_seuil = $id_seuil;
-        $this->id_competence = $id_competence;
-        $this->poursuiteEtude = $poursuiteEtude;
+        $this->nom_agregation = $nom_agregation;
+        $this->nom_poursuite = $nom_poursuite;
         $this->valeur_seuil = $valeur_seuil;
     }
 
-    public function getIdSeuil(): int
+    public function getNomAgregation(): int
     {
-        return $this->id_seuil;
+        return $this->nom_agregation;
     }
 
-    public function setIdSeuil(int $id_seuil): void
+    public function setNomAgregation(int $nom_agregation): void
     {
-        $this->id_seuil = $id_seuil;
+        $this->nom_agregation = $nom_agregation;
     }
 
-    public function getIdCompetence(): int
+    public function getNomPoursuite(): string
     {
-        return $this->id_competence;
+        return $this->nom_poursuite;
     }
 
-    public function setIdCompetence(int $id_competence): void
+    public function setNomPoursuite(string $nom_poursuite): void
     {
-        $this->id_competence = $id_competence;
-    }
-
-    public function getPoursuiteEtude(): string
-    {
-        return $this->poursuiteEtude;
-    }
-
-    public function setPoursuiteEtude(string $poursuiteEtude): void
-    {
-        $this->poursuiteEtude = $poursuiteEtude;
+        $this->nom_poursuite = $nom_poursuite;
     }
 
     public function getValeurSeuil(): int
@@ -62,4 +49,6 @@ class SeuilAvisPDF extends AbstractDataObject
     {
         $this->valeur_seuil = $valeur_seuil;
     }
+
+
 }

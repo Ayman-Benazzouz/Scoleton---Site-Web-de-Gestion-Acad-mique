@@ -16,14 +16,13 @@ class SeuilAvisPDFRepository extends AbstractRepository
 
     protected function getNomClePrimaire(): string
     {
-        return 'id_Seuil';
+        return 'nom_agregation';
     }
 
     protected function getNomsColonnes(): array
     {
         return [
-            'id_Seuil',
-            'id_competence',
+            'nom_agregation',
             'poursuiteEtude',
             'valeur_seuil'
         ];
@@ -33,9 +32,8 @@ class SeuilAvisPDFRepository extends AbstractRepository
     {
         return new SeuilAvisPDF(
             $seuilTableau['id_Seuil'],
-            $seuilTableau['id_competence'],
+            $seuilTableau['nom_agregation'],
             $seuilTableau['poursuiteEtude'],
-            $seuilTableau['valeur_seuil']
         );
     }
 
@@ -43,17 +41,19 @@ class SeuilAvisPDFRepository extends AbstractRepository
     {
         /** @var SeuilAvisPDF $seuil */
         return array(
-            $seuil->getIdSeuil(),
-            $seuil->getIdCompetence(),
-            $seuil->getPoursuiteEtude(),
+            $seuil->getNomAgregation(),
+            $seuil->getNomPoursuite(),
             $seuil->getValeurSeuil()
         );
     }
 
-    public function getSeuilParPoursuiteEtude($idPoursuiteEtude, $id_competence): int {
-        $sql = "SELECT valeur_seuil FROM SeuilsAvisPDF WHERE nom_poursuite = :idPoursuiteEtude AND id_competence = :id_competence";
+    public function getSeuilParPoursuiteEtude(string $nom_poursuite, string $nom_agregation): int {
+        $sql = "SELECT valeur_seuil FROM SeuilsAvisPDF WHERE nom_poursuite = :nom_poursuite AND nom_agregation = :nom_agregation";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $values = ['idPoursuiteEtude' => $idPoursuiteEtude, 'id_competence' => $id_competence];
+        $values = [
+            'nom_poursuite' => $nom_poursuite, // Correction ici
+            'nom_agregation' => $nom_agregation
+        ];
         $pdoStatement->execute($values);
 
         $resultat = $pdoStatement->fetchColumn();
@@ -62,22 +62,71 @@ class SeuilAvisPDFRepository extends AbstractRepository
     }
 
 
-    public function mettreAJourSeuil(string $poursuiteEtude, int $id_competence, float $valeur_seuil): void {
+
+    public function mettreAJourSeuil(string $poursuiteEtude, string $nom_agregation, float $valeur_seuil): void {
         $sql = "UPDATE SeuilsAvisPDF SET valeur_seuil = :valeur_seuil 
-            WHERE nom_poursuite = :nom_poursuite AND id_competence = :id_competence";
+            WHERE nom_poursuite = :nom_poursuite AND nom_agregation = :nom_agregation";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $values = [
             'valeur_seuil' => $valeur_seuil,
             'nom_poursuite' => $poursuiteEtude,
-            'id_competence' => $id_competence
+            'nom_agregation' => $nom_agregation
         ];
         $pdoStatement->execute($values);
     }
 
 
     public function getPoursuiteEtudes(): array {
-        $sql = "SELECT DISTINCT nom_poursuite FROM SeuilsAvisPDF";
+        $sql = "SELECT DISTINCT nom_poursuite FROM PoursuiteEtudes";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
         return $pdoStatement->fetchAll(PDO::FETCH_COLUMN);
     }
+
+    public function getAgregation() : array {
+        $sql = "SELECT nom_agregation FROM Agregation";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
+        return $pdoStatement->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    public function creerSeuil(string $poursuiteEtude, string $nomAgregation, float $valeurSeuil): void {
+        $sql = "INSERT INTO SeuilsAvisPDF (nom_poursuite, nom_agregation, valeur_seuil)
+            VALUES (:nom_poursuite, :nom_agregation, :valeur_seuil)";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $values = [
+            'nom_poursuite' => $poursuiteEtude,
+            'nom_agregation' => $nomAgregation,
+            'valeur_seuil' => $valeurSeuil
+        ];
+        $pdoStatement->execute($values);
+    }
+    public function getNotesAgregationParEtudiant(int $idEtudiant): array {
+        $sql = "
+        SELECT semestre, nom_agregation, note 
+        FROM NotesAgregation 
+        WHERE id_etudiant = :idEtudiant
+        ORDER BY semestre, nom_agregation";
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['idEtudiant' => $idEtudiant]);
+
+        $result = $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
+
+        $agregations = [];
+        foreach ($result as $row) {
+            $semestre = (int)$row['semestre'];
+            $nomAgregation = $row['nom_agregation'];
+            $note = (float)$row['note'];
+
+            if (!isset($agregations[$semestre])) {
+                $agregations[$semestre] = [];
+            }
+            $agregations[$semestre][$nomAgregation] = $note;
+        }
+
+        return $agregations;
+    }
+
+
+
+
 }

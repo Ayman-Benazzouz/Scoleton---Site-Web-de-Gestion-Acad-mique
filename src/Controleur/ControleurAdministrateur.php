@@ -81,11 +81,11 @@ class ControleurAdministrateur extends ControleurUtilisateur
     public static function afficherFormulaireSeuils()
     {
         $poursuitesEtudes = (new SeuilAvisPDFRepository())->getPoursuiteEtudes();
-        $competences = (new CompetenceRepository())->recuperer();
+        $agregations = (new SeuilAvisPDFRepository())->getAgregation();
 
         self::afficherVue('vueGenerale.php', [
             'poursuitesEtudes' => $poursuitesEtudes,
-            'competences' => $competences,
+            'agregations' => $agregations,
             'cheminCorpsVue' => 'administrateur/formulaireMiseAJourSeuil.php'
         ]);
     }
@@ -93,24 +93,26 @@ class ControleurAdministrateur extends ControleurUtilisateur
     public static function afficherCourbeProgression()
     {
         $etudiantRepository = new EtudiantRepository();
+        $seuilsRepo = new SeuilAvisPDFRepository();
 
         $idetudiant = $_GET['id'];
 
-
         $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
-        $notesCompetences = [];
 
-        for ($semestre = 1; $semestre <= 4; $semestre++) {
-            $notesCompetences[$semestre] = $etudiantRepository->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
-        }
+        $agregations = $seuilsRepo->getAgregation();
+
+        $noteAgregations = $seuilsRepo->getNotesAgregationParEtudiant($idetudiant);
+
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Courbe de Progression',
             'cheminCorpsVue' => 'administrateur/courbeProgression.php',
-            'notesCompetences' => $notesCompetences,
-            'etudiant' => $etudiant
+            'etudiant' => $etudiant,
+            'agregations' => $agregations,
+            'notesAgregations' => $noteAgregations
         ]);
     }
+
 
 
 
@@ -214,4 +216,24 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
         self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherRessourcesMatiere&nomMatiere=" . urlencode($nomMatiere));
     }
+
+    public static function creerSeuil() {
+        if (isset($_GET['nom_poursuite'], $_GET['nom_agregation'], $_GET['valeur_seuil'])) {
+            $nomPoursuite = $_GET['nom_poursuite'];
+            $nomAgregation = $_GET['nom_agregation'];
+            $valeurSeuil = (float)$_GET['valeur_seuil'];
+
+            $seuilRepo = new SeuilAvisPDFRepository();
+
+            $seuilExistant = $seuilRepo->getSeuilParPoursuiteEtude($nomPoursuite, $nomAgregation);
+            if ($seuilExistant > 0) {
+                $seuilRepo->mettreAJourSeuil($nomPoursuite, $nomAgregation, $valeurSeuil);
+            } else {
+                $seuilRepo->creerSeuil($nomPoursuite, $nomAgregation, $valeurSeuil);
+            }
+        }
+        self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
+
+    }
+
 }
