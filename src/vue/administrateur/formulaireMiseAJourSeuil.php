@@ -1,6 +1,9 @@
 <?php
-/** @var String[] $poursuitesEtudes */
-/** @var String[] $agregations */
+use App\Scoleton\Modele\DataObject\Agregation;
+use App\Scoleton\Modele\DataObject\PoursuiteEtude;
+
+/** @var PoursuiteEtude[] $poursuites_etudes */
+/** @var Agregation[] $agregations */
 ?>
 
 <form method="GET" action="controleurFrontal.php">
@@ -12,8 +15,8 @@
     <label for="poursuiteEtude">Poursuite d'étude :</label>
     <select name="nom_poursuite" id="poursuiteEtude" required>
         <option value="" disabled selected>-- Sélectionnez --</option>
-        <?php foreach ($poursuitesEtudes as $poursuite): ?>
-            <option value="<?= htmlspecialchars($poursuite) ?>"><?= htmlspecialchars($poursuite) ?></option>
+        <?php foreach ($poursuites_etudes as $poursuite): ?>
+            <option value="<?= htmlspecialchars($poursuite->getNomPoursuite()) ?>"><?= htmlspecialchars($poursuite->getNomPoursuite()) ?></option>
         <?php endforeach; ?>
     </select>
 
@@ -21,7 +24,7 @@
     <select name="nom_agregation" id="agregation" required>
         <option value="" disabled selected>-- Sélectionnez --</option>
         <?php foreach ($agregations as $agregation): ?>
-            <option value="<?= htmlspecialchars($agregation) ?>"><?= htmlspecialchars($agregation) ?></option>
+            <option value="<?= htmlspecialchars($agregation->getNomAgregation()) ?>"><?= htmlspecialchars($agregation->getNomAgregation()) ?></option>
         <?php endforeach; ?>
     </select>
 
@@ -30,3 +33,4 @@
 
     <button type="submit">Mettre à jour</button>
 </form>
+
