@@ -83,7 +83,7 @@ class SeuilAvisPDFRepository extends AbstractRepository
     }
 
     public function getAgregation() : array {
-        $sql = "SELECT nom_agregation FROM Agregation";
+        $sql = "SELECT nom_agregation FROM Agregations";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->query($sql);
         return $pdoStatement->fetchAll(PDO::FETCH_COLUMN);
     }
@@ -102,7 +102,7 @@ class SeuilAvisPDFRepository extends AbstractRepository
     public function getNotesAgregationParEtudiant(int $idEtudiant): array {
         $sql = "
         SELECT semestre, nom_agregation, note 
-        FROM NotesAgregation 
+        FROM NotesAgregations 
         WHERE id_etudiant = :idEtudiant
         ORDER BY semestre, nom_agregation";
 
