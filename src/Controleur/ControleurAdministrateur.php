@@ -7,10 +7,13 @@ use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Administrateur;
 use App\Scoleton\Modele\DataObject\Agregation;
+use App\Scoleton\Modele\DataObject\PoursuiteEtude;
+use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
 use App\Scoleton\Modele\Repository\AgregationRepository;
 use App\Scoleton\Modele\Repository\CompetenceRepository;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\ModuleRepository;
+use App\Scoleton\Modele\Repository\PoursuiteEtudeRepository;
 use App\Scoleton\Modele\Repository\SeuilAvisPDFRepository;
 
 class ControleurAdministrateur extends ControleurUtilisateur
@@ -80,11 +83,11 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function afficherFormulaireSeuils()
     {
-        $poursuitesEtudes = (new SeuilAvisPDFRepository())->getPoursuiteEtudes();
-        $agregations = (new SeuilAvisPDFRepository())->getAgregation();
+        $poursuites_etudes = (new PoursuiteEtudeRepository())->recuperer();
+        $agregations = (new AgregationRepository())->recuperer();
 
         self::afficherVue('vueGenerale.php', [
-            'poursuitesEtudes' => $poursuitesEtudes,
+            'poursuites_etudes' => $poursuites_etudes,
             'agregations' => $agregations,
             'cheminCorpsVue' => 'administrateur/formulaireMiseAJourSeuil.php'
         ]);
@@ -99,7 +102,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
         $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
 
-        $agregations = $seuilsRepo->getAgregation();
+        $agregations = (new AgregationRepository())->recuperer();
 
         $noteAgregations = $seuilsRepo->getNotesAgregationParEtudiant($idetudiant);
 
@@ -112,9 +115,6 @@ class ControleurAdministrateur extends ControleurUtilisateur
             'notesAgregations' => $noteAgregations
         ]);
     }
-
-
-
 
     public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Administrateur {
         $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
@@ -176,12 +176,11 @@ class ControleurAdministrateur extends ControleurUtilisateur
             die("Le nom de la matière est requis !");
         }
 
-        $ressourceRepo = new ModuleRepository();
-        $ressources = $ressourceRepo->recupererToutesLesRessources($nomMatiere, $semestre);
+        $modules = (new ModuleRepository())->recupererToutesLesRessources($nomMatiere, $semestre);
 
       self::afficherVue('vueGenerale.php', [
           'nomMatiere' => $nomMatiere,
-          'ressources' => $ressources,
+          'ressources' => $modules,
           'semestre' => $semestre,
           'cheminCorpsVue' => 'administrateur/formulaireGestionRessource.php'
       ]);
@@ -193,14 +192,11 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $coefficients = $_GET['coef'] ?? [];
         $semestre = $_GET['semestre'] ?? '';
 
-        if (!$nomMatiere) {
-            die("Le nom de la matière est requis !");
-        }
         $argCoefRepo = new ModuleRepository();
 
 
         if(!empty($associer)) {
-            $ressourcesAssociees = $argCoefRepo->recupererToutesLesRessources($nomMatiere, $semestre);
+            $ressourcesAssociees = (new ModuleRepository())->recupererToutesLesRessources($nomMatiere, $semestre);
             $ressourcesADissocier = array_diff(array_column($ressourcesAssociees, 'id_ressource'), $associer);
 
             // Supprimer les anciennes associations
@@ -218,18 +214,26 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function creerSeuil() {
-        if (isset($_GET['nom_poursuite'], $_GET['nom_agregation'], $_GET['valeur_seuil'])) {
-            $nomPoursuite = $_GET['nom_poursuite'];
-            $nomAgregation = $_GET['nom_agregation'];
-            $valeurSeuil = (float)$_GET['valeur_seuil'];
+        /** @var Agregation $nom_agregation */
+        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+        /** @var PoursuiteEtude $nom_poursuite */
+        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
+        if (isset($nom_agregation, $nom_poursuite, $_GET['valeur_seuil'])) {
+            $valeur_seuil = (float)$_GET['valeur_seuil'];
 
-            $seuilRepo = new SeuilAvisPDFRepository();
+            $seuil_repository = new SeuilAvisPDFRepository();
 
-            $seuilExistant = $seuilRepo->getSeuilParPoursuiteEtude($nomPoursuite, $nomAgregation);
-            if ($seuilExistant > 0) {
-                $seuilRepo->mettreAJourSeuil($nomPoursuite, $nomAgregation, $valeurSeuil);
+            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
+            /** @var SeuilAvisPDF $seuil_existant */
+            $seuil_existant = $seuil_repository->recupererParClePrimaire($cle_primaire);
+            if (isset($seuil_existant)) {
+                $seuil_existant->setValeurSeuil($valeur_seuil);
+                $seuil_repository->mettreAJour($seuil_existant);
+                MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
             } else {
-                $seuilRepo->creerSeuil($nomPoursuite, $nomAgregation, $valeurSeuil);
+                $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $valeur_seuil);
+                $seuil_repository->ajouter($nouveau_seuil);
+                MessageFlash::ajouter("success", "Le seuil a bien été crée");
             }
         }
         self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
