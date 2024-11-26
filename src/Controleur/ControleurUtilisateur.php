@@ -7,10 +7,13 @@ use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Utilisateur;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
 class ControleurUtilisateur
 {
-    public static function connecter() : void {
+    public static function connecter(): void
+    {
         $id = $_GET['id'];
         $mdp = $_GET['mdp'];
         if (isset($id) && isset($mdp)) {
@@ -33,13 +36,15 @@ class ControleurUtilisateur
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
-    public static function deconnecter() {
+    public static function deconnecter()
+    {
         ConnexionUtilisateur::deconnecter();
         MessageFlash::ajouter('success', "L'utilisateur a bien été déconnecté");
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
-    public static function afficherProfil($id) {
+    public static function afficherProfil($id)
+    {
         /** @var Utilisateur $utilisateur */
         $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
         self::afficherVue('vueGenerale.php', [
@@ -49,7 +54,7 @@ class ControleurUtilisateur
     }
 
 
-    public static function creerDepuisFormulaire() : void
+    public static function creerDepuisFormulaire(): void
     {
 
         $classeCible = $_GET['classe_name'] ?? null;
@@ -57,7 +62,7 @@ class ControleurUtilisateur
         $classeCibleTest = 'App\Scoleton\Modele\DataObject\\' . $classeCible;
 
         if (!empty($classeCible) && !empty($_GET)) {
-            if($_GET['mdp'] != $_GET['mdp2']){
+            if ($_GET['mdp'] != $_GET['mdp2']) {
                 self::afficherErreur("Mots de passe distincts");
             } else {
                 $donneesFormulaire = $_GET;
@@ -68,8 +73,13 @@ class ControleurUtilisateur
 
                 $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
                 if (class_exists($repositoryClass)) {
-                    $repository = new $repositoryClass();
-                    $repository->ajouter($objet);
+                    if ($classeCible == 'Etudiant') {
+                        $repository = new $repositoryClass();
+                        $repository->mettreAJour($objet);
+                    } else {
+                        $repository = new $repositoryClass();
+                        $repository->ajouter($objet);
+                    }
                 }
                 MessageFlash::ajouter('success', "Le compte a bien été créé");
                 self::afficherVue('vueGenerale.php', [
@@ -82,6 +92,76 @@ class ControleurUtilisateur
             self::afficherErreur("Données manquantes pour créer l'objet ou classe cible non spécifiée.");
         }
     }
+
+
+   static function genererJetonPourEmail(string $email, string $cleSecrete): string
+    {
+        $data = "$email|" . time(); // Inclut un timestamp pour limiter la validité
+        return hash_hmac('sha256', $data, $cleSecrete) . '|' . base64_encode($data);
+    }
+
+   static function envoyerEmailDeValidation(string $email, string $cleSecrete): void
+    {
+        $jeton = self::genererJetonPourEmail($email, $cleSecrete);
+        $lienValidation = "http://votre-site.com/valider_email.php?token=$jeton";
+
+        $mail = new PHPMailer(true);
+
+        try {
+            // Configuration du serveur
+            $mail->isSMTP();
+            $mail->Host = 'smtp.gmail.com';
+            $mail->SMTPAuth = true;
+            $mail->Username = 'icivotreecole@gmail.com';
+            $mail->Password = 'klnn sqdv rzqn tlkf';
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = 587;
+
+            // Destinataire
+            $mail->CharSet = 'UTF-8';
+            $mail->setFrom('icivotreecole@gmail.com', 'Validation des comptes');
+            $mail->addAddress($email);
+
+            // Contenu de l'e-mail
+            $mail->isHTML(true);
+            $mail->Subject = 'Validation de votre adresse email';
+            $mail->Body = "
+            Bonjour,<br><br>
+            Veuillez valider votre adresse e-mail en cliquant sur le lien suivant :<br>
+            <a href='$lienValidation'>Valider mon e-mail</a><br><br>
+            Merci.
+        ";
+
+            $mail->send();
+            echo 'E-mail de validation envoyé.';
+        } catch (Exception $e) {
+            echo "Erreur lors de l'envoi : {$mail->ErrorInfo}";
+        }
+    }
+
+    static function verifierJetonEmail(string $jeton, string $cleSecrete): bool {
+        list($hash, $dataEncoded) = explode('|', $jeton);
+
+        $data = base64_decode($dataEncoded);
+        if ($data === false) {
+            return false; // Décodage échoué
+        }
+
+        $hashRecalcule = hash_hmac('sha256', $data, $cleSecrete);
+
+        if ($hash !== $hashRecalcule) {
+            return false; // Jeton invalide
+        }
+
+        list($email, $timestamp) = explode('|', $data);
+
+        if (!is_numeric($timestamp) || (time() - (int)$timestamp) > 3600) {
+            return false; // Jeton expiré
+        }
+
+        return true; // Jeton valide
+    }
+
 
 
     public static function afficherAccueil() {
