@@ -9,7 +9,7 @@ class AgregationRepository extends AbstractRepository
 {
     protected function getNomTable(): string
     {
-        return 'Agregation';
+        return 'Agregations';
     }
 
     protected function getNomClePrimaire(): string
