@@ -4,40 +4,35 @@ namespace App\Scoleton\Modele\DataObject;
 
 class SeuilAvisPDF extends AbstractDataObject
 {
-    private int $nom_agregation;
-    private string $nom_poursuite;
+    private Agregation $agregation;
+    private PoursuiteEtude $poursuite_etude;
     private int $valeur_seuil;
 
-    /**
-     * @param string $nom_agregation
-     * @param string $nom_poursuite
-     * @param int $valeur_seuil
-     */
-    public function __construct(string $nom_agregation, string $nom_poursuite, int $valeur_seuil)
+    public function __construct(Agregation $agregation, PoursuiteEtude $nom_poursuite, int $valeur_seuil)
     {
-        $this->nom_agregation = $nom_agregation;
-        $this->nom_poursuite = $nom_poursuite;
+        $this->agregation = $agregation;
+        $this->poursuite_etude = $nom_poursuite;
         $this->valeur_seuil = $valeur_seuil;
     }
 
-    public function getNomAgregation(): int
+    public function getAgregation(): Agregation
     {
-        return $this->nom_agregation;
+        return $this->agregation;
     }
 
-    public function setNomAgregation(int $nom_agregation): void
+    public function setAgregation(Agregation $agregation): void
     {
-        $this->nom_agregation = $nom_agregation;
+        $this->agregation = $agregation;
     }
 
-    public function getNomPoursuite(): string
+    public function getPoursuiteEtude(): PoursuiteEtude
     {
-        return $this->nom_poursuite;
+        return $this->poursuite_etude;
     }
 
-    public function setNomPoursuite(string $nom_poursuite): void
+    public function setPoursuiteEtude(PoursuiteEtude $poursuite_etude): void
     {
-        $this->nom_poursuite = $nom_poursuite;
+        $this->poursuite_etude = $poursuite_etude;
     }
 
     public function getValeurSeuil(): int
@@ -49,6 +44,4 @@ class SeuilAvisPDF extends AbstractDataObject
     {
         $this->valeur_seuil = $valeur_seuil;
     }
-
-
 }
