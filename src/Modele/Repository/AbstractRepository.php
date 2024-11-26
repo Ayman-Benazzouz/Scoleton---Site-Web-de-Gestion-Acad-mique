@@ -98,11 +98,12 @@ abstract class AbstractRepository
         $pdoStatement->execute($values);
     }
 
-    public function mettreAJour(AbstractDataObject $objet): void
+    /*public function mettreAJour(AbstractDataObject $objet): void
     {
         $tabSet = [];
+        $cles_primaires = explode(',', $this->getNomClePrimaire());
         foreach ($this->getNomsColonnes() as $colonne) {
-            if (strcmp($colonne, $this->getNomClePrimaire()) !== 0) {
+            if (!in_array($colonne, $cles_primaires, true)) {
                 $tabSet[] = $colonne . " = :" . $colonne . "Tag";
             }
         }
@@ -113,5 +114,39 @@ abstract class AbstractRepository
         $values = $this->formatTableauSQL($objet);
         // On donne les valeurs et on exécute la requête
         $pdoStatement->execute($values);
+    }*/
+
+    public function mettreAJour(AbstractDataObject $objet): void
+    {
+        $tabSet = [];
+        $cles_primaires = explode(',', $this->getNomClePrimaire());
+        $colonnes_non_primaires = [];
+
+        foreach ($this->getNomsColonnes() as $colonne) {
+            if (!in_array($colonne, $cles_primaires, true)) {
+                $tabSet[] = $colonne . " = :" . $colonne . "Tag";
+                $colonnes_non_primaires[] = $colonne;
+            }
+        }
+
+        $sql = "UPDATE " . $this->getNomTable() . " SET " . implode(', ', $tabSet) . " WHERE ";
+        $conditions = [];
+        foreach ($cles_primaires as $cle) {
+            $conditions[] = $cle . " = :" . $cle . "Tag";
+        }
+        $sql .= implode(' AND ', $conditions);
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        $values = $this->formatTableauSQL($objet);
+        $values_filtered = [];
+        foreach (array_merge($colonnes_non_primaires, $cles_primaires) as $colonne) {
+            if (isset($values[$colonne . "Tag"])) {
+                $values_filtered[$colonne . "Tag"] = $values[$colonne . "Tag"];
+            }
+        }
+
+        // Exécution de la requête avec les valeurs filtrées
+        $pdoStatement->execute($values_filtered);
     }
 }
