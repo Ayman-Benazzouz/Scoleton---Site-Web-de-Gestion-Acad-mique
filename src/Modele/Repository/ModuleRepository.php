@@ -244,7 +244,7 @@ class ModuleRepository extends AbstractRepository
             IFNULL(acr.coefficient, 0) AS coef,
             IF(acr.nom_agregation IS NOT NULL, 1, 0) AS associee
         FROM Modules r
-        LEFT JOIN AgrCoeffsModules acr
+        LEFT JOIN AgregationsModulesCoefficients acr
         ON r.id_module = acr.id_module AND acr.nom_agregation = :nomMatiere
     ";
         $params = ['nomMatiere' => $nomMatiere];
@@ -261,7 +261,7 @@ class ModuleRepository extends AbstractRepository
 
     public function associerRessourceAMatiere(string $nomMatiere, string $idRessource, float $coef): void {
         $sql = "
-        INSERT INTO AgrCoeffsModules (nom_agregation, id_module, coefficient)
+        INSERT INTO AgregationsModulesCoefficients (nom_agregation, id_module, coefficient)
         VALUES (:nomMatiere, :idRessource, :coef)
         ON DUPLICATE KEY UPDATE coefficient = :coef
     ";
@@ -276,7 +276,7 @@ class ModuleRepository extends AbstractRepository
 
     public function dissocierRessourceDeMatiere(string $nomMatiere, string $idRessource): void {
         $sql = "
-        DELETE FROM AgrCoeffsModules
+        DELETE FROM AgregationsModulesCoefficients
         WHERE nom_agregation = :nomMatiere AND id_module = :idRessource
     ";
 
