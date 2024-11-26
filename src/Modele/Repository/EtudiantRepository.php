@@ -20,7 +20,7 @@ class EtudiantRepository extends AbstractRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'mdpHache', 'parcours', 'cursus', 'bac'];
+        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'mdpHache', 'parcours', 'cursus', 'bac', 'adresseMail'];
     }
 
     protected function construireDepuisTableauSQL(array $etudiantFormatTableau): Etudiant
@@ -33,7 +33,8 @@ class EtudiantRepository extends AbstractRepository
             $etudiantFormatTableau['mdpHache'],
             $etudiantFormatTableau['parcours'],
             $etudiantFormatTableau['cursus'],
-            $etudiantFormatTableau['bac']
+            $etudiantFormatTableau['bac'],
+            $etudiantFormatTableau['adresseMail']
         );
     }
 
@@ -50,6 +51,7 @@ class EtudiantRepository extends AbstractRepository
             "parcoursTag" => $etudiant->getParcours(),
             "cursusTag" => $etudiant->getCursus(),
             "bacTag" => $etudiant->getBac(),
+            "adresseMailTag" => $etudiant->getEmail()
         );
     }
 
@@ -162,6 +164,31 @@ class EtudiantRepository extends AbstractRepository
 
         $values = [
             "idEtudiant" => $idEtudiant
+        ];
+
+        try {
+            $pdoStatement->execute($values);
+            return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+
+
+        } catch (\PDOException $e) {
+            die("Erreur lors de la récupération de l'adresse email : " . $e->getMessage());
+        }
+    }
+
+
+    public function recupererIdParcodeNip(int $codeNip): array
+    {
+        $sql = 'SELECT id_etudiant FROM Etudiants WHERE code_nip = :codeNip';
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        if ($codeNip <= 0) {
+            throw new \InvalidArgumentException("Le code NIP de l'étudiant doit être valide.");
+        }
+
+        $values = [
+            "codeNip" => $codeNip
         ];
 
         try {
