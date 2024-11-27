@@ -320,8 +320,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
                 $headers = fgetcsv($handle, 0, ",");
 
                 $idColumn = array_search('id_etudiant', $headers);
-                $moduleColumns = array_filter($headers, function($header) {
-                    return preg_match('/^R\d+\./', $header);
+                $moduleRepository = new ModuleRepository();
+                $moduleColumns = array_filter($headers, function($header) use ($moduleRepository) {
+                    return $moduleRepository->idModuleExiste($header);
                 });
 
                 $message .= "Colonnes identifiées : ID étudiant et " . count($moduleColumns) . " modules.<br>";
@@ -355,14 +356,14 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     private static function insererNoteSiManquante($idEtudiant, $idModule, $note, &$message): void
     {
-        $ressourceRepository = new RessourceRepository();
-        if ($ressourceRepository->noteExiste($idEtudiant, $idModule)) {
+        $moduleRepository = new ModuleRepository();
+        if ($moduleRepository->noteExiste($idEtudiant, $idModule)) {
             return;
         } else if (!is_numeric(str_replace(',', '.', $note))) {
             $message .= "La donnée recuperé n'est pas numerique: $note <br>";
         } else {
             $note = str_replace(',', '.', $note);
-            $ressourceRepository->insererNote($idEtudiant, $idModule, $note);
+            $moduleRepository->insererNote($idEtudiant, $idModule, $note);
             $message .= "La note $note pour le module $idModule a bien été inseré<br>";
         }
     }

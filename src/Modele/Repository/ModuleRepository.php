@@ -259,6 +259,21 @@ class ModuleRepository extends AbstractRepository
         return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function idModuleExiste($idModule): bool {
+        $sql = "SELECT COUNT(*) FROM Modules WHERE id_module = :idModule";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['idModule' => $idModule]);
+        return $pdoStatement->fetchColumn() > 0;
+    }
+
+    public function noteExiste($idEtudiant, $idModule): bool {
+        $sql = "SELECT COUNT(*) FROM NotesModules WHERE id_etudiant = :idEtudiant AND id_module = :idModule";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['idEtudiant' => $idEtudiant, 'idModule' => $idModule]);
+        return $pdoStatement->fetchColumn() > 0;
+    }
+
+
     public function insererNote($idEtudiant, $idModule, $note): void {
         $sql = "INSERT INTO NotesModules (id_etudiant, id_module, note) VALUES (:idEtudiant, :idModule, :note)";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
