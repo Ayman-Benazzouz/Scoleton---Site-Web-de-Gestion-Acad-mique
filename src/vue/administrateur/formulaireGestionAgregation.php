@@ -13,7 +13,7 @@ use App\Scoleton\Modele\DataObject\Agregation;
         <ul>
             <?php foreach ($agregations as $agregation): ?>
                 <li>
-                    <a href="/sae3a-base/web/controleurFrontal.php?controleur=administrateur&action=afficherRessourcesMatiere&nomMatiere=<?= urlencode($agregation->getNomAgregation()) ?>"
+                    <a href="controleurFrontal.php?controleur=administrateur&action=afficherRessourcesAgregation&nom_agregation=<?= urlencode($agregation->getNomAgregation()) ?>"
                        class="matiere-link">
                         <span class="matiere-nom"><?= htmlspecialchars($agregation->getNomAgregation()) ?></span>
                         <span class="matiere-parcours"><?= htmlspecialchars($agregation->getParcours()) ?></span>

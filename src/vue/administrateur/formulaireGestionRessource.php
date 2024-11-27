@@ -1,31 +1,21 @@
-<main>
-    <h1>Ressources pour la matière : <?= htmlspecialchars($nomMatiere) ?></h1>
+<?php
 
-    <!-- Filtrer par semestre -->
+use App\Scoleton\Modele\DataObject\Agregation;
+use App\Scoleton\Modele\DataObject\AgregationModuleCoefficient;
+use App\Scoleton\Modele\DataObject\Module;
+
+/** @var AgregationModuleCoefficient[] $agregations_modules_coefficients */
+/** @var Agregation $agregation */
+/** @var Module[] $modules */
+?>
+<div>
+    <h1>Ressources pour l'agrégation : <?= htmlspecialchars($agregation->getNomAgregation()) ?></h1>
+
+    <!-- Liste des ressources de l'agrégation -->
     <form action="controleurFrontal.php" method="get">
         <input type="hidden" name="controleur" value="administrateur">
-        <input type="hidden" name="action" value="afficherRessourcesMatiere">
-        <input type="hidden" name="nomMatiere" value="<?= htmlspecialchars($nomMatiere) ?>">
-
-        <label for="semestre">Filtrer par semestre :</label>
-        <select id="semestre" name="semestre">
-            <option value="" <?= $semestre === '' ? 'selected' : '' ?>>Tous les semestres</option>
-            <option value="1" <?= $semestre === '1' ? 'selected' : '' ?>>Semestre 1</option>
-            <option value="2" <?= $semestre === '2' ? 'selected' : '' ?>>Semestre 2</option>
-            <option value="3" <?= $semestre === '3' ? 'selected' : '' ?>>Semestre 3</option>
-            <option value="4" <?= $semestre === '4' ? 'selected' : '' ?>>Semestre 4</option>
-            <option value="5" <?= $semestre === '5' ? 'selected' : '' ?>>Semestre 5</option>
-        </select>
-
-        <button type="submit">Filtrer</button>
-    </form>
-
-    <!-- Liste des ressources -->
-    <form action="controleurFrontal.php" method="get">
-        <input type="hidden" name="controleur" value="administrateur">
-        <input type="hidden" name="action" value="mettreAJourRessourcesMatiere">
-        <input type="hidden" name="nomMatiere" value="<?= htmlspecialchars($nomMatiere) ?>">
-        <input type="hidden" name="semestre" value="<?= htmlspecialchars($semestre) ?>">
+        <input type="hidden" name="action" value="mettreAJourModulesAgregation">
+        <input type="hidden" name="nom_agregation" value="<?= htmlspecialchars($agregation->getNomAgregation()) ?>">
 
         <table>
             <thead>
@@ -34,24 +24,22 @@
                 <th>Nom de la ressource</th>
                 <th>Semestre</th>
                 <th>Coefficient</th>
-                <th>Associer</th>
+                <th>Supprimer</th>
             </tr>
             </thead>
             <tbody>
-            <?php foreach ($ressources as $ressource): ?>
+            <?php foreach ($agregations_modules_coefficients as $agregation_module_coefficient): ?>
                 <tr>
-                  <td><?= htmlspecialchars($ressource['id_module']) ?></td>
-                    <td><?= htmlspecialchars($ressource['nom']) ?></td>
-                     <td> <?= htmlspecialchars($ressource['semestre']) ?></td>
+                    <td><?= htmlspecialchars($agregation_module_coefficient->getModule()->getIdModule()) ?></td>
+                    <td><?= htmlspecialchars($agregation_module_coefficient->getModule()->getNom()) ?></td>
+                    <td> <?= htmlspecialchars($agregation_module_coefficient->getModule()->getSemestre()) ?></td>
                     <td>
-                        <input type="number" name="coef[<?= $ressource['id_module'] ?>]"
-                               value="<?= htmlspecialchars($ressource['coef'] ?? 1) ?>"
+                        <input type="number" name="coefficients[<?= $agregation_module_coefficient->getModule()->getIdModule() ?>]"
+                               value="<?= htmlspecialchars($agregation_module_coefficient->getCoefficient() ?? 1) ?>"
                                step="1" min="0">
                     </td>
                     <td>
-                        <input type="checkbox" name="associer[]"
-                               value="<?= htmlspecialchars($ressource['id_module']) ?>"
-                        <?= !empty($ressource['associee']) && $ressource['associee'] == 1 ? 'checked' : '' ?>
+                        <a href="controleurFrontal.php?controleur=administrateur&action=supprimerModuleAgregation&nom_agregation=<?= urlencode($agregation->getNomAgregation()) ?>&id_module=<?= urlencode($agregation_module_coefficient->getModule()->getIdModule()) ?>">Supprimer</a>
                     </td>
                 </tr>
             <?php endforeach; ?>
@@ -60,4 +48,28 @@
 
         <button type="submit">Mettre à jour</button>
     </form>
-</main>
+
+    <!-- Liste des ressources qui peuvent être ajouté-->
+    <table>
+        <thead>
+        <tr>
+            <th>Ressource</th>
+            <th>Nom de la ressource</th>
+            <th>Semestre</th>
+            <th>Ajouter</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($modules as $module): ?>
+            <tr>
+                <td><?= htmlspecialchars($module->getIdModule()) ?></td>
+                <td><?= htmlspecialchars($module->getNom()) ?></td>
+                <td> <?= htmlspecialchars($module->getSemestre()) ?></td>
+                <td>
+                    <a href="controleurFrontal.php?controleur=administrateur&action=ajouterModuleAgregation&nom_agregation=<?= urlencode($agregation->getNomAgregation()) ?>&id_module=<?= urlencode($module->getIdModule()) ?>">Ajouter</a>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
