@@ -15,7 +15,7 @@ $chargeurDeClasse->register();
 $chargeurDeClasse->addNamespace('App\Scoleton', __DIR__ . '/../src');
 
 // On récupère le controleur passée dans l'URL
-$controleur = $_GET['controleur'] ?? 'utilisateur';
+$controleur = $_GET['controleur'] ?? $_POST['controleur'] ?? 'utilisateur';
 
 $action = $_GET['action'] ?? 'afficherAccueil';
 

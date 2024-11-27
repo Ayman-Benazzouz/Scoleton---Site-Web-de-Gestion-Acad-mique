@@ -302,4 +302,68 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     }
 
+    public static function afficherImportation()
+    {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Importation des notes',
+            'cheminCorpsVue' => 'administrateur/importation.php'
+        ]);
+    }
+
+    public static function importerNotes() {
+        $message = "";
+
+        if (isset($_FILES['fichier_notes'])) {
+            $fichier = $_FILES['fichier_notes'];
+
+            if (($handle = fopen($fichier['tmp_name'], "r")) !== FALSE) {
+                $headers = fgetcsv($handle, 0, ",");
+
+                $idColumn = array_search('id_etudiant', $headers);
+                $moduleColumns = array_filter($headers, function($header) {
+                    return preg_match('/^R\d+\./', $header);
+                });
+
+                $message .= "Colonnes identifiées : ID étudiant et " . count($moduleColumns) . " modules.<br>";
+
+                while (($data = fgetcsv($handle, 0, ",")) !== FALSE) {
+                    $idEtudiant = $data[$idColumn];
+                    if (ctype_digit($idEtudiant)) {
+                        $message .= "Traitement des notes pour l'étudiant ID : $idEtudiant<br>";
+                        foreach ($moduleColumns as $index => $moduleId) {
+                            if (isset($data[$index]) && $data[$index] !== '') {
+                                $note = str_replace(',', '.', $data[$index]);
+                                if (is_numeric($note)) {
+                                    self::insererNoteSiManquante($idEtudiant, $moduleId, $note, $message);
+                                }
+                            }
+                        }
+                    }
+                }
+                fclose($handle);
+            }
+        }
+        $message .= "Le reste des notes existait déjà dans la BD<br>";
+        $message .= "Fin de l'importation";
+
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Résultat de l\'importation',
+            'cheminCorpsVue' => 'administrateur/importationResultat.php',
+            'message' => $message
+        ]);
+    }
+
+    private static function insererNoteSiManquante($idEtudiant, $idModule, $note, &$message): void
+    {
+        $ressourceRepository = new RessourceRepository();
+        if ($ressourceRepository->noteExiste($idEtudiant, $idModule)) {
+            return;
+        } else if (!is_numeric(str_replace(',', '.', $note))) {
+            $message .= "La donnée recuperé n'est pas numerique: $note <br>";
+        } else {
+            $note = str_replace(',', '.', $note);
+            $ressourceRepository->insererNote($idEtudiant, $idModule, $note);
+            $message .= "La note $note pour le module $idModule a bien été inseré<br>";
+        }
+    }
 }

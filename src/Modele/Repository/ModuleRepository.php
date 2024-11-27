@@ -258,4 +258,14 @@ class ModuleRepository extends AbstractRepository
         $pdoStatement->execute($params);
         return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function insererNote($idEtudiant, $idModule, $note): void {
+        $sql = "INSERT INTO NotesModules (id_etudiant, id_module, note) VALUES (:idEtudiant, :idModule, :note)";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute([
+            'idEtudiant' => $idEtudiant,
+            'idModule' => $idModule,
+            'note' => $note
+        ]);
+    }
 }
