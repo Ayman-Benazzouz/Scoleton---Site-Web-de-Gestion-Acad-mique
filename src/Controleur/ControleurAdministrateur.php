@@ -236,77 +236,62 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function importerNotes() {
+        $message = "";
+
         if (isset($_FILES['fichier_notes'])) {
             $fichier = $_FILES['fichier_notes'];
 
-            $typefichier = pathinfo($fichier['name'], PATHINFO_EXTENSION);
-            if ($typefichier != 'csv') {
-                MessageFlash::ajouter("error", "Le fichier doit être au format CSV.");
-                self::afficherImportation();
-                return;
-            }
-
-            echo "Fichier CSV détecté. Début de l'importation...<br>";
-
-            $ressourceRepository = new RessourceRepository();
-
             if (($handle = fopen($fichier['tmp_name'], "r")) !== FALSE) {
-                $entetes = fgetcsv($handle, 1000, ",");
-                $moduleValides = [];
+                $headers = fgetcsv($handle, 0, ",");
 
-                echo "Vérification des modules valides...<br>";
-                foreach ($entetes as $index => $entete) {
-                    if (!isset($moduleTraites[$entete]) && $ressourceRepository->idModuleExiste($entete)) {
-                        $moduleValides[$index] = $entete;
-                        $moduleTraites[$entete] = true;
-                        echo "Module valide trouvé : $entete<br>";
-                    }
-                }
+                $idColumn = array_search('id_etudiant', $headers);
+                $moduleColumns = array_filter($headers, function($header) {
+                    return preg_match('/^R\d+\./', $header);
+                });
 
-                echo "Début de l'importation des notes...<br>";
-                while (($donnees = fgetcsv($handle, 1000, ",")) !== FALSE) {
-                    $idEtudiant = $donnees[0];
-                    echo "Traitement des notes pour l'étudiant ID : $idEtudiant<br>";
-                    if (!is_numeric($idEtudiant)) {
-                        echo "L'id de l'etudiant n'est pas numerique, cela est consideré comme fin de fichier.<br>";
-                        echo "Importation terminée.<br>";
-                        MessageFlash::ajouter("success", "Importation terminée.");
-                        return;
-                    }
-                    foreach ($moduleValides as $index => $idModule) {
-                        if (isset($donnees[$index]) && $donnees[$index] !== '') {
-                            $note = $donnees[$index];
-                            echo "Tentative d'insertion de la note $note pour le module $idModule de l'etudiant $idEtudiant<br>";
-                            self::insererNoteSiManquante($idEtudiant, $idModule, $note);
+                $message .= "Colonnes identifiées : ID étudiant et " . count($moduleColumns) . " modules.<br>";
+
+                while (($data = fgetcsv($handle, 0, ",")) !== FALSE) {
+                    $idEtudiant = $data[$idColumn];
+                    if (ctype_digit($idEtudiant)) {
+                        $message .= "Traitement des notes pour l'étudiant ID : $idEtudiant<br>";
+                        foreach ($moduleColumns as $index => $moduleId) {
+                            if (isset($data[$index]) && $data[$index] !== '') {
+                                $note = str_replace(',', '.', $data[$index]);
+                                if (is_numeric($note)) {
+                                    self::insererNoteSiManquante($idEtudiant, $moduleId, $note, $message);
+                                }
+                            }
                         }
                     }
                 }
                 fclose($handle);
-                echo "Importation terminée.<br>";
-                MessageFlash::ajouter("success", "Importation terminée.");
-            } else {
-                echo "Erreur lors de l'ouverture du fichier.<br>";
-                MessageFlash::ajouter("error", "Erreur lors de l'ouverture du fichier.");
             }
-        } else {
-            echo "Aucun fichier n'a été uploadé.<br>";
-            MessageFlash::ajouter("error", "Aucun fichier n'a été uploadé.");
         }
+        $message .= "Le reste des notes existait déjà dans la BD<br>";
+        $message .= "Fin de l'importation";
 
-        self::afficherImportation();
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Résultat de l\'importation',
+            'cheminCorpsVue' => 'administrateur/importationResultat.php',
+            'message' => $message
+        ]);
     }
 
-    private static function insererNoteSiManquante($idEtudiant, $idModule, $note): void
+
+
+    private static function insererNoteSiManquante($idEtudiant, $idModule, $note, &$message): void
     {
         $ressourceRepository = new RessourceRepository();
         if ($ressourceRepository->noteExiste($idEtudiant, $idModule)) {
-            echo "La note existe deja dans la BD<br>";
+            return;
         } else if (!is_numeric(str_replace(',', '.', $note))) {
-            echo "La donnée recuperé n'est pas numerique: $note <br>";
+            $message .= "La donnée recuperé n'est pas numerique: $note <br>";
         } else {
             $note = str_replace(',', '.', $note);
             $ressourceRepository->insererNote($idEtudiant, $idModule, $note);
-            echo "La note a bien été inseré<br>";
+            $message .= "La note $note pour le module $idModule a bien été inseré<br>";
         }
     }
+
 }

@@ -328,6 +328,4 @@ class RessourceRepository extends AbstractRepository
             'note' => $note
         ]);
     }
-
-
 }
