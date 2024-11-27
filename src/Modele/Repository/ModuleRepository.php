@@ -43,7 +43,7 @@ class ModuleRepository extends AbstractRepository
     }
 
     public function getCoefficientModule($idModule, $idCompetence) : int {
-        $sql = "SELECT coefficient FROM CoeffsModules WHERE id_module = :id_moduleTag AND id_competence = :id_competenceTag";
+        $sql = "SELECT coefficient FROM CoefficientsModules WHERE id_module = :id_moduleTag AND id_competence = :id_competenceTag";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $values = [
             'id_moduleTag' => $idModule,
@@ -57,7 +57,7 @@ class ModuleRepository extends AbstractRepository
 
 
     public function mettreAJourCoeff($idModule, $coefficient, $idCompetence){
-        $sql = "UPDATE CoeffsModules SET coefficient  = :coefficient WHERE id_module = :id_moduleTag AND id_competence = :id_competenceTag";
+        $sql = "UPDATE CoefficientsModules SET coefficient  = :coefficient WHERE id_module = :id_moduleTag AND id_competence = :id_competenceTag";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $values = [
             'coefficient' => $coefficient,
