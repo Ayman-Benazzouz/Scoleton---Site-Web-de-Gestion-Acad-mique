@@ -9,11 +9,14 @@ use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Administrateur;
 use App\Scoleton\Modele\DataObject\Agregation;
 use App\Scoleton\Modele\DataObject\AgregationModuleCoefficient;
+use App\Scoleton\Modele\DataObject\AvisPoursuiteEtude;
+use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\DataObject\Module;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;
 use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
 use App\Scoleton\Modele\Repository\AgregationModuleCoefficientRepository;
 use App\Scoleton\Modele\Repository\AgregationRepository;
+use App\Scoleton\Modele\Repository\AvisPoursuiteEtudeRepository;
 use App\Scoleton\Modele\Repository\CompetenceRepository;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\ModuleRepository;
@@ -73,22 +76,31 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function afficherListeAvisEtudiants() {
         $idetudiants = $_GET['etudiants_selectionnes'];
+        $nom_agregation = $_GET['nom_agregation'] ?? 'Mathématiques';
         if (!empty($idetudiants)) {
+            // Agregation choisi
+            /** @var Agregation $agregation */
+            $agregation = (new AgregationRepository())->recupererParClePrimaire($nom_agregation);
             // Liste des étudiant séléctionnés je sais pas écrire
             $etudiants = [];
+            $notes = [];
             foreach ($idetudiants as $idetudiant) {
-                $etudiants[] = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
+                /** @var Etudiant $etudiant */
+                $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
+                $etudiants[] = $etudiant;
+                $notes[$idetudiant] = (new SeuilAvisPDFRepository())->recupererMoyenneNotesAgregationParEtudiant($etudiant, $agregation);
             }
             // Liste de toutes les agrégations
             $agregations = (new AgregationRepository())->recuperer();
             // Liste des avis de poursuite d'études
-            $avis_poursuites_etudes = (new PoursuiteEtudeRepository())->recuperer();
-            //
-            // L'agrégation sélectionné pour l'affichage
-            $agregation = "";
+            $avis_poursuites_etudes = (new AvisPoursuiteEtudeRepository())->recuperer();
             self::afficherVue("vueGenerale.php", [
                 'titre' => 'Liste des etudiants',
                 'etudiants' => $etudiants,
+                'notes' => $notes,
+                'agregation' => $agregation,
+                'agregations' => $agregations,
+                'avis_poursuites_etudes' => $avis_poursuites_etudes,
                 'cheminCorpsVue' => 'administrateur/listeAvisEtudiants.php'
             ]);
         } else {
@@ -298,7 +310,6 @@ class ControleurAdministrateur extends ControleurUtilisateur
                 $seuil_repository->mettreAJour($seuil_existant);
                 MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
             } else {
-                var_dump($nom_poursuite);
                 $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $valeur_seuil);
                 $seuil_repository->ajouter($nouveau_seuil);
                 MessageFlash::ajouter("success", "Le seuil a bien été crée");
@@ -312,8 +323,6 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
         /** @var PoursuiteEtude $nom_poursuite */
         $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
-        var_dump($nom_agregation);
-        var_dump($nom_poursuite);
         if (isset($nom_agregation, $nom_poursuite) && ConnexionUtilisateur::estAdministrateur()) {
             $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
             (new SeuilAvisPDFRepository())->supprimer($cle_primaire);

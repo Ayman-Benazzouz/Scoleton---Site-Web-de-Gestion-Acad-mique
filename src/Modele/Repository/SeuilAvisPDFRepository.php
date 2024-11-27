@@ -3,6 +3,8 @@
 namespace App\Scoleton\Modele\Repository;
 
 use App\Scoleton\Modele\DataObject\AbstractDataObject;
+use App\Scoleton\Modele\DataObject\Agregation;
+use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;
 use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
 use PDO;
@@ -75,7 +77,24 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return $agregations;
     }
 
+    public function recupererMoyenneNotesAgregationParEtudiant(Etudiant $etudiant, Agregation $agregation): ?float {
+        $sql = "SELECT AVG(note) AS moyenne_note FROM NotesAgregations WHERE id_etudiant = :id_etudiantTag AND nom_agregation = :nom_agregationTag";
 
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute([
+            'id_etudiantTag' => $etudiant->getIdEtudiant(), // Récupère l'identifiant de l'étudiant.
+            'nom_agregationTag' => $agregation->getNomAgregation() // Récupère le nom de l'agrégation.
+        ]);
+
+        $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+        if ($result && $result['moyenne_note'] !== null) {
+            return (float) $result['moyenne_note'];
+        }
+
+        // Si aucune note n'est trouvée, retourne null.
+        return null;
+    }
 
 
 }
