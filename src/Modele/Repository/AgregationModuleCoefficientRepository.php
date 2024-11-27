@@ -11,7 +11,7 @@ class AgregationModuleCoefficientRepository extends AbstractRepository
 
     protected function getNomTable(): string
     {
-        return "AgregationModuleCoefficient";
+        return "AgregationsModulesCoefficients";
     }
 
     protected function getNomClePrimaire(): string
@@ -41,5 +41,23 @@ class AgregationModuleCoefficientRepository extends AbstractRepository
             "id_moduleTag" => $agregationModuleCoefficient->getModule()->getIdModule(),
             "coefficientTag" => $agregationModuleCoefficient->getCoefficient()
         );
+    }
+
+    public function recupererParAgregation(Agregation $agregation): array {
+        $sql = "SELECT * FROM AgregationsModulesCoefficients amc WHERE amc.nom_agregation = :nom_agregationTag;";
+        // Préparation de la requête
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        $values = array(
+            "nom_agregationTag" => $agregation->getNomAgregation(),
+        );
+        // On donne les valeurs et on exécute la requête
+        $pdoStatement->execute($values);
+
+        $tableau = [];
+        foreach($pdoStatement as $agregationModuleCoefficientFormatTableau) {
+            $tableau[] = (new AgregationModuleCoefficientRepository())->construireDepuisTableauSQL($agregationModuleCoefficientFormatTableau);
+        }
+        return $tableau;
     }
 }
