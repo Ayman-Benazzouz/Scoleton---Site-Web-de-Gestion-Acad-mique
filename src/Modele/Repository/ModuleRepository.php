@@ -258,32 +258,4 @@ class ModuleRepository extends AbstractRepository
         $pdoStatement->execute($params);
         return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
     }
-
-    public function associerRessourceAMatiere(string $nomMatiere, string $idRessource, float $coef): void {
-        $sql = "
-        INSERT INTO AgregationsModulesCoefficients (nom_agregation, id_module, coefficient)
-        VALUES (:nomMatiere, :idRessource, :coef)
-        ON DUPLICATE KEY UPDATE coefficient = :coef
-    ";
-
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $pdoStatement->execute([
-            'nomMatiere' => $nomMatiere,
-            'idRessource' => $idRessource,
-            'coef' => $coef
-        ]);
-    }
-
-    public function dissocierRessourceDeMatiere(string $nomMatiere, string $idRessource): void {
-        $sql = "
-        DELETE FROM AgregationsModulesCoefficients
-        WHERE nom_agregation = :nomMatiere AND id_module = :idRessource
-    ";
-
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $pdoStatement->execute([
-            'nomMatiere' => $nomMatiere,
-            'idRessource' => $idRessource
-        ]);
-    }
 }

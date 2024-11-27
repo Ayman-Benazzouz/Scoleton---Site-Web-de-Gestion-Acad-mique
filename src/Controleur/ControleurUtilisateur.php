@@ -39,9 +39,9 @@ class ControleurUtilisateur
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
-    public static function afficherProfil($id) {
+    public static function afficherProfil() {
         /** @var Utilisateur $utilisateur */
-        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
+        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($_GET['id']);
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
             'cheminCorpsVue' => "{$utilisateur->getControleur()}/profil.php",
@@ -92,7 +92,7 @@ class ControleurUtilisateur
     }
 
     public static function afficherRecherche() {
-        $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
+        $etudiants = (new EtudiantRepository())->recuperer();
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Recherche',
             'cheminCorpsVue' => 'vueRecherche.php',
