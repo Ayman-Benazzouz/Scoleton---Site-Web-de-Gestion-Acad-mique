@@ -1,11 +1,93 @@
 <?php
 use App\Scoleton\Modele\DataObject\Agregation;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;
+use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
 
 /** @var PoursuiteEtude[] $poursuites_etudes */
 /** @var Agregation[] $agregations */
+/** @var SeuilAvisPDF[] $seuils */
 ?>
+<style>
+    h2 {
+        color: #333;
+    }
 
+    /* Formulaire */
+    form {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    form select,
+    form input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    form button {
+        background-color: #E7314B;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    form button:hover {
+        background-color: #E7314B;
+    }
+    /* Section des seuils */
+    section {
+        max-width: 600px;
+        margin: 20px auto 0;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    section li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    section li span {
+        margin-right: 10px;
+        font-size: 14px;
+    }
+
+    section li a {
+        text-decoration: none;
+        color: #E7314B;
+    }
+
+    section li a:hover {
+        color: #E7314B;
+    }
+</style>
+
+<!-- Formulaire -->
 <form method="GET" action="controleurFrontal.php">
     <input type="hidden" name="controleur" value="administrateur">
     <input type="hidden" name="action" value="creerSeuil">
@@ -16,7 +98,9 @@ use App\Scoleton\Modele\DataObject\PoursuiteEtude;
     <select name="nom_poursuite" id="poursuiteEtude" required>
         <option value="" disabled selected>-- Sélectionnez --</option>
         <?php foreach ($poursuites_etudes as $poursuite): ?>
-            <option value="<?= htmlspecialchars($poursuite->getNomPoursuite()) ?>"><?= htmlspecialchars($poursuite->getNomPoursuite()) ?></option>
+            <option value="<?= htmlspecialchars($poursuite->getNomPoursuite()) ?>">
+                <?= htmlspecialchars($poursuite->getNomPoursuite()) ?>
+            </option>
         <?php endforeach; ?>
     </select>
 
@@ -24,7 +108,9 @@ use App\Scoleton\Modele\DataObject\PoursuiteEtude;
     <select name="nom_agregation" id="agregation" required>
         <option value="" disabled selected>-- Sélectionnez --</option>
         <?php foreach ($agregations as $agregation): ?>
-            <option value="<?= htmlspecialchars($agregation->getNomAgregation()) ?>"><?= htmlspecialchars($agregation->getNomAgregation()) ?></option>
+            <option value="<?= htmlspecialchars($agregation->getNomAgregation()) ?>">
+                <?= htmlspecialchars($agregation->getNomAgregation()) ?>
+            </option>
         <?php endforeach; ?>
     </select>
 
@@ -34,3 +120,16 @@ use App\Scoleton\Modele\DataObject\PoursuiteEtude;
     <button type="submit">Mettre à jour</button>
 </form>
 
+<section>
+    <h2>Liste des seuils</h2>
+    <ul>
+        <?php foreach ($seuils as $seuil): ?>
+            <li>
+                <span><?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?></span>
+                <span><?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?></span>
+                <span><?= htmlspecialchars($seuil->getValeurSeuil()) ?></span>
+                <a href="controleurFrontal.php?controleur=administrateur&action=supprimerSeuil&nom_agregation=<?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?>&nom_poursuite=<?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?>">Supprimer</a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

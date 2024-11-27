@@ -81,6 +81,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
             }
             // Liste de toutes les agrégations
             $agregations = (new AgregationRepository())->recuperer();
+            // Liste des avis de poursuite d'études
+            $avis_poursuites_etudes = (new PoursuiteEtudeRepository())->recuperer();
+            //
             // L'agrégation sélectionné pour l'affichage
             $agregation = "";
             self::afficherVue("vueGenerale.php", [
@@ -105,18 +108,6 @@ class ControleurAdministrateur extends ControleurUtilisateur
             'semestre' => $semestre,
             'competences' => $competences,
             'cheminCorpsVue' => 'administrateur/coefficientRessources.php'
-        ]);
-    }
-
-    public static function afficherFormulaireSeuils()
-    {
-        $poursuites_etudes = (new PoursuiteEtudeRepository())->recuperer();
-        $agregations = (new AgregationRepository())->recuperer();
-
-        self::afficherVue('vueGenerale.php', [
-            'poursuites_etudes' => $poursuites_etudes,
-            'agregations' => $agregations,
-            'cheminCorpsVue' => 'administrateur/formulaireMiseAJourSeuil.php'
         ]);
     }
 
@@ -274,6 +265,20 @@ class ControleurAdministrateur extends ControleurUtilisateur
         self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherRessourcesAgregation&nom_agregation=" . $agregation->getNomAgregation());
     }
 
+    public static function afficherFormulaireSeuils()
+    {
+        $poursuites_etudes = (new PoursuiteEtudeRepository())->recuperer();
+        $agregations = (new AgregationRepository())->recuperer();
+        $seuils = (new SeuilAvisPDFRepository())->recuperer();
+
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Formulaire seuils',
+            'poursuites_etudes' => $poursuites_etudes,
+            'agregations' => $agregations,
+            'seuils' => $seuils,
+            'cheminCorpsVue' => 'administrateur/formulaireMiseAJourSeuil.php'
+        ]);
+    }
 
     public static function creerSeuil() {
         /** @var Agregation $nom_agregation */
@@ -293,14 +298,33 @@ class ControleurAdministrateur extends ControleurUtilisateur
                 $seuil_repository->mettreAJour($seuil_existant);
                 MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
             } else {
+                var_dump($nom_poursuite);
                 $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $valeur_seuil);
                 $seuil_repository->ajouter($nouveau_seuil);
                 MessageFlash::ajouter("success", "Le seuil a bien été crée");
             }
         }
         self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
-
     }
+
+    public static function supprimerSeuil() {
+        /** @var Agregation $nom_agregation */
+        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+        /** @var PoursuiteEtude $nom_poursuite */
+        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
+        var_dump($nom_agregation);
+        var_dump($nom_poursuite);
+        if (isset($nom_agregation, $nom_poursuite) && ConnexionUtilisateur::estAdministrateur()) {
+            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
+            (new SeuilAvisPDFRepository())->supprimer($cle_primaire);
+            MessageFlash::ajouter("success", "Le seuil a bien été supprimé");
+        } else {
+            MessageFlash::ajouter("danger", "Une erreur est survenue lors de la suppression du seuil");
+        }
+        self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
+    }
+
+
 
     public static function afficherImportation()
     {
