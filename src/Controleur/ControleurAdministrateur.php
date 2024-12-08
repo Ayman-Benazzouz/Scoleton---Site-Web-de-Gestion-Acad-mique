@@ -297,26 +297,39 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
         /** @var PoursuiteEtude $nom_poursuite */
         $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
-        if (isset($nom_agregation, $nom_poursuite, $_GET['valeur_seuil']) && ConnexionUtilisateur::estAdministrateur()) {
+        $categorie_seuil = $_GET['categorie_seuil'];
+        $condition_comparaison = $_GET['condition_comparaison'];
+
+        if (isset($nom_agregation, $nom_poursuite, $_GET['valeur_seuil'], $condition_comparaison) && ConnexionUtilisateur::estAdministrateur()) {
             $valeur_seuil = (float)$_GET['valeur_seuil'];
 
             $seuil_repository = new SeuilAvisPDFRepository();
 
-            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
-            /** @var SeuilAvisPDF $seuil_existant */
+            // Génération de la clé primaire
+            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite() . "," . $categorie_seuil;
+
+            // Récupération du seuil existant
             $seuil_existant = $seuil_repository->recupererParClePrimaire($cle_primaire);
+
             if (isset($seuil_existant)) {
+                // Mise à jour du seuil existant
                 $seuil_existant->setValeurSeuil($valeur_seuil);
+                $seuil_existant->setCategorieSeuil($categorie_seuil);
+                $seuil_existant->setConditionComparaison($condition_comparaison);
                 $seuil_repository->mettreAJour($seuil_existant);
                 MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
             } else {
-                $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $valeur_seuil);
+                // Création d'un nouveau seuil
+                $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $valeur_seuil, $categorie_seuil, $condition_comparaison);
                 $seuil_repository->ajouter($nouveau_seuil);
-                MessageFlash::ajouter("success", "Le seuil a bien été crée");
+                MessageFlash::ajouter("success", "Le seuil a bien été créé");
             }
         }
+
+        // Redirection après l'ajout ou la mise à jour
         self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
     }
+
 
     public static function supprimerSeuil() {
         /** @var Agregation $nom_agregation */

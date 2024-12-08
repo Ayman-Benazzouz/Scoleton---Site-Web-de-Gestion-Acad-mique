@@ -19,7 +19,7 @@ class SeuilAvisPDFRepository extends AbstractRepository
 
     protected function getNomClePrimaire(): string
     {
-        return 'nom_agregation,nom_poursuite';
+        return 'nom_agregation,nom_poursuite,categorie_seuil';
     }
 
     protected function getNomsColonnes(): array
@@ -27,7 +27,9 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return [
             'nom_agregation',
             'nom_poursuite',
-            'valeur_seuil'
+            'valeur_seuil',
+            'categorie_seuil',
+            'condition_comparaison'
         ];
     }
 
@@ -37,6 +39,8 @@ class SeuilAvisPDFRepository extends AbstractRepository
             (new AgregationRepository())->recupererParClePrimaire($seuilAvisTableau['nom_agregation']),
             (new PoursuiteEtudeRepository())->recupererParClePrimaire($seuilAvisTableau['nom_poursuite']),
             $seuilAvisTableau['valeur_seuil'],
+            $seuilAvisTableau['categorie_seuil'],
+            $seuilAvisTableau['condition_comparaison']
         );
     }
 
@@ -46,7 +50,9 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return array(
             "nom_agregationTag" => $seuilAvis->getAgregation()->getNomAgregation(),
             "nom_poursuiteTag" => $seuilAvis->getPoursuiteEtude()->getNomPoursuite(),
-            "valeur_seuilTag" => $seuilAvis->getValeurSeuil()
+            "valeur_seuilTag" => $seuilAvis->getValeurSeuil(),
+            "categorie_seuilTag" => $seuilAvis->getCategorieSeuil(),
+            "condition_comparaisonTag" => $seuilAvis->getConditionComparaison()
         );
     }
 
@@ -93,6 +99,31 @@ class SeuilAvisPDFRepository extends AbstractRepository
         }
 
         // Si aucune note n'est trouvée, retourne null.
+        return null;
+    }
+
+    public function recupererCategorieSeuil($nom_agregation, $nom_poursuite) {
+        // Connexion à la base de données (utilisez votre propre méthode de connexion)
+        $db = ConnexionBaseDeDonnees::getPdo();
+
+        // Requête SQL pour récupérer la catégorie de seuil
+        $sql = 'SELECT categorie_seuil FROM seuils WHERE nom_agregation = :nom_agregation AND nom_poursuite = :nom_poursuite';
+
+        // Exécution de la requête préparée
+        $stmt = $db->prepare($sql);
+        $stmt->bindParam(':nom_agregation', $nom_agregation);
+        $stmt->bindParam(':nom_poursuite', $nom_poursuite);
+        $stmt->execute();
+
+        // Récupération du résultat
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        // Si un seuil existe pour ces paramètres, retournez la catégorie de seuil
+        if ($result) {
+            return $result['categorie_seuil'];
+        }
+
+        // Sinon, retournez null ou une valeur par défaut
         return null;
     }
 
