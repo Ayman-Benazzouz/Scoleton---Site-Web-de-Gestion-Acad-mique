@@ -27,7 +27,6 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return [
             'nom_agregation',
             'nom_poursuite',
-            'valeur_seuil',
             'categorie_seuil',
             'note_min',
             'note_max'
@@ -39,7 +38,6 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return new SeuilAvisPDF(
             (new AgregationRepository())->recupererParClePrimaire($seuilAvisTableau['nom_agregation']),
             (new PoursuiteEtudeRepository())->recupererParClePrimaire($seuilAvisTableau['nom_poursuite']),
-            $seuilAvisTableau['valeur_seuil'],
             $seuilAvisTableau['categorie_seuil'],
             $seuilAvisTableau['note_min'],
             $seuilAvisTableau['note_max']
@@ -52,7 +50,6 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return array(
             "nom_agregationTag" => $seuilAvis->getAgregation()->getNomAgregation(),
             "nom_poursuiteTag" => $seuilAvis->getPoursuiteEtude()->getNomPoursuite(),
-            "valeur_seuilTag" => $seuilAvis->getValeurSeuil(),
             "categorie_seuilTag" => $seuilAvis->getCategorieSeuil(),
             "note_minTag" => $seuilAvis->getNoteMin(),
             "note_maxTag" => $seuilAvis->getNoteMax()
