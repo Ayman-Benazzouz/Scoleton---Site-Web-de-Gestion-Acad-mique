@@ -298,10 +298,10 @@ class ControleurAdministrateur extends ControleurUtilisateur
         /** @var PoursuiteEtude $nom_poursuite */
         $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
         $categorie_seuil = $_GET['categorie_seuil'];
-        $condition_comparaison = $_GET['condition_comparaison'];
+        $note_min = $_GET['note_min'];
+        $note_max = $_GET['note_max'];
 
-        if (isset($nom_agregation, $nom_poursuite, $_GET['valeur_seuil'], $condition_comparaison) && ConnexionUtilisateur::estAdministrateur()) {
-            $valeur_seuil = (float)$_GET['valeur_seuil'];
+        if (isset($nom_agregation, $nom_poursuite, $note_min,$note_max) && ConnexionUtilisateur::estAdministrateur()) {
 
             $seuil_repository = new SeuilAvisPDFRepository();
 
@@ -313,14 +313,14 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
             if (isset($seuil_existant)) {
                 // Mise à jour du seuil existant
-                $seuil_existant->setValeurSeuil($valeur_seuil);
+                $seuil_existant->setNoteMax($note_max);
+                $seuil_existant->setNoteMin($note_min);
                 $seuil_existant->setCategorieSeuil($categorie_seuil);
-                $seuil_existant->setConditionComparaison($condition_comparaison);
                 $seuil_repository->mettreAJour($seuil_existant);
                 MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
             } else {
                 // Création d'un nouveau seuil
-                $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $valeur_seuil, $categorie_seuil, $condition_comparaison);
+                $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $categorie_seuil, $note_min, $note_max);
                 $seuil_repository->ajouter($nouveau_seuil);
                 MessageFlash::ajouter("success", "Le seuil a bien été créé");
             }
