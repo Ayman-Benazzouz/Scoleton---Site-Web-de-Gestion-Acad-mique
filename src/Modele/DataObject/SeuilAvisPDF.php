@@ -6,17 +6,37 @@ class SeuilAvisPDF extends AbstractDataObject
 {
     private Agregation $agregation;
     private PoursuiteEtude $poursuite_etude;
-    private int $valeur_seuil;
     private string $categorie_seuil;
-    private string $condition_comparaison;
+    private float $note_min;
+    private float $note_max;
 
-    public function __construct(Agregation $agregation, PoursuiteEtude $nom_poursuite, int $valeur_seuil, string $categorie_seuil, string $condition_comparaison)
+    public function __construct(Agregation $agregation, PoursuiteEtude $nom_poursuite, string $categorie_seuil, float $note_min, float $note_max)
     {
         $this->agregation = $agregation;
         $this->poursuite_etude = $nom_poursuite;
-        $this->valeur_seuil = $valeur_seuil;
         $this->categorie_seuil = $categorie_seuil;
-        $this->condition_comparaison = $condition_comparaison;
+        $this->note_min = $note_min;
+        $this->note_max = $note_max;
+    }
+
+    public function getNoteMin(): float
+    {
+        return $this->note_min;
+    }
+
+    public function setNoteMin(float $note_min): void
+    {
+        $this->note_min = $note_min;
+    }
+
+    public function getNoteMax(): float
+    {
+        return $this->note_max;
+    }
+
+    public function setNoteMax(float $note_max): void
+    {
+        $this->note_max = $note_max;
     }
 
     public function getAgregation(): Agregation
@@ -39,15 +59,6 @@ class SeuilAvisPDF extends AbstractDataObject
         $this->poursuite_etude = $poursuite_etude;
     }
 
-    public function getValeurSeuil(): int
-    {
-        return $this->valeur_seuil;
-    }
-
-    public function setValeurSeuil(int $valeur_seuil): void
-    {
-        $this->valeur_seuil = $valeur_seuil;
-    }
 
     public function getCategorieSeuil(): string
     {
@@ -59,14 +70,5 @@ class SeuilAvisPDF extends AbstractDataObject
         $this->categorie_seuil = $categorie_seuil;
     }
 
-    public function getConditionComparaison(): string
-    {
-        return $this->condition_comparaison;
-    }
-
-    public function setConditionComparaison(string $condition_comparaison): void
-    {
-        $this->condition_comparaison = $condition_comparaison;
-    }
 
 }

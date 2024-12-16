@@ -29,7 +29,8 @@ class SeuilAvisPDFRepository extends AbstractRepository
             'nom_poursuite',
             'valeur_seuil',
             'categorie_seuil',
-            'condition_comparaison'
+            'note_min',
+            'note_max'
         ];
     }
 
@@ -40,7 +41,8 @@ class SeuilAvisPDFRepository extends AbstractRepository
             (new PoursuiteEtudeRepository())->recupererParClePrimaire($seuilAvisTableau['nom_poursuite']),
             $seuilAvisTableau['valeur_seuil'],
             $seuilAvisTableau['categorie_seuil'],
-            $seuilAvisTableau['condition_comparaison']
+            $seuilAvisTableau['note_min'],
+            $seuilAvisTableau['note_max']
         );
     }
 
@@ -52,7 +54,8 @@ class SeuilAvisPDFRepository extends AbstractRepository
             "nom_poursuiteTag" => $seuilAvis->getPoursuiteEtude()->getNomPoursuite(),
             "valeur_seuilTag" => $seuilAvis->getValeurSeuil(),
             "categorie_seuilTag" => $seuilAvis->getCategorieSeuil(),
-            "condition_comparaisonTag" => $seuilAvis->getConditionComparaison()
+            "note_minTag" => $seuilAvis->getNoteMin(),
+            "note_maxTag" => $seuilAvis->getNoteMax()
         );
     }
 
