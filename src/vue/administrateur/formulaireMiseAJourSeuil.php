@@ -121,16 +121,12 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
         <option value="insuffisant">Insuffisant</option>
     </select>
 
-    <label for="conditionComparaison">Condition de comparaison :</label>
-    <select name="condition_comparaison" id="conditionComparaison" required>
-        <option value="" disabled selected>-- Sélectionnez --</option>
-        <option value="supérieur">Supérieur à</option>
-        <option value="inférieur">Inférieur à</option>
-    </select>
 
+    <label for="note_min">Valeur de la note minimale :</label>
+    <input type="number" step="0.01" name="note_min" id="note_min" required>
 
-    <label for="valeurSeuil">Valeur de seuil :</label>
-    <input type="number" step="0.01" name="valeur_seuil" id="valeurSeuil" required>
+    <label for="note_max">Valeur de la note maximale :</label>
+    <input type="number" step="0.01" name="note_max" id="note_max" required>
 
 
     <button type="submit">Mettre à jour</button>
@@ -144,8 +140,8 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
                 <span><?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?></span>
                 <span><?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?></span>
                 <span><?= htmlspecialchars($seuil->getCategorieSeuil()) ?></span>
-                <span><?= htmlspecialchars($seuil->getConditionComparaison()) ?></span>
-                <span><?= htmlspecialchars($seuil->getValeurSeuil()) ?></span>
+                <span><?= htmlspecialchars($seuil->getNoteMin()) ?></span>
+                <span><?= htmlspecialchars($seuil->getNoteMax()) ?></span>
                 <a href="controleurFrontal.php?controleur=administrateur&action=supprimerSeuil&nom_agregation=<?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?>&nom_poursuite=<?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?>&categorie_seuil=<?= htmlspecialchars($seuil->getCategorieSeuil()) ?>"
                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce seuil ?')">Supprimer</a>
             </li>
