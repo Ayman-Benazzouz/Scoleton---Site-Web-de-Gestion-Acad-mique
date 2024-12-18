@@ -336,8 +336,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
         /** @var PoursuiteEtude $nom_poursuite */
         $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
+        $categorie_seuil = $_GET["categorie_seuil"];
         if (isset($nom_agregation, $nom_poursuite) && ConnexionUtilisateur::estAdministrateur()) {
-            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
+            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite() . "," . $categorie_seuil;
             (new SeuilAvisPDFRepository())->supprimer($cle_primaire);
             MessageFlash::ajouter("success", "Le seuil a bien été supprimé");
         } else {
