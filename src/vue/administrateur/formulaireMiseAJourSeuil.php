@@ -116,6 +116,7 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
     <label for="categorieSeuil">Catégorie de seuil :</label>
     <select name="categorie_seuil" id="categorieSeuil" required>
         <option value="" disabled selected>-- Sélectionnez --</option>
+        <option value="Très favorable">Très Favorable</option>
         <option value="favorable">Favorable</option>
         <option value="reserve">Réservé</option>
         <option value="insuffisant">Insuffisant</option>
@@ -140,8 +141,9 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
                 <span><?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?></span>
                 <span><?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?></span>
                 <span><?= htmlspecialchars($seuil->getCategorieSeuil()) ?></span>
-                <span><?= htmlspecialchars($seuil->getNoteMin()) ?></span>
-                <span><?= htmlspecialchars($seuil->getNoteMax()) ?></span>
+                <span><?= htmlspecialchars($seuil->getNoteMin()); echo "<"?></span>
+                <span><?= "Note"?></span>
+                <span><?= "<" ;echo htmlspecialchars($seuil->getNoteMax()) ?></span>
                 <a href="controleurFrontal.php?controleur=administrateur&action=supprimerSeuil&nom_agregation=<?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?>&nom_poursuite=<?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?>&categorie_seuil=<?= htmlspecialchars($seuil->getCategorieSeuil()) ?>"
                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce seuil ?')">Supprimer</a>
             </li>
