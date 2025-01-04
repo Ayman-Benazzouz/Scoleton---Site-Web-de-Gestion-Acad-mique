@@ -1,6 +1,6 @@
 <?php
 use App\Scoleton\Modele\Repository\EtudiantRepository;
-$etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
+$etudiants = (new EtudiantRepository())->recuperer();
 ?>
 
 <main>
@@ -35,8 +35,8 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
                 <select name="idetudiant" id="etudiant-select" required>
                     <option value="">--Choisissez une option--</option>
                     <?php foreach ($etudiants as $etudiant): ?>
-                        <option value="<?= htmlspecialchars($etudiant['id_etudiant']) ?>">
-                            <?= htmlspecialchars($etudiant['nom'] . ' ' . $etudiant['prenom']) ?>
+                        <option value="<?= htmlspecialchars($etudiant->getIdEtudiant()) ?>">
+                            <?= htmlspecialchars($etudiant->getNom() . ' ' . $etudiant->getPrenom()) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>

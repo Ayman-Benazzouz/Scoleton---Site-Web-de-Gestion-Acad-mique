@@ -49,7 +49,7 @@ class EtudiantRepository extends AbstractRepository
             "mdpHacheTag" => $etudiant->getMdpHache(),
             "parcoursTag" => $etudiant->getParcours(),
             "cursusTag" => $etudiant->getCursus(),
-            "bacTag" => $etudiant->getBac(),
+            "bacTag" => $etudiant->getBac()
         );
     }
 
