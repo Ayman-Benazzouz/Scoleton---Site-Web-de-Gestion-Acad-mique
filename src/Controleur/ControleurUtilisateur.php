@@ -115,8 +115,8 @@ class ControleurUtilisateur
     public static function afficherErreur(string $messageErreur = "") : void
     {
         self::afficherVue('vueGenerale.php', [
-            'titre' => 'Erreur etudiant',
-            'cheminCorpsVue' => 'etudiant/erreur.php',
+            'titre' => 'Erreur',
+            'cheminCorpsVue' => 'erreur.php',
             'messageErreur' => $messageErreur
         ]);
     }
