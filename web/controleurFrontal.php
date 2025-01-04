@@ -22,8 +22,14 @@ $action = $_GET['action'] ?? 'afficherAccueil';
 // On récupère le nom de la classe du controleur
 $nomDeClasseControleur = 'App\Scoleton\Controleur\Controleur' . ucfirst($controleur);
 
-if (class_exists($nomDeClasseControleur)) {
+try {
+    if (!class_exists($nomDeClasseControleur)) {
+        throw new Exception("Le contrôleur $nomDeClasseControleur n'existe pas.");
+    }
+    if (!method_exists($nomDeClasseControleur, $action)) {
+        throw new Exception("L'action $action n'existe pas dans le contrôleur $controleur.");
+    }
     $nomDeClasseControleur::$action();
-} else {
-    ControleurUtilisateur::afficherErreur("Ce controleur n'existe pas");
+} catch (Exception $e) {
+    ControleurUtilisateur::afficherErreur($e->getMessage());
 }

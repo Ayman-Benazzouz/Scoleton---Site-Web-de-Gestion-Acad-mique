@@ -1,5 +1,6 @@
 <?php
 
+use App\Scoleton\Configuration\ConfigurationSite;
 use App\Scoleton\Modele\DataObject\Agregation;
 use App\Scoleton\Modele\DataObject\AvisPoursuiteEtude;
 use App\Scoleton\Modele\DataObject\Etudiant;
@@ -12,7 +13,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
 ?>
 <div>
     <!-- Formulaire pour sélectionner une agrégation -->
-    <form method="GET" action="controleurFrontal.php" style="margin-bottom: 20px;">
+    <form method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="controleurFrontal.php" style="margin-bottom: 20px;">
         <input type="hidden" name="controleur" value="administrateur">
         <input type="hidden" name="action" value="afficherListeAvisEtudiants">
         <!-- Champs cachés pour les étudiants sélectionnés -->

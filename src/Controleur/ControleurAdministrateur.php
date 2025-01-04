@@ -9,7 +9,6 @@ use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Administrateur;
 use App\Scoleton\Modele\DataObject\Agregation;
 use App\Scoleton\Modele\DataObject\AgregationModuleCoefficient;
-use App\Scoleton\Modele\DataObject\AvisPoursuiteEtude;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\DataObject\Module;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;

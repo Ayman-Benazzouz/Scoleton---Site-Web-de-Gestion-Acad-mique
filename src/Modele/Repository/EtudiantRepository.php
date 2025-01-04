@@ -110,7 +110,7 @@ class EtudiantRepository extends AbstractRepository
     public function recupererCoeffsRessourcesParEtudiant(int $idEtudiant): array
     {
         $sql = 'SELECT cm.id_competence, cm.id_module, cm.coefficient, m.nom as nom_module, c.nom as nom_competence
-            FROM CoeffsModules cm
+            FROM CoefficientsModules cm
             JOIN Modules m ON cm.id_module = m.id_module
             JOIN Competences c ON cm.id_competence = c.id_competence
             JOIN NotesModules nm ON cm.id_module = nm.id_module

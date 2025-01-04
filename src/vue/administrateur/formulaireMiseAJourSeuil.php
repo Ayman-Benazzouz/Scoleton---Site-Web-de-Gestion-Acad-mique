@@ -1,4 +1,6 @@
 <?php
+
+use App\Scoleton\Configuration\ConfigurationSite;
 use App\Scoleton\Modele\DataObject\Agregation;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;
 use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
@@ -88,7 +90,7 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
 </style>
 
 <!-- Formulaire -->
-<form method="GET" action="controleurFrontal.php">
+<form method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="controleurFrontal.php">
     <input type="hidden" name="controleur" value="administrateur">
     <input type="hidden" name="action" value="creerSeuil">
 

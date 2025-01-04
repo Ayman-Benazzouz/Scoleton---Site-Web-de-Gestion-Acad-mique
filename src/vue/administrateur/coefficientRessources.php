@@ -3,6 +3,7 @@
 /** @var int $semestre */
 /** @var Competence[] $competences */
 
+use App\Scoleton\Configuration\ConfigurationSite;
 use App\Scoleton\Modele\DataObject\Competence;
 use App\Scoleton\Modele\DataObject\Module;
 use App\Scoleton\Modele\Repository\ModuleRepository;
@@ -11,7 +12,7 @@ $semestres = [1, 2, 3, 4];
 ?>
 
 <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
-    <form method="GET" action="controleurFrontal.php">
+    <form method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="controleurFrontal.php">
         <input type="hidden" name="controleur" value="administrateur">
         <input type="hidden" name="action" value="afficherCoefficientsModules">
 
@@ -23,7 +24,7 @@ $semestres = [1, 2, 3, 4];
         </select>
     </form>
 
-    <form method="POST" action="controleurFrontal.php">
+    <form method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="controleurFrontal.php">
         <input type="hidden" name="controleur" value="administrateur">
         <input type="hidden" name="action" value="mettreAJourCoeff">
         <input type="hidden" name="semestre" value="<?= htmlspecialchars($semestre) ?>">
