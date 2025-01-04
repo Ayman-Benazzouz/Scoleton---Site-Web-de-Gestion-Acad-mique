@@ -4,6 +4,7 @@ namespace App\Scoleton\Modele\Repository;
 
 use App\Scoleton\Modele\DataObject\AbstractDataObject;
 
+
 abstract class UtilisateurRepository extends AbstractRepository
 {
     public static function recupererUtilisateurParClePrimaire($id) : ?AbstractDataObject {
@@ -39,15 +40,17 @@ abstract class UtilisateurRepository extends AbstractRepository
         $sql = 'SELECT id_ecole FROM Ecoles WHERE nom_ecole = :nomEcole';
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
-
         $values = [
             "nomEcole" => $nomEcole
         ];
 
-
         $pdoStatement->execute($values);
-
 
         return $pdoStatement->fetchColumn() ?: null;
     }
+
+
+
 }
+
+
