@@ -66,7 +66,9 @@ class ControleurEcole extends ControleurUtilisateur
     public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Ecole {
         $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
         $id_ecole = $tableauDonneesFormulaire['login'] ?? null;
-        return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser);
+        $verif_email = $tableauDonneesFormulaire['email_verifie'];
+        $verif_token = $tableauDonneesFormulaire['verification_token'] ?? null;
+        return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser,$verif_email, $verif_token);
     }
 
     public static function afficherFormulaireCreation() {
