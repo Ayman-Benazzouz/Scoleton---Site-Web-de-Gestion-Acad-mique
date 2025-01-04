@@ -60,18 +60,20 @@ class ControleurUtilisateur
     }
 
 
-    public static function creerDepuisFormulaire() : void
+    public static function creerDepuisFormulaire(): void
     {
-
         $classeCible = $_GET['classe_name'] ?? null;
 
-        $classeCibleTest = 'App\Scoleton\Modele\DataObject\\' . $classeCible;
-
         if (!empty($classeCible) && !empty($_GET)) {
-            if($_GET['mdp'] != $_GET['mdp2']){
+            if ($_GET['mdp'] !== $_GET['mdp2']) {
                 self::afficherErreur("Mots de passe distincts");
             } else {
                 $donneesFormulaire = $_GET;
+
+                // Génération d'un token de vérification
+                $donneesFormulaire['verification_token'] = bin2hex(random_bytes(16));
+                $donneesFormulaire['email_verifie'] = 0;
+
                 $controleurClass = 'App\Scoleton\Controleur\\' . 'Controleur' . $classeCible;
                 if (method_exists($controleurClass, 'construireDepuisFormulaire')) {
                     $objet = $controleurClass::construireDepuisFormulaire($donneesFormulaire);
@@ -82,17 +84,24 @@ class ControleurUtilisateur
                     $repository = new $repositoryClass();
                     $repository->ajouter($objet);
                 }
-                MessageFlash::ajouter('success', "Le compte a bien été créé");
+
+                // Envoi d'email de vérification
+                EmailServiceVerification::envoyerVerificationEmail(
+                    $donneesFormulaire['email'],
+                    $donneesFormulaire['verification_token']
+                );
+
                 self::afficherVue('vueGenerale.php', [
                     'objet' => $objet,
                     'titre' => 'Création réussie',
-                    'cheminCorpsVue' => 'vueAccueil.php'
+                    'cheminCorpsVue' => 'vueAccueil.php',
                 ]);
             }
         } else {
             self::afficherErreur("Données manquantes pour créer l'objet ou classe cible non spécifiée.");
         }
     }
+
 
 
     public static function afficherAccueil() {
