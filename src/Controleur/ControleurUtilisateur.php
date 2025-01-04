@@ -5,33 +5,44 @@ use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Utilisateur;
+use App\Scoleton\Modele\Repository\EcoleRepository;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
+use App\Scoleton\Lib\EmailServiceVerification;
+
 
 class ControleurUtilisateur
 {
-    public static function connecter() : void {
+    public static function connecter(): void
+    {
         $id = $_GET['id'];
         $mdp = $_GET['mdp'];
         if (isset($id) && isset($mdp)) {
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
-            if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
-                ConnexionUtilisateur::connecter($id);
-                MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
-                $loginURL = rawurlencode($id);
-                self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
-                return;
-            } else if (!isset($utilisateur)) {
-                MessageFlash::ajouter('warning', "Login inconnu");
+            if ($utilisateur->getEmailVerified() != 1) {
+                MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
             } else {
-                MessageFlash::ajouter('warning', "Mot de passe incorrect");
+                if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
+                    ConnexionUtilisateur::connecter($id);
+                    MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
+                    $loginURL = rawurlencode($id);
+                    self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
+                    return;
+                } else if (!isset($utilisateur)) {
+                    MessageFlash::ajouter('warning', "Login inconnu");
+                } else {
+                    MessageFlash::ajouter('warning', "Mot de passe incorrect");
+                }
             }
-        } else {
+        }
+        else {
             MessageFlash::ajouter('danger', "Login et/ou mot de passe manquant");
         }
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
+
+
 
     public static function deconnecter() {
         ConnexionUtilisateur::deconnecter();
