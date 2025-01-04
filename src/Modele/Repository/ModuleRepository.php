@@ -55,20 +55,6 @@ class ModuleRepository extends AbstractRepository
         return $pdoStatement->fetchColumn();
     }
 
-
-    public function mettreAJourCoeff($idModule, $coefficient, $idCompetence){
-        $sql = "UPDATE CoefficientsModules SET coefficient  = :coefficient WHERE id_module = :id_moduleTag AND id_competence = :id_competenceTag";
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $values = [
-            'coefficient' => $coefficient,
-            'id_moduleTag' => $idModule,
-            'id_competenceTag' => $idCompetence,
-        ];
-
-        $pdoStatement->execute($values);
-
-    }
-
     public function getModuleParSemestre($numSemestre): array {
         $sql = "SELECT * FROM Modules WHERE semestre = :semestreTag";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
@@ -235,28 +221,6 @@ class ModuleRepository extends AbstractRepository
                 (6, 'R4.D.07', 10);";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $pdoStatement->execute();
-    }
-
-    public function recupererToutesLesRessources(string $nomMatiere, ?string $semestre): array {
-
-        $sql = "
-        SELECT r.id_module, acr.nom_agregation, r.nom, r.semestre,
-            IFNULL(acr.coefficient, 0) AS coef,
-            IF(acr.nom_agregation IS NOT NULL, 1, 0) AS associee
-        FROM Modules r
-        LEFT JOIN AgregationsModulesCoefficients acr
-        ON r.id_module = acr.id_module AND acr.nom_agregation = :nomMatiere
-    ";
-        $params = ['nomMatiere' => $nomMatiere];
-
-        if (!empty($semestre)) {
-            $sql .= " WHERE r.semestre = :semestre";
-            $params['semestre'] = $semestre;
-        }
-
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $pdoStatement->execute($params);
-        return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function idModuleExiste($idModule): bool {
