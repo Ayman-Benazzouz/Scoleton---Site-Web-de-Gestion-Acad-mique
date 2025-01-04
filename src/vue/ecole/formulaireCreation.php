@@ -1,8 +1,13 @@
+<?php
+
+use App\Scoleton\Configuration\ConfigurationSite;
+
+?>
 <div class="create-account-container">
     <h1 class="create-account-title">Créer un compte École</h1>
 
     <div class="form-container">
-        <form method="GET" action="../web/controleurFrontal.php">
+        <form method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="../web/controleurFrontal.php">
             <input type='hidden' name='action' value='creerDepuisFormulaire'>
             <input type='hidden' name='controleur' value='utilisateur'>
             <input type='hidden' name='classe_name' value='Ecole'>

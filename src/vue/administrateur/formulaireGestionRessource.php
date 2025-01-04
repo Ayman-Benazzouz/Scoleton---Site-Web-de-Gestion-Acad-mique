@@ -1,5 +1,6 @@
 <?php
 
+use App\Scoleton\Configuration\ConfigurationSite;
 use App\Scoleton\Modele\DataObject\Agregation;
 use App\Scoleton\Modele\DataObject\AgregationModuleCoefficient;
 use App\Scoleton\Modele\DataObject\Module;
@@ -12,7 +13,7 @@ use App\Scoleton\Modele\DataObject\Module;
     <h1>Ressources pour l'agrégation : <?= htmlspecialchars($agregation->getNomAgregation()) ?></h1>
 
     <!-- Liste des ressources de l'agrégation -->
-    <form action="controleurFrontal.php" method="get">
+    <form action="controleurFrontal.php" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>">
         <input type="hidden" name="controleur" value="administrateur">
         <input type="hidden" name="action" value="mettreAJourModulesAgregation">
         <input type="hidden" name="nom_agregation" value="<?= htmlspecialchars($agregation->getNomAgregation()) ?>">

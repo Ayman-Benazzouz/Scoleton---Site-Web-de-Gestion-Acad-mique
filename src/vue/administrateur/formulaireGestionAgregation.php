@@ -1,5 +1,6 @@
 <?php
 
+use App\Scoleton\Configuration\ConfigurationSite;
 use App\Scoleton\Modele\DataObject\Agregation;
 
 /** @var Agregation[] $agregations */
@@ -28,7 +29,7 @@ use App\Scoleton\Modele\DataObject\Agregation;
     <!-- Ajouter une nouvelle agrégation -->
     <section>
         <h2>Ajouter une agrégation</h2>
-        <form action="controleurFrontal.php" method="get">
+        <form action="controleurFrontal.php" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>">
             <input type="hidden" name="controleur" value="administrateur">
             <input type="hidden" name="action" value="ajouterAgregation">
 

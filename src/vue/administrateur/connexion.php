@@ -1,3 +1,8 @@
+<?php
+
+use App\Scoleton\Configuration\ConfigurationSite;
+
+?>
 <div class="login-container">
     <h1 class="login-title">Connexion Administrateur</h1>
 
@@ -6,7 +11,7 @@
     </div>
 
     <div class="form-container">
-        <form class="form" method="get" action="../web/controleurFrontal.php">
+        <form class="form" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="../web/controleurFrontal.php">
             <input type="hidden" name="controleur" value="administrateur">
             <input type="hidden" name="action" value="connecter">
 

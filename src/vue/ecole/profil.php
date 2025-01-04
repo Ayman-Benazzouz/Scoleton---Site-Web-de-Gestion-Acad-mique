@@ -1,6 +1,8 @@
 <?php
+
+use App\Scoleton\Configuration\ConfigurationSite;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
-$etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
+$etudiants = (new EtudiantRepository())->recuperer();
 ?>
 
 <main>
@@ -9,7 +11,7 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
     <!-- Formulaire pour consulter les informations d'un étudiant avec un code -->
     <section style="margin-right: 200px">
         <h2>Accéder aux Notes de l'Étudiant</h2>
-        <form action="../web/controleurFrontal.php" method="get">
+        <form action="../web/controleurFrontal.php" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>">
             <input type="hidden" name="controleur" value="ecole">
             <input type="hidden" name="action" value="afficherNotesEtudiant">
 
@@ -26,7 +28,7 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
     <!-- Formulaire pour envoyer un message à un étudiant -->
     <section class="section-mail-etudiant-ecole">
         <h2>Envoyer un message à un étudiant</h2>
-        <form action="../web/controleurFrontal.php" method="get">
+        <form action="../web/controleurFrontal.php" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>">
             <input type="hidden" name="controleur" value="ecole">
             <input type="hidden" name="action" value="envoyerMessage">
 
