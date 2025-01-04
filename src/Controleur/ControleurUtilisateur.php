@@ -146,4 +146,27 @@ class ControleurUtilisateur
         $messagesFlash = MessageFlash::lireTousMessages();
         require_once __DIR__ . "/../vue/$cheminVue"; // Charge la vue
     }
+
+    public static function verifierEmail(): void
+    {
+        $token = $_GET['token'] ?? null;
+
+        if ($token) {
+            $repository = new EcoleRepository();
+            $Utilisateur = $repository->trouverParToken($token); // Trouver l'utilisateur avec le token
+
+            if ($Utilisateur) {
+                $Utilisateur->setEmailVerified(1);
+                $repository->mettreAJour($Utilisateur); // Mettre à jour l'état de vérification dans la base
+                self::afficherVue('vueGenerale.php', [
+                    'titre' => 'Email vérifié',
+                    'cheminCorpsVue' => 'vueAccueil.php',
+                ]);
+            } else {
+                self::afficherErreur("Token invalide.");
+            }
+        } else {
+            self::afficherErreur("Aucun token fourni.");
+        }
+    }
 }
