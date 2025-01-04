@@ -10,6 +10,13 @@ use App\Scoleton\Modele\Repository\UtilisateurRepository;
 
 class ControleurUtilisateur
 {
+    public static function afficherConnexion() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Connexion',
+            'cheminCorpsVue' => "{$_GET['controleur']}/connexion.php"
+        ]);
+    }
+
     public static function connecter() : void {
         $id = $_GET['id'];
         $mdp = $_GET['mdp'];

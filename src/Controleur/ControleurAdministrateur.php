@@ -24,13 +24,6 @@ use App\Scoleton\Modele\Repository\SeuilAvisPDFRepository;
 
 class ControleurAdministrateur extends ControleurUtilisateur
 {
-    public static function afficherConnexion()
-    {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Connexion',
-            'cheminCorpsVue' => 'administrateur/connexion.php'
-        ]);
-    }
 
     /*public static function afficherProfilsEtudiants($idsetudiants = [])
     {

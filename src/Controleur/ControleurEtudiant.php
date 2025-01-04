@@ -9,13 +9,6 @@ use App\Scoleton\Modele\Repository\EtudiantRepository;
 
 class ControleurEtudiant extends ControleurUtilisateur
 {
-    public static function afficherConnexion() {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Connexion',
-            'cheminCorpsVue' => 'etudiant/connexion.php'
-        ]);
-    }
-
     public static function connecter() : void {
         $id = $_GET['id'];
         if (isset($id)) {
@@ -36,7 +29,8 @@ class ControleurEtudiant extends ControleurUtilisateur
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
-    public static function afficherProfil($idetudiant) {
+    public static function afficherProfil() {
+        $idetudiant = $_GET['id'];
         $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
 
         $notesCompetences = [];
