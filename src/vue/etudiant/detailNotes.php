@@ -103,7 +103,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
         <?php endif; ?>
     <?php endfor; ?>
         <div class="buttons-container" >
-            <?php if (ConnexionUtilisateur::estUtilisateur($etudiant->getIdEtudiant()) || ConnexionUtilisateur::estAdministrateur()): ?>
+            <?php if (ConnexionUtilisateur::estUtilisateur($etudiant->getIdEtudiant()) || ConnexionUtilisateur::verificationUtilisateur("administrateur")): ?>
                 <a href="controleurFrontal.php?controleur=etudiant&action=genererCode&id=<?= $idetudiantURL ?>" class="btn-primary">
                     Générer Code d'Accès
                 </a>

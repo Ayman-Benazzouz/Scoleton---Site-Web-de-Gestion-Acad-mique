@@ -68,32 +68,33 @@ class ControleurEcole extends ControleurUtilisateur
     }
 
     public static function envoyerMessage() {
-        // Récupérer et valider les paramètres
-        $idEtudiant = $_GET['idetudiant'] ?? null;
-        $message = $_GET['message'] ?? '';
+        if (ConnexionUtilisateur::verificationUtilisateur("ecole")) {
+            // Récupérer et valider les paramètres
+            $idEtudiant = $_REQUEST['idetudiant'] ?? null;
+            $message = $_REQUEST['message'] ?? '';
 
-        if (!is_numeric($idEtudiant) || $idEtudiant <= 0) {
-            self::afficherErreur("Erreur : ID d'étudiant invalide.");
-            return;
-        }
+            if (!is_numeric($idEtudiant) || $idEtudiant <= 0) {
+                self::afficherErreur("Erreur : ID d'étudiant invalide.");
+                return;
+            }
 
-        $mailArray = (new EtudiantRepository())->recupererAdresseEmailParId($idEtudiant);
+            $mailArray = (new EtudiantRepository())->recupererAdresseEmailParId($idEtudiant);
 
-        if (!$mailArray || !isset($mailArray['adresseMail'])) {
-            self::afficherErreur("Erreur : Email non trouvé pour cet étudiant.");
-            return;
-        }
+            if (!$mailArray || !isset($mailArray['adresseMail'])) {
+                self::afficherErreur("Erreur : Email non trouvé pour cet étudiant.");
+                return;
+            }
 
-        $mail = $mailArray['adresseMail'];
+            $mail = $mailArray['adresseMail'];
 
-        if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
-            self::afficherErreur("Erreur : L'adresse email est invalide.");
-            return;
-        }
+            if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
+                self::afficherErreur("Erreur : L'adresse email est invalide.");
+                return;
+            }
 
-        /** @var Etudiant $etudiant */
-        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idEtudiant);
-        $nomEtudiant = $etudiant->getNom() . ' ' . $etudiant->getPrenom();
+            /** @var Etudiant $etudiant */
+            $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idEtudiant);
+            $nomEtudiant = $etudiant->getNom() . ' ' . $etudiant->getPrenom();
 
         $mailSender = new PHPMailer(true);
 
@@ -117,15 +118,18 @@ class ControleurEcole extends ControleurUtilisateur
             $mailSender->Subject = "Message de votre école " . $nomEcole;
             $mailSender->Body    = "Bonjour $nomEtudiant,\n\n" . $message . "\n\nCordialement,\nVotre école " . $nomEcole;
 
-            // Tenter d'envoyer l'email
-            $mailSender->send();
-            MessageFlash::ajouter('success', "Le mail a bien été envoyé");
-            self::afficherVue('vueGenerale.php', [
-                'titre' => 'Profil',
-                'cheminCorpsVue' => 'ecole/profil.php',
-            ]);
-        } catch (Exception $e) {
-            self::afficherErreur("Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
+                // Tenter d'envoyer l'email
+                $mailSender->send();
+                MessageFlash::ajouter('success', "Le mail a bien été envoyé");
+                self::afficherVue('vueGenerale.php', [
+                    'titre' => 'Profil',
+                    'cheminCorpsVue' => 'ecole/profil.php',
+                ]);
+            } catch (Exception $e) {
+                self::afficherErreur("Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
+            }
+        } else {
+            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
 }

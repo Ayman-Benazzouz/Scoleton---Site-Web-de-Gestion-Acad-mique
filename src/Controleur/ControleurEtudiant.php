@@ -8,29 +8,10 @@ use App\Scoleton\Modele\DataObject\AbstractDataObject;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 
-
-
 class ControleurEtudiant extends ControleurUtilisateur
 {
-    public static function afficherConnexion()
-    {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Connexion',
-            'cheminCorpsVue' => 'etudiant/connexion.php'
-        ]);
-    }
-
-    public static function afficherFormulaireCreation()
-    {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Creation etudiant',
-            'cheminCorpsVue' => 'etudiant/formulaireCreation.php'
-        ]);
-    }
-
-    public static function connecter(): void
-    {
-        $id = $_GET['id'];
+    public static function connecter() : void {
+        $id = $_REQUEST['id'];
         if (isset($id)) {
             /** @var Etudiant $utilisateur */
             $utilisateur = (new EtudiantRepository())->recupererParClePrimaire($id);
@@ -49,30 +30,7 @@ class ControleurEtudiant extends ControleurUtilisateur
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
-    public static function afficherProfil($idetudiant)
-    {
-        $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
-
-        $notesCompetences = [];
-        for ($semestre = 1; $semestre <= 4; $semestre++) {
-            $notesCompetences[$semestre] = (new EtudiantRepository())->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
-        }
-
-        $notesRessources = (new EtudiantRepository())->recupererNotesModulesParEtudiant($idetudiant);
-        $coeffsRessources = (new EtudiantRepository())->recupererCoeffsRessourcesParEtudiant($idetudiant);
-
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Profil',
-            'cheminCorpsVue' => 'etudiant/detailNotes.php',
-            'notesCompetences' => [$idetudiant => $notesCompetences],
-            'notesRessources' => [$idetudiant => $notesRessources],
-            'coeffsRessources' => [$idetudiant => $coeffsRessources],
-            'etudiants' => [$etudiant],
-        ]);
-    }
-
-    public static function genererCode($idetudiant)
-    {
+    public static function genererCode($idetudiant) {
         $code = (new EtudiantRepository())->genererCodeAcces($idetudiant);
         MessageFlash::ajouter('success', "Le code d'accès généré est $code");
         self::redirectionVersURL("controleurFrontal.php?controleur=etudiant&action=afficherProfil&id=$idetudiant");

@@ -43,28 +43,6 @@ class ConnexionUtilisateur
         return false;
     }
 
-    public static function estAdministrateur() : bool {
-        if (self::estConnecte()) {
-            /** @var Utilisateur $utilisateur */
-            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
-            if ($utilisateur->estAdmin()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static function estEnseignant() : bool {
-        if (self::estConnecte()) {
-            /** @var Utilisateur $utilisateur */
-            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
-            if ($utilisateur instanceof Enseignant) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public static function verificationUtilisateur(string $types): bool {
         if (self::estConnecte()) {
             /** @var Utilisateur $utilisateur */

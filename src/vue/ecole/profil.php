@@ -1,12 +1,14 @@
 <?php
 
 use App\Scoleton\Configuration\ConfigurationSite;
+use App\Scoleton\Modele\DataObject\Ecole;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 $etudiants = (new EtudiantRepository())->recuperer();
+
+/** @var Ecole $utilisateur */
 ?>
 
-<main>
-    <h1>Profil de l'École</h1>
+<h1>Profil de l'École <?= $utilisateur->getNomEcole() ?> </h1>
 
     <!-- Formulaire pour consulter les informations d'un étudiant avec un code -->
     <section style="margin-right: 200px">
@@ -54,4 +56,3 @@ $etudiants = (new EtudiantRepository())->recuperer();
             </div>
         </form>
     </section>
-</main>
