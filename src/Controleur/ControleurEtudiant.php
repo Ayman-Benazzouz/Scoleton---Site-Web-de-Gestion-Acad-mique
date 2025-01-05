@@ -99,9 +99,6 @@ class ControleurEtudiant extends ControleurUtilisateur
         $nom = $etudiant->getNom();
         $email = $tableauDonneesFormulaire['email'];
 
-        var_dump($prenom, $nom, $email);
-        $result = self::verifierFormatEmail($email, $prenom, $nom);
-        var_dump($result);
 
         if (!self::verifierFormatEmail($email, $prenom, $nom)) {
             MessageFlash::ajouter('warning', "L'email $email n'est pas valide");
