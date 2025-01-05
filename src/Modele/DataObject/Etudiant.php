@@ -9,8 +9,8 @@ class Etudiant extends Utilisateur
     private string $parcours;
     private string $cursus;
     private string $bac;
-
-    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $mdpHache, string $parcours, string $cursus, string $bac) {
+    private string $email;
+    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $mdpHache, string $parcours, string $cursus, string $bac, String $email) {
         $this->id_utilisateur = $id_etudiant;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
@@ -20,6 +20,7 @@ class Etudiant extends Utilisateur
         $this->parcours = $parcours;
         $this->cursus = $cursus;
         $this->bac = $bac;
+        $this->email = $email;
     }
 
     public function getIdEtudiant(): int
@@ -114,4 +115,16 @@ class Etudiant extends Utilisateur
     {
         return "etudiant";
     }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(string $email): void
+    {
+        $this->email = $email;
+    }
+
+
 }

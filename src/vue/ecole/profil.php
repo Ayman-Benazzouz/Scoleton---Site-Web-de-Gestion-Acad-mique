@@ -37,8 +37,8 @@ $etudiants = (new EtudiantRepository())->recuperer();
                 <select name="idetudiant" id="etudiant-select" required>
                     <option value="">--Choisissez une option--</option>
                     <?php foreach ($etudiants as $etudiant): ?>
-                        <option value="<?= htmlspecialchars($etudiant['id_etudiant']) ?>">
-                            <?= htmlspecialchars($etudiant['nom'] . ' ' . $etudiant['prenom']) ?>
+                        <option value="<?= htmlspecialchars($etudiant->getIdEtudiant()) ?>">
+                            <?= htmlspecialchars($etudiant->getNom() . ' ' . $etudiant->getPrenom()) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>

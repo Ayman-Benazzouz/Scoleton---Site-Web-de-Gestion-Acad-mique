@@ -1,17 +1,16 @@
 <?php
 namespace App\Scoleton\Controleur;
 
-require_once __DIR__ . '/../Lib/phpmailer/src/Exception.php';
-require_once __DIR__ . '/../Lib/phpmailer/src/PHPMailer.php';
-require_once __DIR__ . '/../Lib/phpmailer/src/SMTP.php';
 
+use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Modele\DataObject\Etudiant;
-use PHPMailer\PHPMailer\PHPMailer;
+
 use PHPMailer\PHPMailer\Exception;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Ecole;
 use App\Scoleton\Lib\MessageFlash;
+
 
 
 class ControleurEcole extends ControleurUtilisateur
@@ -56,7 +55,9 @@ class ControleurEcole extends ControleurUtilisateur
     public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Ecole {
         $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
         $id_ecole = $tableauDonneesFormulaire['login'] ?? null;
-        return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser);
+        $verif_email = $tableauDonneesFormulaire['email_verifie'];
+        $verif_token = $tableauDonneesFormulaire['verification_token'] ?? null;
+        return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser,$verif_email, $verif_token);
     }
 
     public static function afficherFormulaireCreation() {
@@ -94,27 +95,27 @@ class ControleurEcole extends ControleurUtilisateur
         $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idEtudiant);
         $nomEtudiant = $etudiant->getNom() . ' ' . $etudiant->getPrenom();
 
-        // Configuration de PHPMailer pour envoyer l'email
         $mailSender = new PHPMailer(true);
 
+        $nomEcole = ConnexionUtilisateur::getLoginUtilisateurConnecte();
         try {
             // Configurer SMTP pour Gmail
             $mailSender->isSMTP();
             $mailSender->Host       = 'smtp.gmail.com';
             $mailSender->SMTPAuth   = true;
-            $mailSender->Username   = 'icivotreecole@gmail.com'; // Votre adresse Gmail
-            $mailSender->Password   = 'klnn sqdv rzqn tlkf'; // Votre mot de passe d'application
+            $mailSender->Username   = 'icivotreecole@gmail.com'; // adresse Gmail
+            $mailSender->Password   = 'klnn sqdv rzqn tlkf'; // mot de passe d'application
             $mailSender->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mailSender->Port       = 587;
 
             // Configuration des informations de l'email
             $mailSender->CharSet = 'UTF-8';
-            $mailSender->setFrom('icivotreecole@gmail.com', 'Votre École');
+            $mailSender->setFrom('icivotreecole@gmail.com', 'Votre École ' . $nomEcole);
             $mailSender->addAddress($mail, $nomEtudiant);
 
             $mailSender->isHTML(false); // Envoyer en texte brut
-            $mailSender->Subject = "Message de votre école";
-            $mailSender->Body    = "Bonjour $nomEtudiant,\n\n" . $message . "\n\nCordialement,\nVotre école";
+            $mailSender->Subject = "Message de votre école " . $nomEcole;
+            $mailSender->Body    = "Bonjour $nomEtudiant,\n\n" . $message . "\n\nCordialement,\nVotre école " . $nomEcole;
 
             // Tenter d'envoyer l'email
             $mailSender->send();
