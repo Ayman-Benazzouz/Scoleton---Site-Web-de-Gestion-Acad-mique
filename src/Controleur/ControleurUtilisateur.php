@@ -8,11 +8,16 @@ use App\Scoleton\Modele\DataObject\Utilisateur;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
 
-
 class ControleurUtilisateur
 {
-    public static function connecter(): void
-    {
+    public static function afficherConnexion() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Connexion',
+            'cheminCorpsVue' => "{$_GET['controleur']}/connexion.php"
+        ]);
+    }
+
+    public static function connecter() : void {
         $id = $_GET['id'];
         $mdp = $_GET['mdp'];
         if (isset($id) && isset($mdp)) {
@@ -35,17 +40,15 @@ class ControleurUtilisateur
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
-    public static function deconnecter()
-    {
+    public static function deconnecter() {
         ConnexionUtilisateur::deconnecter();
         MessageFlash::ajouter('success', "L'utilisateur a bien été déconnecté");
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
 
-    public static function afficherProfil($id)
-    {
+    public static function afficherProfil() {
         /** @var Utilisateur $utilisateur */
-        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
+        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($_GET['id']);
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
             'cheminCorpsVue' => "{$utilisateur->getControleur()}/profil.php",
@@ -53,7 +56,7 @@ class ControleurUtilisateur
     }
 
 
-    public static function creerDepuisFormulaire(): void
+    public static function creerDepuisFormulaire() : void
     {
 
         $classeCible = $_GET['classe_name'] ?? null;
@@ -61,7 +64,7 @@ class ControleurUtilisateur
         $classeCibleTest = 'App\Scoleton\Modele\DataObject\\' . $classeCible;
 
         if (!empty($classeCible) && !empty($_GET)) {
-            if ($_GET['mdp'] != $_GET['mdp2']) {
+            if($_GET['mdp'] != $_GET['mdp2']){
                 self::afficherErreur("Mots de passe distincts");
             } else {
                 $donneesFormulaire = $_GET;
@@ -72,13 +75,8 @@ class ControleurUtilisateur
 
                 $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
                 if (class_exists($repositoryClass)) {
-                    if ($classeCible == 'Etudiant') {
-                        $repository = new $repositoryClass();
-                        $repository->mettreAJour($objet);
-                    } else {
-                        $repository = new $repositoryClass();
-                        $repository->ajouter($objet);
-                    }
+                    $repository = new $repositoryClass();
+                    $repository->ajouter($objet);
                 }
                 MessageFlash::ajouter('success', "Le compte a bien été créé");
                 self::afficherVue('vueGenerale.php', [
@@ -93,8 +91,6 @@ class ControleurUtilisateur
     }
 
 
-
-
     public static function afficherAccueil() {
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Accueil',
@@ -103,7 +99,7 @@ class ControleurUtilisateur
     }
 
     public static function afficherRecherche() {
-        $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
+        $etudiants = (new EtudiantRepository())->recuperer();
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Recherche',
             'cheminCorpsVue' => 'vueRecherche.php',
@@ -126,8 +122,8 @@ class ControleurUtilisateur
     public static function afficherErreur(string $messageErreur = "") : void
     {
         self::afficherVue('vueGenerale.php', [
-            'titre' => 'Erreur etudiant',
-            'cheminCorpsVue' => 'etudiant/erreur.php',
+            'titre' => 'Erreur',
+            'cheminCorpsVue' => 'erreur.php',
             'messageErreur' => $messageErreur
         ]);
     }

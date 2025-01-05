@@ -98,24 +98,6 @@ abstract class AbstractRepository
         $pdoStatement->execute($values);
     }
 
-    /*public function mettreAJour(AbstractDataObject $objet): void
-    {
-        $tabSet = [];
-        $cles_primaires = explode(',', $this->getNomClePrimaire());
-        foreach ($this->getNomsColonnes() as $colonne) {
-            if (!in_array($colonne, $cles_primaires, true)) {
-                $tabSet[] = $colonne . " = :" . $colonne . "Tag";
-            }
-        }
-        $sql = "UPDATE " . $this->getNomTable() . " SET " . implode(', ', $tabSet) . " WHERE " . $this->getNomClePrimaire() . " = :" . $this->getNomClePrimaire() . "Tag";
-        // Préparation de la requête
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-
-        $values = $this->formatTableauSQL($objet);
-        // On donne les valeurs et on exécute la requête
-        $pdoStatement->execute($values);
-    }*/
-
     public function mettreAJour(AbstractDataObject $objet): void
     {
         $tabSet = [];

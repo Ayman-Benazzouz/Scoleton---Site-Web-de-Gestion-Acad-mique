@@ -15,16 +15,6 @@ use App\Scoleton\Lib\MessageFlash;
 
 class ControleurEcole extends ControleurUtilisateur
 {
-
-    public static function afficherConnexion()
-    {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Connexion',
-            'cheminCorpsVue' => 'ecole/connexion.php'
-        ]);
-    }
-
-
     public static function afficherNotesEtudiant()
     {
         $codeAcces = $_GET['codeAcces'] ?? '';
@@ -135,7 +125,7 @@ class ControleurEcole extends ControleurUtilisateur
                 'cheminCorpsVue' => 'ecole/profil.php',
             ]);
         } catch (Exception $e) {
-            self::afficherErreur("Erreur : Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
+            self::afficherErreur("Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
         }
     }
 }

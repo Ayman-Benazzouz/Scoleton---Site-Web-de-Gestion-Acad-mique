@@ -6,13 +6,6 @@ use App\Scoleton\Modele\DataObject\Enseignant;
 
 class ControleurEnseignant extends ControleurUtilisateur
 {
-    public static function afficherConnexion() {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Connexion',
-            'cheminCorpsVue' => 'enseignant/connexion.php'
-        ]);
-    }
-
     public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Enseignant {
         $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
         $id_enseignant = 2000;
