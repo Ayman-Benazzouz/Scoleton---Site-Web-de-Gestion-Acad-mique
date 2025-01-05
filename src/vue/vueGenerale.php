@@ -26,9 +26,9 @@ use App\Scoleton\Lib\ConnexionUtilisateur;
                     <li><a href="controleurFrontal.php?controleur=utilisateur&action=afficherProfil&id=<?= rawurlencode(ConnexionUtilisateur::getLoginUtilisateurConnecte()) ?>">Profil</a></li>
                     <li><a href="controleurFrontal.php?controleur=utilisateur&action=deconnecter">Deconnexion</a></li>
                 <?php endif; ?>
-                <?php if (ConnexionUtilisateur::estAdministrateur() || ConnexionUtilisateur::estEnseignant()): ?>
+                <?php if (ConnexionUtilisateur::verificationUtilisateur("administrateur|enseignant")): ?>
                     <li><a href="controleurFrontal.php?action=afficherRecherche">Recherche</a></li>
-                <?php endif; if (ConnexionUtilisateur::estAdministrateur()): ?>
+                <?php endif; if (ConnexionUtilisateur::verificationUtilisateur("administrateur")): ?>
                     <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils">Seuils</a></li>
                     <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherCoefficientRessources&semestre=1">Coefficients</a></li>
                     <li><a href="controleurFrontal.php?controleur=administrateur&action=afficherAgregations">Agregation</a></li>

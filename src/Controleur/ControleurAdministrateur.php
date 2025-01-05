@@ -1,8 +1,6 @@
 <?php
 namespace App\Scoleton\Controleur;
 
-require __DIR__ . '/../Modele/Repository/EtudiantRepository.php';
-
 use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
@@ -24,51 +22,9 @@ use App\Scoleton\Modele\Repository\SeuilAvisPDFRepository;
 
 class ControleurAdministrateur extends ControleurUtilisateur
 {
-
-    /*public static function afficherProfilsEtudiants($idsetudiants = [])
-    {
-        $etudiants = [];
-        $allNotesCompetences = [];
-        $allNotesModules = [];
-        $allCoeffsModules = [];
-        $etudiantRepository = new EtudiantRepository();
-
-        if (empty($idsetudiants)) {
-            MessageFlash::ajouter('warning', "Veuillez choisir au moins un étudiant.");
-            self::afficherRecherche();
-            return;
-        }
-
-        foreach ($idsetudiants as $idetudiant) {
-            $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
-            $etudiants[] = $etudiant;
-
-            $allNotesCompetences[$idetudiant] = [];
-            for ($semestre = 1; $semestre <= 5; $semestre++) {
-                $notesCompetences = $etudiantRepository->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
-                $allNotesCompetences[$idetudiant][$semestre] = $notesCompetences;
-            }
-
-            $notesRessources = $etudiantRepository->recupererNotesModulesParEtudiant($idetudiant);
-            $allNotesModules[$idetudiant] = $notesRessources;
-
-            $coeffsRessources = $etudiantRepository->recupererCoeffsRessourcesParEtudiant($idetudiant);
-            $allCoeffsModules[$idetudiant] = $coeffsRessources;
-        }
-
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Profils',
-            'cheminCorpsVue' => 'etudiant/detailNotes.php',
-            'notesCompetences' => $allNotesCompetences,
-            'notesModules' => $allNotesModules,
-            'coeffsModules' => $allCoeffsModules,
-            'etudiants' => $etudiants
-        ]);
-    }*/
-
     public static function afficherListeAvisEtudiants() {
-        $idetudiants = $_GET['etudiants_selectionnes'];
-        $nom_agregation = $_GET['nom_agregation'] ?? 'Mathématiques';
+        $idetudiants = $_REQUEST['etudiants_selectionnes'];
+        $nom_agregation = $_REQUEST['nom_agregation'] ?? 'Mathématiques';
         if (!empty($idetudiants)) {
             // Agregation choisi
             /** @var Agregation $agregation */
@@ -103,7 +59,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function afficherCoefficientRessources()
     {
-        $semestre = $_GET['semestre'] ?? 1;
+        $semestre = $_REQUEST['semestre'] ?? 1;
         $ressources = (new ModuleRepository())->getModuleParSemestre($semestre);
         $competences = (new CompetenceRepository())->recuperer();
 
@@ -120,7 +76,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
         $etudiantRepository = new EtudiantRepository();
         $seuilsRepo = new SeuilAvisPDFRepository();
 
-        $idetudiant = $_GET['id'];
+        $idetudiant = $_REQUEST['id'];
 
         $etudiant = $etudiantRepository->recupererParClePrimaire($idetudiant);
 
@@ -172,8 +128,8 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function ajouterAgregation(): void
     {
-        $nom_agregation = $_GET['nom_agregation'];
-        $parcours = $_GET['parcours'];
+        $nom_agregation = $_REQUEST['nom_agregation'];
+        $parcours = $_REQUEST['parcours'];
 
         $agregation = new Agregation($nom_agregation, $parcours);
         (new AgregationRepository())->ajouter($agregation);
@@ -183,7 +139,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function supprimerAgregation(): void
     {
-        $nom_agregation = $_GET['nom_agregation'];
+        $nom_agregation = $_REQUEST['nom_agregation'];
 
         (new AgregationRepository())->supprimer($nom_agregation);
 
@@ -193,7 +149,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
     public static function afficherRessourcesAgregation(): void {
         if (ConnexionUtilisateur::estAdministrateur()) {
             /** @var Agregation $agregation */
-            $agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+            $agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
             $agregations_modules_coefficients = (new AgregationModuleCoefficientRepository())->recupererParAgregation($agregation);
             /** @var Module[] $modules */
             $modules = (new ModuleRepository())->recuperer();
@@ -222,9 +178,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function ajouterModuleAgregation(): void {
         /** @var Agregation $agregation */
-        $agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+        $agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
         /** @var Module $module */
-        $module = (new ModuleRepository())->recupererParClePrimaire($_GET['id_module']);
+        $module = (new ModuleRepository())->recupererParClePrimaire($_REQUEST['id_module']);
         if (isset($agregation, $module) && ConnexionUtilisateur::estAdministrateur()) {
             $agregation_module_coefficient = new AgregationModuleCoefficient($agregation, $module, 0);
             (new AgregationModuleCoefficientRepository())->ajouter($agregation_module_coefficient);
@@ -236,10 +192,10 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function supprimerModuleAgregation(): void {
-        $nom_agregation = $_GET['nom_agregation'];
-        $id_module = $_GET['id_module'];
+        $nom_agregation = $_REQUEST['nom_agregation'];
+        $id_module = $_REQUEST['id_module'];
         if (isset($nom_agregation, $id_module) && ConnexionUtilisateur::estAdministrateur()) {
-            $cle_primaire = $_GET["nom_agregation"] . "," . $_GET["id_module"];
+            $cle_primaire = $_REQUEST["nom_agregation"] . "," . $_REQUEST["id_module"];
             (new AgregationModuleCoefficientRepository())->supprimer($cle_primaire);
             MessageFlash::ajouter("success", "La ressource a été supprimé");
         } else {
@@ -249,9 +205,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function mettreAJourModulesAgregation(): void {
-        $coefficients = $_GET['coefficients'];
+        $coefficients = $_REQUEST['coefficients'];
         /** @var Agregation $agregation */
-        $agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+        $agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
         if (ConnexionUtilisateur::estAdministrateur()) {
             /** @var AgregationModuleCoefficient[] $agregations_modules_coefficients */
             $agregations_modules_coefficients = (new AgregationModuleCoefficientRepository())->recupererParAgregation($agregation);
@@ -286,11 +242,11 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function creerSeuil() {
         /** @var Agregation $nom_agregation */
-        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
         /** @var PoursuiteEtude $nom_poursuite */
-        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
-        if (isset($nom_agregation, $nom_poursuite, $_GET['valeur_seuil']) && ConnexionUtilisateur::estAdministrateur()) {
-            $valeur_seuil = (float)$_GET['valeur_seuil'];
+        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['nom_poursuite']);
+        if (isset($nom_agregation, $nom_poursuite, $_REQUEST['valeur_seuil']) && ConnexionUtilisateur::estAdministrateur()) {
+            $valeur_seuil = (float)$_REQUEST['valeur_seuil'];
 
             $seuil_repository = new SeuilAvisPDFRepository();
 
@@ -312,9 +268,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function supprimerSeuil() {
         /** @var Agregation $nom_agregation */
-        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
         /** @var PoursuiteEtude $nom_poursuite */
-        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
+        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['nom_poursuite']);
         if (isset($nom_agregation, $nom_poursuite) && ConnexionUtilisateur::estAdministrateur()) {
             $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
             (new SeuilAvisPDFRepository())->supprimer($cle_primaire);

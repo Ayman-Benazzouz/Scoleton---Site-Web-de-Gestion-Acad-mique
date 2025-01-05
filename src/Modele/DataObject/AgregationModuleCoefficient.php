@@ -2,7 +2,7 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class AgregationModuleCoefficient
+class AgregationModuleCoefficient extends AbstractDataObject
 {
     private Agregation $agregation;
     private Module $module;

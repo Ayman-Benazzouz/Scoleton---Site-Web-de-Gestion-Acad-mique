@@ -2,7 +2,7 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class SeuilAvisPDF
+class SeuilAvisPDF extends AbstractDataObject
 {
     private Agregation $agregation;
     private PoursuiteEtude $poursuite_etude;

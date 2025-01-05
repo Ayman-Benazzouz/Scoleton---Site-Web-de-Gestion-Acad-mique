@@ -27,7 +27,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
             <option value="" disabled>-- Sélectionnez une agrégation --</option>
             <?php foreach ($agregations as $agregation): ?>
                 <option value="<?= htmlspecialchars($agregation->getNomAgregation()) ?>"
-                    <?= isset($_GET['nom_agregation']) && $_GET['nom_agregation'] === $agregation->getNomAgregation() ? 'selected' : '' ?>>
+                    <?= isset($_REQUEST['nom_agregation']) && $_REQUEST['nom_agregation'] === $agregation->getNomAgregation() ? 'selected' : '' ?>>
                     <?= htmlspecialchars($agregation->getNomAgregation()) ?>
                 </option>
             <?php endforeach; ?>

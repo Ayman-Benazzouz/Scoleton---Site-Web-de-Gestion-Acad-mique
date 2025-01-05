@@ -2,7 +2,7 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class Competence
+class Competence extends AbstractDataObject
 {
     private int$id_competence;
     private string $nom;

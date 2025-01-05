@@ -2,7 +2,7 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class Module
+class Module extends AbstractDataObject
 {
     private string $id_module;
     private int $semestre;

@@ -2,7 +2,7 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class AvisPoursuiteEtude
+class AvisPoursuiteEtude extends AbstractDataObject
 {
     private string $avis;
 

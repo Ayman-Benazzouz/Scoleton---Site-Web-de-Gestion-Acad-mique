@@ -64,4 +64,14 @@ class ConnexionUtilisateur
         }
         return false;
     }
+
+    public static function verificationUtilisateur(string $types): bool {
+        if (self::estConnecte()) {
+            /** @var Utilisateur $utilisateur */
+            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
+            $typesAutorises = explode('|', $types);
+            return in_array($utilisateur->getControleur(), $typesAutorises);
+        }
+        return false;
+    }
 }
