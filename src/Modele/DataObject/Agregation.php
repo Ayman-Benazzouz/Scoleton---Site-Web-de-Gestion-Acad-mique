@@ -2,7 +2,7 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class Agregation extends AbstractDataObject
+class Agregation
 {
     private string $nom_agregation;
     private string $parcours;

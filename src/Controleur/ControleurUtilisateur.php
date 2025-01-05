@@ -8,18 +8,18 @@ use App\Scoleton\Modele\DataObject\Utilisateur;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
 
-class ControleurUtilisateur
+abstract class ControleurUtilisateur
 {
     public static function afficherConnexion() {
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Connexion',
-            'cheminCorpsVue' => "{$_GET['controleur']}/connexion.php"
+            'cheminCorpsVue' => "{$_REQUEST['controleur']}/connexion.php"
         ]);
     }
 
     public static function connecter() : void {
-        $id = $_GET['id'];
-        $mdp = $_GET['mdp'];
+        $id = $_REQUEST['id'];
+        $mdp = $_REQUEST['mdp'];
         if (isset($id) && isset($mdp)) {
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
@@ -48,26 +48,32 @@ class ControleurUtilisateur
 
     public static function afficherProfil() {
         /** @var Utilisateur $utilisateur */
-        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($_GET['id']);
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Profil',
-            'cheminCorpsVue' => "{$utilisateur->getControleur()}/profil.php",
-        ]);
+        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($_REQUEST['id']);
+        if (ConnexionUtilisateur::estUtilisateur($_REQUEST['id'])) {
+            self::afficherVue('vueGenerale.php', [
+                'titre' => 'Profil',
+                'utilisateur' => $utilisateur,
+                'cheminCorpsVue' => "{$utilisateur->getControleur()}/profil.php",
+            ]);
+        } else {
+            MessageFlash::ajouter('danger', "Vous n'avez pas accès à cette page");
+            self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
+        }
     }
 
 
     public static function creerDepuisFormulaire() : void
     {
 
-        $classeCible = $_GET['classe_name'] ?? null;
+        $classeCible = $_REQUEST['classe_name'] ?? null;
 
         $classeCibleTest = 'App\Scoleton\Modele\DataObject\\' . $classeCible;
 
-        if (!empty($classeCible) && !empty($_GET)) {
-            if($_GET['mdp'] != $_GET['mdp2']){
+        if (!empty($classeCible) && !empty($_REQUEST)) {
+            if($_REQUEST['mdp'] != $_REQUEST['mdp2']){
                 self::afficherErreur("Mots de passe distincts");
             } else {
-                $donneesFormulaire = $_GET;
+                $donneesFormulaire = $_REQUEST;
                 $controleurClass = 'App\Scoleton\Controleur\\' . 'Controleur' . $classeCible;
                 if (method_exists($controleurClass, 'construireDepuisFormulaire')) {
                     $objet = $controleurClass::construireDepuisFormulaire($donneesFormulaire);
