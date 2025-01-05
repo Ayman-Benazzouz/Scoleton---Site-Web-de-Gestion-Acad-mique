@@ -25,18 +25,18 @@ use App\Scoleton\Configuration\ConfigurationSite;
                 <input type="text" id="etudiantid" name="id" class="form-control" placeholder="Votre ID etudiant" required>
             </div>
 
-            <!--<div class="form-group required">
+            <div class="form-group required">
                 <label for="password" class="control-label">Mot de passe</label>
                 <input type="password" id="password" name="mdp" class="form-control" placeholder="Votre mot de passe">
-            </div>-->
+            </div>
 
             <div class="form-group">
                 <input type="submit" class="btn btn-primary" value="Connexion">
             </div>
         </form>
 
-        <!--<div>
-            <a href="controleurFrontal.php?action=afficherFormulaireCreation&controleur=etudiant" class="btn btn-secondary">Créer un compte</a>
-        </div>-->
+        <div>
+            <a href="controleurFrontal.php?controleur=etudiant&action=afficherFormulaireCreation" class="btn btn-secondary">Créer un compte</a>
+        </div>
     </div>
 </div>
