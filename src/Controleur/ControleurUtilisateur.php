@@ -69,6 +69,12 @@ abstract class ControleurUtilisateur
         }
     }
 
+    public static function afficherFormulaireCreation() {
+        self::afficherVue('vueGenerale.php', [
+            'titre' => 'Creation Compte',
+            'cheminCorpsVue' => "{$_REQUEST['controleur']}/formulaireCreation.php"
+        ]);
+    }
 
     public static function creerDepuisFormulaire(): void
     {

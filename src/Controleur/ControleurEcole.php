@@ -60,13 +60,6 @@ class ControleurEcole extends ControleurUtilisateur
         return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser,$verif_email, $verif_token);
     }
 
-    public static function afficherFormulaireCreation() {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Creation Ecole',
-            'cheminCorpsVue' => 'ecole/formulaireCreation.php'
-        ]);
-    }
-
     public static function envoyerMessage() {
         if (ConnexionUtilisateur::verificationUtilisateur("ecole")) {
             // Récupérer et valider les paramètres

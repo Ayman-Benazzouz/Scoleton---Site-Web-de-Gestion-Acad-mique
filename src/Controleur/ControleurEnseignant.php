@@ -11,11 +11,4 @@ class ControleurEnseignant extends ControleurUtilisateur
         $id_enseignant = 2000;
         return new Enseignant($id_enseignant , $tableauDonneesFormulaire['nom'], $mdpUser);
     }
-
-    public static function afficherFormulaireCreation() {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Creation Enseignant',
-            'cheminCorpsVue' => 'enseignant/formulaireCreation.php'
-        ]);
-    }
 }

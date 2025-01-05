@@ -109,13 +109,6 @@ class ControleurAdministrateur extends ControleurUtilisateur
         return new Administrateur($id_administrateur , $tableauDonneesFormulaire['nom'], $mdpUser);
     }
 
-    public static function afficherFormulaireCreation() {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Creation Administrateur',
-            'cheminCorpsVue' => 'administrateur/formulaireCreation.php'
-        ]);
-    }
-
     public static function reinitialiserCoefficients(): void {
         if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
             $ressourceRepo = new ModuleRepository();

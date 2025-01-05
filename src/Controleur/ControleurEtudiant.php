@@ -10,26 +10,6 @@ use App\Scoleton\Modele\Repository\EtudiantRepository;
 
 class ControleurEtudiant extends ControleurUtilisateur
 {
-    public static function connecter() : void {
-        $id = $_REQUEST['id'];
-        if (isset($id)) {
-            /** @var Etudiant $utilisateur */
-            $utilisateur = (new EtudiantRepository())->recupererParClePrimaire($id);
-            if (isset($utilisateur)) {
-                ConnexionUtilisateur::connecter($id);
-                MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
-                $loginURL = rawurlencode($id);
-                self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
-                return;
-            } else {
-                MessageFlash::ajouter('warning', "Login inconnu");
-            }
-        } else {
-            MessageFlash::ajouter('danger', "Login manquant");
-        }
-        self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
-    }
-
     public static function genererCode($idetudiant) {
         $code = (new EtudiantRepository())->genererCodeAcces($idetudiant);
         MessageFlash::ajouter('success', "Le code d'accès généré est $code");
