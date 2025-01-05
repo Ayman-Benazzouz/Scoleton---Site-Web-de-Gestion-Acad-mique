@@ -7,8 +7,7 @@ use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Utilisateur;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+
 
 class ControleurUtilisateur
 {
@@ -93,74 +92,6 @@ class ControleurUtilisateur
         }
     }
 
-
-   static function genererJetonPourEmail(string $email, string $cleSecrete): string
-    {
-        $data = "$email|" . time(); // Inclut un timestamp pour limiter la validité
-        return hash_hmac('sha256', $data, $cleSecrete) . '|' . base64_encode($data);
-    }
-
-   static function envoyerEmailDeValidation(string $email, string $cleSecrete): void
-    {
-        $jeton = self::genererJetonPourEmail($email, $cleSecrete);
-        $lienValidation = "http://votre-site.com/valider_email.php?token=$jeton";
-
-        $mail = new PHPMailer(true);
-
-        try {
-            // Configuration du serveur
-            $mail->isSMTP();
-            $mail->Host = 'smtp.gmail.com';
-            $mail->SMTPAuth = true;
-            $mail->Username = 'icivotreecole@gmail.com';
-            $mail->Password = 'klnn sqdv rzqn tlkf';
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = 587;
-
-            // Destinataire
-            $mail->CharSet = 'UTF-8';
-            $mail->setFrom('icivotreecole@gmail.com', 'Validation des comptes');
-            $mail->addAddress($email);
-
-            // Contenu de l'e-mail
-            $mail->isHTML(true);
-            $mail->Subject = 'Validation de votre adresse email';
-            $mail->Body = "
-            Bonjour,<br><br>
-            Veuillez valider votre adresse e-mail en cliquant sur le lien suivant :<br>
-            <a href='$lienValidation'>Valider mon e-mail</a><br><br>
-            Merci.
-        ";
-
-            $mail->send();
-            echo 'E-mail de validation envoyé.';
-        } catch (Exception $e) {
-            echo "Erreur lors de l'envoi : {$mail->ErrorInfo}";
-        }
-    }
-
-    static function verifierJetonEmail(string $jeton, string $cleSecrete): bool {
-        list($hash, $dataEncoded) = explode('|', $jeton);
-
-        $data = base64_decode($dataEncoded);
-        if ($data === false) {
-            return false; // Décodage échoué
-        }
-
-        $hashRecalcule = hash_hmac('sha256', $data, $cleSecrete);
-
-        if ($hash !== $hashRecalcule) {
-            return false; // Jeton invalide
-        }
-
-        list($email, $timestamp) = explode('|', $data);
-
-        if (!is_numeric($timestamp) || (time() - (int)$timestamp) > 3600) {
-            return false; // Jeton expiré
-        }
-
-        return true; // Jeton valide
-    }
 
 
 

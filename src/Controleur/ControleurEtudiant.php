@@ -111,10 +111,6 @@ class ControleurEtudiant extends ControleurUtilisateur
             ]);
         }
 
-        //$mailV2 = mb_convert_encoding($email, 'UTF-8', 'auto');
-        //self::verifierEmail($mailV2, $etudiant->getIdEtudiant());
-
-
 
         $mdp = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
 
@@ -133,30 +129,6 @@ class ControleurEtudiant extends ControleurUtilisateur
         $pattern = "/^" . preg_quote($prenom, '/') . "\." . preg_quote($nom, '/') . "@etu\.umontpellier\.fr$/";
 
         return preg_match($pattern, $email) === 1;
-    }
-
-
-
-    public static function verifierEmail(string $email, int $id_etudiant): bool
-    {
-        $cleSecrete = 'slknzapndpnand';
-        $jeton = self::genererJetonPourEmail($email,$cleSecrete);
-        self::envoyerEmailDeValidation($email, $jeton);
-
-        if (isset($_GET['token'])) {
-            $jeton = $_GET['token'];
-
-            if (self::verifierJetonEmail($jeton,$cleSecrete)) {
-                echo "Adresse e-mail validée avec succès.";
-                return true;
-            } else {
-                echo "Lien de validation invalide ou expiré.";
-                return false;
-            }
-        } else {
-            echo "Aucun jeton fourni.";
-            return false;
-        }
     }
 
 

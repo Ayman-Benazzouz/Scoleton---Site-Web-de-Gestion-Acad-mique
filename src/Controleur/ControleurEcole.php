@@ -3,7 +3,7 @@ namespace App\Scoleton\Controleur;
 
 
 use App\Scoleton\Modele\DataObject\Etudiant;
-use PHPMailer\PHPMailer\PHPMailer;
+
 use PHPMailer\PHPMailer\Exception;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Lib\MotDePasse;
