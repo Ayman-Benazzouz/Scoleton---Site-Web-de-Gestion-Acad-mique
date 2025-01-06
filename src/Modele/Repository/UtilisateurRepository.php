@@ -7,8 +7,8 @@ use App\Scoleton\Modele\DataObject\AbstractDataObject;
 
 abstract class UtilisateurRepository extends AbstractRepository
 {
-    public static function recupererUtilisateurParClePrimaire($id) : ?AbstractDataObject {
-        if(!is_numeric($id)){
+    public static function recupererUtilisateurParClePrimaire($controleur, $id) : ?AbstractDataObject {
+        /*if(!is_numeric($id)){
            $id = self::recupererIdParNom($id);
         }
         $sql = 'SELECT find_user_table(:idTag)';
@@ -32,6 +32,14 @@ abstract class UtilisateurRepository extends AbstractRepository
                 return (new AdministrateurRepository())->recupererParClePrimaire($id);
             default:
                 return null;
+        }*/
+
+        try {
+            $repositoryName = 'App\\Scoleton\\Modele\\Repository\\' . ucfirst($controleur) . 'Repository';
+            $repository = new $repositoryName();
+            return $repository->recupererParClePrimaire($id);
+        } catch (\InvalidArgumentException $e) {
+            return null;
         }
     }
 

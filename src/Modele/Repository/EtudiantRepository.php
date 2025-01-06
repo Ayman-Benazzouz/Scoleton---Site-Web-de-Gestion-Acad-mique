@@ -136,23 +136,6 @@ class EtudiantRepository extends AbstractRepository
         }
     }
 
-    public function recupererTousLesEtudiants(): array
-    {
-        $pdo = ConnexionBaseDeDonnees::getPdo();
-
-        $sql = 'SELECT id_etudiant, code_nip, civilite, nom, prenom, parcours FROM Etudiants';
-        $statement = $pdo->prepare($sql);
-
-        try {
-            $statement->execute();
-            return $statement->fetchAll(PDO::FETCH_ASSOC);
-        } catch (\PDOException $e) {
-            die("Erreur lors de la récupération des étudiants : " . $e->getMessage());
-        }
-    }
-
-
-
     public function recupererAdresseEmailParId(int $idEtudiant): array
     {
         $sql = 'SELECT adresseMail FROM Etudiants WHERE id_etudiant = :idEtudiant';

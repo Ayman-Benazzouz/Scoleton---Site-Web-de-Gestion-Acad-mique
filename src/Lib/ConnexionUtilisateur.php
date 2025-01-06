@@ -15,7 +15,6 @@ class ConnexionUtilisateur
     public static function connecter(string $loginUtilisateur): void
     {
         Session::getInstance()->enregistrer(self::$cleConnexion, $loginUtilisateur);
-
     }
 
     public static function estConnecte(): bool
@@ -46,9 +45,14 @@ class ConnexionUtilisateur
     public static function verificationUtilisateur(string $types): bool {
         if (self::estConnecte()) {
             /** @var Utilisateur $utilisateur */
-            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
             $typesAutorises = explode('|', $types);
-            return in_array($utilisateur->getControleur(), $typesAutorises);
+            foreach ($typesAutorises as $type) {
+                $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($type, self::getLoginUtilisateurConnecte());
+                if ($utilisateur) {
+                    return true;
+                }
+            }
+            return false;
         }
         return false;
     }
