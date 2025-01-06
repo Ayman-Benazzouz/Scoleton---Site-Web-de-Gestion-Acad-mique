@@ -1,6 +1,9 @@
 <?php
 namespace App\Scoleton\Controleur;
 
+require_once __DIR__ . '/../Lib/SimpleXLSX.php';
+
+use Shuchkin\SimpleXLSX;
 use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
@@ -318,8 +321,6 @@ class ControleurAdministrateur extends ControleurUtilisateur
         }
     }
 
-
-
     public static function afficherImportation()
     {
         if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
@@ -334,67 +335,144 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
     public static function importerNotes() {
         if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
-            $message = "";
+            header('Content-Type: text/html; charset=utf-8');
+            ob_implicit_flush(true);
+            ob_end_flush();
+
+            echo "<h2>Importation des notes en cours...</h2>";
 
             if (isset($_FILES['fichier_notes'])) {
                 $fichier = $_FILES['fichier_notes'];
-
-                if (($handle = fopen($fichier['tmp_name'], "r")) !== FALSE) {
-                    $headers = fgetcsv($handle, 0, ",");
-
+                if ($xlsx = SimpleXLSX::parse($fichier['tmp_name'])) {
+                    $rows = $xlsx->rows();
+                    $headers = array_shift($rows);
                     $idColumn = array_search('id_etudiant', $headers);
                     $moduleRepository = new ModuleRepository();
-                    $moduleColumns = array_filter($headers, function ($header) use ($moduleRepository) {
+                    $etudiantRepository = new EtudiantRepository();
+                    $moduleColumns = array_filter($headers, function($header) use ($moduleRepository) {
                         return $moduleRepository->idModuleExiste($header);
                     });
 
-                    $message .= "Colonnes identifiées : ID étudiant et " . count($moduleColumns) . " modules.<br>";
+                    $uniqueModules = count(array_unique($moduleColumns));
+                    echo "<p>Colonnes identifiées : ID étudiant et $uniqueModules modules.</p>";
 
-                    while (($data = fgetcsv($handle, 0, ",")) !== FALSE) {
+                    foreach ($rows as $data) {
                         $idEtudiant = $data[$idColumn];
-                        if (ctype_digit($idEtudiant)) {
-                            $message .= "Traitement des notes pour l'étudiant ID : $idEtudiant<br>";
+                        if (ctype_digit((string)$idEtudiant) && $etudiantRepository->etudiantExiste($idEtudiant)) {
+                            $notesImportees = 0;
+                            $modulesExistants = [];
                             foreach ($moduleColumns as $index => $moduleId) {
                                 if (isset($data[$index]) && $data[$index] !== '') {
                                     $note = str_replace(',', '.', $data[$index]);
                                     if (is_numeric($note)) {
-                                        self::insererNoteSiManquante($idEtudiant, $moduleId, $note, $message);
+                                        $resultat = self::insererNoteSiManquante($idEtudiant, $moduleId, $note);
+                                        if ($resultat) {
+                                            $notesImportees++;
+                                        } else {
+                                            $modulesExistants[$moduleId] = true;
+                                        }
                                     }
                                 }
                             }
+
+                            $notesExistantes = count($modulesExistants);
+                            $output = "<div style='border: 1px solid #ccc; margin: 10px 0; padding: 10px;'>";
+                            if ($notesImportees == 0 && $notesExistantes == 0) {
+                                $output .= "<p>Aucune note dans le fichier pour l'étudiant ID: $idEtudiant</p>";
+                            } else {
+                                $output .= "<p>Traitement des notes pour l'étudiant ID : $idEtudiant</p>";
+                                if ($notesImportees > 0) {
+                                    $output .= "<p style='color: green;'>$notesImportees notes importées</p>";
+                                }
+                                if ($notesExistantes > 0) {
+                                    $output .= "<p>$notesExistantes notes existaient déjà dans la base de données</p>";
+                                }
+                            }
+                            $output .= "</div>";
+                            echo $output;
+                            self::flushOutput();
                         }
                     }
-                    fclose($handle);
+                } else {
+                    echo SimpleXLSX::parseError();
                 }
             }
-            $message .= "Le reste des notes existait déjà dans la BD<br>";
-            $message .= "Fin de l'importation";
-
-            self::afficherVue('vueGenerale.php', [
-                'titre' => 'Résultat de l\'importation',
-                'cheminCorpsVue' => 'administrateur/importationResultat.php',
-                'message' => $message
-            ]);
+            sleep(2);
+            echo "<p style='color: blue;'><strong>Importation terminée.</strong></p>";
         } else {
             self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
 
-    private static function insererNoteSiManquante($idEtudiant, $idModule, $note, &$message): void
+    private static function insererNoteSiManquante($idEtudiant, $idModule, $note): bool
     {
-        if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
-            $moduleRepository = new ModuleRepository();
-            if ($moduleRepository->noteExiste($idEtudiant, $idModule)) {
-                return;
-            } else if (!is_numeric(str_replace(',', '.', $note))) {
-                $message .= "La donnée recuperé n'est pas numerique: $note <br>";
-            } else {
-                $note = str_replace(',', '.', $note);
-                $moduleRepository->insererNote($idEtudiant, $idModule, $note);
-                $message .= "La note $note pour le module $idModule a bien été inseré<br>";
-            }
-        } else {
-            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
+        $moduleRepository = new ModuleRepository();
+        if (!$moduleRepository->noteExiste($idEtudiant, $idModule) || $moduleRepository->getNoteExistante($idEtudiant, $idModule) != $note) {
+            $moduleRepository->insererOuMettreAJourNote($idEtudiant, $idModule, $note);
+            return true;
         }
+        return false;
+    }
+
+    public static function importerEtudiants() {
+        header('Content-Type: text/html; charset=utf-8');
+        ob_implicit_flush(true);
+        ob_end_flush();
+
+        echo "<h2>Importation des étudiants en cours...</h2>";
+
+        if (isset($_FILES['fichier_etudiants'])) {
+            $fichier = $_FILES['fichier_etudiants'];
+            if ($xlsx = SimpleXLSX::parse($fichier['tmp_name'])) {
+                $rows = $xlsx->rows();
+                $headers = array_shift($rows);
+
+                $columnMap = [
+                    'etudid' => array_search('etudid', $headers),
+                    'code_nip' => array_search('code_nip', $headers),
+                    'civilite' => array_search('Civ.', $headers),
+                    'nom' => array_search('Nom', $headers),
+                    'prenom' => array_search('Prénom', $headers),
+                    'parcours' => array_search('Parcours', $headers),
+                    'cursus' => array_search('Cursus', $headers),
+                    'bac' => array_search('Bac', $headers)
+                ];
+
+                $etudiantRepository = new EtudiantRepository();
+
+                foreach ($rows as $data) {
+                    if ($data[$columnMap['etudid']] == '') {
+                        break;
+                    }
+                    $etudiant = [
+                        'id_etudiant' => $data[$columnMap['etudid']] ?? null,
+                        'code_nip' => $data[$columnMap['code_nip']] ?? null,
+                        'civilite' => $data[$columnMap['civilite']] ?? null,
+                        'nom' => $data[$columnMap['nom']] ?? null,
+                        'prenom' => $data[$columnMap['prenom']] ?? null,
+                        'parcours' => $data[$columnMap['parcours']] ?? null,
+                        'cursus' => $data[$columnMap['cursus']] ?? null,
+                        'bac' => $data[$columnMap['bac']] ?? null
+                    ];
+
+                    if ($etudiant['id_etudiant']) {
+                        $etudiantRepository->insererOuMettreAJourEtudiant($etudiant);
+                        echo "<p>Étudiant traité : {$etudiant['nom']} {$etudiant['prenom']}</p>";
+                    }
+                }
+            } else {
+                echo SimpleXLSX::parseError();
+            }
+        }
+        sleep(2);
+        echo "<p style='color: blue;'><strong>Importation des étudiants terminée.</strong></p>";
+    }
+
+    private static function flushOutput(): void
+    {
+        if (ob_get_length()) {
+            ob_flush();
+        }
+        flush();
     }
 }

@@ -242,4 +242,22 @@ class EtudiantRepository extends AbstractRepository
             throw new \RuntimeException("Erreur lors de la récupération de l'étudiant par code d'accès : " . $e->getMessage());
         }
     }
+
+    public function insererOuMettreAJourEtudiant($etudiant) {
+        $sql = "INSERT INTO Etudiants (id_etudiant, code_nip, civilite, nom, prenom, parcours, cursus, bac) 
+            VALUES (:id_etudiant, :code_nip, :civilite, :nom, :prenom, :parcours, :cursus, :bac)
+            ON DUPLICATE KEY UPDATE 
+            code_nip = :code_nip, civilite = :civilite, nom = :nom, prenom = :prenom, 
+            parcours = :parcours, cursus = :cursus, bac = :bac";
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute($etudiant);
+    }
+
+    public function etudiantExiste($idEtudiant): bool {
+        $sql = "SELECT COUNT(*) FROM Etudiants WHERE id_etudiant = :idEtudiant";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['idEtudiant' => $idEtudiant]);
+        return $pdoStatement->fetchColumn() > 0;
+    }
 }
