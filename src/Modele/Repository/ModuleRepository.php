@@ -238,8 +238,12 @@ class ModuleRepository extends AbstractRepository
     }
 
 
-    public function insererNote($idEtudiant, $idModule, $note): void {
-        $sql = "INSERT INTO NotesModules (id_etudiant, id_module, note) VALUES (:idEtudiant, :idModule, :note)";
+    public function insererOuMettreAJourNote($idEtudiant, $idModule, $note): void {
+        if ($this->noteExiste($idEtudiant, $idModule)) {
+            $sql = "UPDATE NotesModules SET note = :note WHERE id_etudiant = :idEtudiant AND id_module = :idModule";
+        } else {
+            $sql = "INSERT INTO NotesModules (id_etudiant, id_module, note) VALUES (:idEtudiant, :idModule, :note)";
+        }
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $pdoStatement->execute([
             'idEtudiant' => $idEtudiant,
@@ -247,4 +251,13 @@ class ModuleRepository extends AbstractRepository
             'note' => $note
         ]);
     }
+
+    public function getNoteExistante($idEtudiant, $idModule): ?float {
+        $sql = "SELECT note FROM NotesModules WHERE id_etudiant = :idEtudiant AND id_module = :idModule";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['idEtudiant' => $idEtudiant, 'idModule' => $idModule]);
+        $result = $pdoStatement->fetchColumn();
+        return $result !== false ? (float)$result : null;
+    }
+
 }
