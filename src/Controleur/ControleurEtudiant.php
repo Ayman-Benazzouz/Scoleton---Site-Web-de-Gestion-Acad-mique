@@ -11,9 +11,13 @@ use App\Scoleton\Modele\Repository\EtudiantRepository;
 class ControleurEtudiant extends ControleurUtilisateur
 {
     public static function genererCode($idetudiant) {
-        $code = (new EtudiantRepository())->genererCodeAcces($idetudiant);
-        MessageFlash::ajouter('success', "Le code d'accès généré est $code");
-        self::redirectionVersURL("controleurFrontal.php?controleur=etudiant&action=afficherProfil&id=$idetudiant");
+        if (ConnexionUtilisateur::verificationUtilisateur("etudiant")) {
+            $code = (new EtudiantRepository())->genererCodeAcces($idetudiant);
+            MessageFlash::ajouter('success', "Le code d'accès généré est $code");
+            self::redirectionVersURL("controleurFrontal.php?controleur=etudiant&action=afficherProfil&id=$idetudiant");
+        } else {
+            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
+        }
     }
 
     public static function creerAvisPDF($id): void

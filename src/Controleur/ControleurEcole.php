@@ -17,7 +17,7 @@ class ControleurEcole extends ControleurUtilisateur
 {
     public static function afficherNotesEtudiant()
     {
-        $codeAcces = $_GET['codeAcces'] ?? '';
+        $codeAcces = $_REQUEST['codeAcces'] ?? '';
 
         if ($codeAcces == null) {
             ControleurUtilisateur::afficherErreur("Veuillez mettre le code d'accès dans le champ dédié. Merci.");
