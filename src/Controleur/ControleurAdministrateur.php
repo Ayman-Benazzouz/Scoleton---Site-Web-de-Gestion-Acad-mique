@@ -273,48 +273,51 @@ class ControleurAdministrateur extends ControleurUtilisateur
         }
     }
 
-    public static function creerSeuil() {
-        /** @var Agregation $nom_agregation */
-        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
-        /** @var PoursuiteEtude $nom_poursuite */
-        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
-        $categorie_seuil = $_GET['categorie_seuil'];
-        $note_min = $_GET['note_min'];
-        $note_max = $_GET['note_max'];
-
-        if (isset($nom_agregation, $nom_poursuite, $note_min,$note_max) && ConnexionUtilisateur::estAdministrateur()) {
-        if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
-            /** @var Agregation $nom_agregation */
-            $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
-            /** @var PoursuiteEtude $nom_poursuite */
-            $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['nom_poursuite']);
-            if (isset($nom_agregation, $nom_poursuite, $_REQUEST['valeur_seuil'])) {
-                $valeur_seuil = (float)$_REQUEST['valeur_seuil'];
-
-                $seuil_repository = new SeuilAvisPDFRepository();
-
-                // Génération de la clé primaire
-            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite() . "," . $categorie_seuil;
-                // Récupération du seuil existant
-                $seuil_existant = $seuil_repository->recupererParClePrimaire($cle_primaire);
-                if (isset($seuil_existant)) {// Mise à jour du seuil existant
-                $seuil_existant->setNoteMax($note_max);
-                    $seuil_existant->setNoteMin($note_min);
-                $seuil_existant->setCategorieSeuil($categorie_seuil);
-                    $seuil_repository->mettreAJour($seuil_existant);
-                    MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
-                } else {// Création d'un nouveau seuil
-                    $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $categorie_seuil, $note_min, $note_max);
-                    $seuil_repository->ajouter($nouveau_seuil);
-                    MessageFlash::ajouter("success", "Le seuil a bien été créé");
-                }
-            }// Redirection après l'ajout ou la mise à jour
-            self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
-        } else {
+    public static function creerSeuil()
+    {
+        if (!ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
             self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
+            return;
         }
+
+        $nom_agregation = $_GET['nom_agregation'] ?? null;
+        $nom_poursuite = $_GET['nom_poursuite'] ?? null;
+        $categorie_seuil = $_GET['categorie_seuil'] ?? null;
+        $note_min = $_GET['note_min'] ?? null;
+        $note_max = $_GET['note_max'] ?? null;
+
+        if (!$nom_agregation || !$nom_poursuite || !$categorie_seuil || !$note_min || !$note_max) {
+            self::afficherErreur("Tous les champs sont obligatoires.");
+            return;
+        }
+
+        $agregation = (new AgregationRepository())->recupererParClePrimaire($nom_agregation);
+        $poursuite_etude = (new PoursuiteEtudeRepository())->recupererParClePrimaire($nom_poursuite);
+
+        if (!$agregation || !$poursuite_etude) {
+            self::afficherErreur("Agrégation ou poursuite d'étude non trouvée.");
+            return;
+        }
+
+        $seuil_repository = new SeuilAvisPDFRepository();
+        $cle_primaire = "$nom_agregation,$nom_poursuite,$categorie_seuil";
+        $seuil_existant = $seuil_repository->recupererParClePrimaire($cle_primaire);
+
+        if ($seuil_existant) {
+            $seuil_existant->setNoteMax($note_max);
+            $seuil_existant->setNoteMin($note_min);
+            $seuil_existant->setCategorieSeuil($categorie_seuil);
+            $seuil_repository->mettreAJour($seuil_existant);
+            MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
+        } else {
+            $nouveau_seuil = new SeuilAvisPDF($agregation, $poursuite_etude, $categorie_seuil, $note_min, $note_max);
+            $seuil_repository->ajouter($nouveau_seuil);
+            MessageFlash::ajouter("success", "Le seuil a bien été créé");
+        }
+
+        self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
     }
-        }
+
 
     public static function supprimerSeuil() {
         if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
