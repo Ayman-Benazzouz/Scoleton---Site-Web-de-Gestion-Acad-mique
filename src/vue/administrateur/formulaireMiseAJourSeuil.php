@@ -49,9 +49,9 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
     }
 
     form button:hover {
-        background-color: #E7314B;
+        background-color: #D72E43;
     }
-    /* Section des seuils */
+
     section {
         max-width: 600px;
         margin: 20px auto 0;
@@ -85,7 +85,7 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
     }
 
     section li a:hover {
-        color: #E7314B;
+        color: #D72E43;
     }
 </style>
 
@@ -116,8 +116,22 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
         <?php endforeach; ?>
     </select>
 
-    <label for="valeurSeuil">Valeur de seuil :</label>
-    <input type="number" step="0.01" name="valeur_seuil" id="valeurSeuil" required>
+    <label for="categorieSeuil">Catégorie de seuil :</label>
+    <select name="categorie_seuil" id="categorieSeuil" required>
+        <option value="" disabled selected>-- Sélectionnez --</option>
+        <option value="Très favorable">Très Favorable</option>
+        <option value="favorable">Favorable</option>
+        <option value="reserve">Réservé</option>
+        <option value="insuffisant">Insuffisant</option>
+    </select>
+
+
+    <label for="note_min">Valeur de la note minimale :</label>
+    <input type="number" step="0.01" name="note_min" id="note_min" required>
+
+    <label for="note_max">Valeur de la note maximale :</label>
+    <input type="number" step="0.01" name="note_max" id="note_max" required>
+
 
     <button type="submit">Mettre à jour</button>
 </form>
@@ -129,8 +143,12 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
             <li>
                 <span><?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?></span>
                 <span><?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?></span>
-                <span><?= htmlspecialchars($seuil->getValeurSeuil()) ?></span>
-                <a href="controleurFrontal.php?controleur=administrateur&action=supprimerSeuil&nom_agregation=<?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?>&nom_poursuite=<?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?>">Supprimer</a>
+                <span><?= htmlspecialchars($seuil->getCategorieSeuil()) ?></span>
+                <span><?= htmlspecialchars($seuil->getNoteMin()); echo "<"?></span>
+                <span><?= "Note"?></span>
+                <span><?= "<" ;echo htmlspecialchars($seuil->getNoteMax()) ?></span>
+                <a href="controleurFrontal.php?controleur=administrateur&action=supprimerSeuil&nom_agregation=<?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?>&nom_poursuite=<?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?>&categorie_seuil=<?= htmlspecialchars($seuil->getCategorieSeuil()) ?>"
+                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce seuil ?')">Supprimer</a>
             </li>
         <?php endforeach; ?>
     </ul>

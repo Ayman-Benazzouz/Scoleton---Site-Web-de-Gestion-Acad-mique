@@ -10,6 +10,7 @@ use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Administrateur;
 use App\Scoleton\Modele\DataObject\Agregation;
 use App\Scoleton\Modele\DataObject\AgregationModuleCoefficient;
+use App\Scoleton\Modele\DataObject\AvisPoursuiteEtude;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\DataObject\Module;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;
@@ -273,6 +274,15 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function creerSeuil() {
+        /** @var Agregation $nom_agregation */
+        $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_GET['nom_agregation']);
+        /** @var PoursuiteEtude $nom_poursuite */
+        $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_GET['nom_poursuite']);
+        $categorie_seuil = $_GET['categorie_seuil'];
+        $note_min = $_GET['note_min'];
+        $note_max = $_GET['note_max'];
+
+        if (isset($nom_agregation, $nom_poursuite, $note_min,$note_max) && ConnexionUtilisateur::estAdministrateur()) {
         if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
             /** @var Agregation $nom_agregation */
             $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
@@ -283,24 +293,28 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
                 $seuil_repository = new SeuilAvisPDFRepository();
 
-                $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
-                /** @var SeuilAvisPDF $seuil_existant */
+                // Génération de la clé primaire
+            $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite() . "," . $categorie_seuil;
+                // Récupération du seuil existant
                 $seuil_existant = $seuil_repository->recupererParClePrimaire($cle_primaire);
-                if (isset($seuil_existant)) {
-                    $seuil_existant->setValeurSeuil($valeur_seuil);
+                if (isset($seuil_existant)) {// Mise à jour du seuil existant
+                $seuil_existant->setNoteMax($note_max);
+                    $seuil_existant->setNoteMin($note_min);
+                $seuil_existant->setCategorieSeuil($categorie_seuil);
                     $seuil_repository->mettreAJour($seuil_existant);
                     MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
-                } else {
-                    $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $valeur_seuil);
+                } else {// Création d'un nouveau seuil
+                    $nouveau_seuil = new SeuilAvisPDF($nom_agregation, $nom_poursuite, $categorie_seuil, $note_min, $note_max);
                     $seuil_repository->ajouter($nouveau_seuil);
-                    MessageFlash::ajouter("success", "Le seuil a bien été crée");
+                    MessageFlash::ajouter("success", "Le seuil a bien été créé");
                 }
-            }
+            }// Redirection après l'ajout ou la mise à jour
             self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
         } else {
             self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
+        }
 
     public static function supprimerSeuil() {
         if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
@@ -308,8 +322,9 @@ class ControleurAdministrateur extends ControleurUtilisateur
             $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
             /** @var PoursuiteEtude $nom_poursuite */
             $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['nom_poursuite']);
-            if (isset($nom_agregation, $nom_poursuite) && ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
-                $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite();
+            $categorie_seuil = $_GET["categorie_seuil"];
+        if (isset($nom_agregation, $nom_poursuite) && ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
+                $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite(). "," . $categorie_seuil;
                 (new SeuilAvisPDFRepository())->supprimer($cle_primaire);
                 MessageFlash::ajouter("success", "Le seuil a bien été supprimé");
             } else {
@@ -320,6 +335,8 @@ class ControleurAdministrateur extends ControleurUtilisateur
             self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
+
+
 
     public static function afficherImportation()
     {
