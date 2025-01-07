@@ -415,57 +415,62 @@ class ControleurAdministrateur extends ControleurUtilisateur
     }
 
     public static function importerEtudiants() {
-        header('Content-Type: text/html; charset=utf-8');
-        ob_implicit_flush(true);
-        ob_end_flush();
+        if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
+            header('Content-Type: text/html; charset=utf-8');
+            ob_implicit_flush(true);
+            ob_end_flush();
 
-        echo "<h2>Importation des étudiants en cours...</h2>";
+            echo "<h2>Importation des étudiants en cours...</h2>";
 
-        if (isset($_FILES['fichier_etudiants'])) {
-            $fichier = $_FILES['fichier_etudiants'];
-            if ($xlsx = SimpleXLSX::parse($fichier['tmp_name'])) {
-                $rows = $xlsx->rows();
-                $headers = array_shift($rows);
+            if (isset($_FILES['fichier_etudiants'])) {
+                $fichier = $_FILES['fichier_etudiants'];
+                if ($xlsx = SimpleXLSX::parse($fichier['tmp_name'])) {
+                    $rows = $xlsx->rows();
+                    $headers = array_shift($rows);
 
-                $columnMap = [
-                    'etudid' => array_search('etudid', $headers),
-                    'code_nip' => array_search('code_nip', $headers),
-                    'civilite' => array_search('Civ.', $headers),
-                    'nom' => array_search('Nom', $headers),
-                    'prenom' => array_search('Prénom', $headers),
-                    'parcours' => array_search('Parcours', $headers),
-                    'cursus' => array_search('Cursus', $headers),
-                    'bac' => array_search('Bac', $headers)
-                ];
-
-                $etudiantRepository = new EtudiantRepository();
-
-                foreach ($rows as $data) {
-                    if ($data[$columnMap['etudid']] == '') {
-                        break;
-                    }
-                    $etudiant = [
-                        'id_etudiant' => $data[$columnMap['etudid']] ?? null,
-                        'code_nip' => $data[$columnMap['code_nip']] ?? null,
-                        'civilite' => $data[$columnMap['civilite']] ?? null,
-                        'nom' => $data[$columnMap['nom']] ?? null,
-                        'prenom' => $data[$columnMap['prenom']] ?? null,
-                        'parcours' => $data[$columnMap['parcours']] ?? null,
-                        'cursus' => $data[$columnMap['cursus']] ?? null,
-                        'bac' => $data[$columnMap['bac']] ?? null
+                    $columnMap = [
+                        'etudid' => array_search('etudid', $headers),
+                        'code_nip' => array_search('code_nip', $headers),
+                        'civilite' => array_search('Civ.', $headers),
+                        'nom' => array_search('Nom', $headers),
+                        'prenom' => array_search('Prénom', $headers),
+                        'parcours' => array_search('Parcours', $headers),
+                        'cursus' => array_search('Cursus', $headers),
+                        'bac' => array_search('Bac', $headers)
                     ];
 
-                    if ($etudiant['id_etudiant']) {
-                        $etudiantRepository->insererOuMettreAJourEtudiant($etudiant);
-                        echo "<p>Étudiant traité : {$etudiant['nom']} {$etudiant['prenom']}</p>";
+                    $etudiantRepository = new EtudiantRepository();
+
+                    foreach ($rows as $data) {
+                        if ($data[$columnMap['etudid']] == '') {
+                            break;
+                        }
+                        $etudiant = [
+                            'id_etudiant' => $data[$columnMap['etudid']] ?? null,
+                            'code_nip' => $data[$columnMap['code_nip']] ?? null,
+                            'civilite' => $data[$columnMap['civilite']] ?? null,
+                            'nom' => $data[$columnMap['nom']] ?? null,
+                            'prenom' => $data[$columnMap['prenom']] ?? null,
+                            'parcours' => $data[$columnMap['parcours']] ?? null,
+                            'cursus' => $data[$columnMap['cursus']] ?? null,
+                            'bac' => $data[$columnMap['bac']] ?? null
+                        ];
+
+                        $result = $etudiantRepository->insererOuMettreAJourEtudiant($etudiant);
+                        $action = $result === 'inserted' ? 'inséré' : 'mis à jour';
+                        $color = $result === 'inserted' ? 'green' : 'black';
+                        echo "<p style='color: $color;'>Étudiant {$etudiant['nom']} {$etudiant['prenom']} a été $action.</p>";
+
                     }
+                } else {
+                    echo SimpleXLSX::parseError();
                 }
-            } else {
-                echo SimpleXLSX::parseError();
             }
+            sleep(2);
+            echo "<p style='color: blue;'><strong>Importation des étudiants terminée.</strong></p>";
+        } else {
+            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
-        sleep(2);
-        echo "<p style='color: blue;'><strong>Importation des étudiants terminée.</strong></p>";
     }
 
     private static function flushOutput(): void

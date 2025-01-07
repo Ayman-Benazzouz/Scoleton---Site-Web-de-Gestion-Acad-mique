@@ -227,14 +227,21 @@ class EtudiantRepository extends AbstractRepository
     }
 
     public function insererOuMettreAJourEtudiant($etudiant) {
-        $sql = "INSERT INTO Etudiants (id_etudiant, code_nip, civilite, nom, prenom, parcours, cursus, bac) 
-            VALUES (:id_etudiant, :code_nip, :civilite, :nom, :prenom, :parcours, :cursus, :bac)
-            ON DUPLICATE KEY UPDATE 
-            code_nip = :code_nip, civilite = :civilite, nom = :nom, prenom = :prenom, 
-            parcours = :parcours, cursus = :cursus, bac = :bac";
+        $sql = "INSERT INTO Etudiants (id_etudiant, code_nip, civilite, nom, prenom, parcours, cursus, bac, verification_token, email_verifie) 
+        VALUES (:id_etudiant, :code_nip, :civilite, :nom, :prenom, :parcours, :cursus, :bac, '', 0)
+        ON DUPLICATE KEY UPDATE 
+        code_nip = :code_nip, civilite = :civilite, nom = :nom, prenom = :prenom, 
+        parcours = :parcours, cursus = :cursus, bac = :bac";
 
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $pdoStatement->execute($etudiant);
+
+        $rowCount = $pdoStatement->rowCount();
+        if ($rowCount === 1) {
+            return 'inserted';
+        } elseif ($rowCount === 2) {
+            return 'updated';
+        }
     }
 
     public function etudiantExiste($idEtudiant): bool {
