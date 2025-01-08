@@ -19,8 +19,8 @@ $pdf = new FPDF();
 $pdf->SetTitle(mb_convert_encoding("Avis poursuite d'étude", 'ISO-8859-1', 'UTF-8'));
 $pdf->AddPage();
 
-$pdf->Image('/ressources/image/logoAutre/imagePDF1.png', 5, 5, 60);
-$pdf->Image('/ressources/image/logoAutre/imagePDF2.png', 150, 2, 60);
+$pdf->Image('../ressources/image/logoAutre/imagePDF1.png', 5, 5, 60);
+$pdf->Image('../ressources/image/logoAutre/imagePDF2.png', 150, 2, 60);
 
 $pdf->SetFont('Arial', 'B', 15);
 $pdf->Ln(20);
@@ -72,23 +72,50 @@ $pdf->Cell(0, 10, mb_convert_encoding($avisMasterManagement, 'ISO-8859-1', 'UTF-
 
 $pdf->Ln(10);
 
-$pdf->Cell(38, 10, mb_convert_encoding("Nombre d'avis pour la promotion", 'ISO-8859-1', 'UTF-8'), 1);
-$pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, mb_convert_encoding('Très Favorable', 'ISO-8859-1', 'UTF-8'), 1);
-$pdf->Cell(38, 10, 'Favorable', 1);
-$pdf->Cell(38, 10, mb_convert_encoding('Réservé', 'ISO-8859-1', 'UTF-8'), 1, 1);
+$pdf->SetFont('Arial', '', 12);
 
-$pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, mb_convert_encoding("En école d'ingénieur et master en informatique", 'ISO-8859-1', 'UTF-8'), 1);
-$pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, '', 1, 1);
+// Calcul de la hauteur pour chaque ligne
+$cellWidth = 38;
+$lineHeight = 5; // Hauteur de chaque ligne de texte dans MultiCell
 
-$pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, "Master en management", 1);
-$pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, '', 1);
-$pdf->Cell(38, 10, '', 1, 1);
+// Ligne d'en-tête
+$x = $pdf->GetX();
+$y = $pdf->GetY();
+$pdf->MultiCell($cellWidth, $lineHeight, mb_convert_encoding("Nombre d'avis pour la promotion", 'ISO-8859-1', 'UTF-8'), 1);
+$pdf->SetXY($x + $cellWidth, $y); // Revenir pour la prochaine cellule
+
+$pdf->Cell($cellWidth, 10, '', 1); // Cellule vide
+$pdf->Cell($cellWidth, 10, mb_convert_encoding('Très Favorable', 'ISO-8859-1', 'UTF-8'), 1, 0, 'C');
+$pdf->Cell($cellWidth, 10, 'Favorable', 1, 0, 'C');
+$pdf->Cell($cellWidth, 10, mb_convert_encoding('Réservé', 'ISO-8859-1', 'UTF-8'), 1, 1, 'C');
+
+// Ligne suivante avec texte long "En école d'ingénieur et master en informatique"
+$x = $pdf->GetX();
+$y = $pdf->GetY();
+$pdf->Cell($cellWidth, 15, '', 1); // Cellule vide
+
+$pdf->SetXY($x + $cellWidth, $y);
+$pdf->MultiCell($cellWidth, $lineHeight, mb_convert_encoding("Ecole d'ingénieur et master informatique", 'ISO-8859-1', 'UTF-8'), 1);
+$pdf->SetXY($x + 2 * $cellWidth, $y); // Revenir pour la prochaine cellule
+
+// Cellules vides pour compléter la ligne avec la même hauteur
+$pdf->Cell($cellWidth, 15, '', 1);
+$pdf->Cell($cellWidth, 15, '', 1);
+$pdf->Cell($cellWidth, 15, '', 1, 1);
+
+// Ligne suivante avec "Master en management"
+$x = $pdf->GetX();
+$y = $pdf->GetY();
+$pdf->Cell($cellWidth, 10, '', 1); // Cellule vide
+
+$pdf->SetXY($x + $cellWidth, $y);
+$pdf->MultiCell($cellWidth, $lineHeight, "Master en management", 1);
+$pdf->SetXY($x + 2 * $cellWidth, $y); // Revenir pour la prochaine cellule
+
+// Cellules vides pour compléter la ligne avec la même hauteur
+$pdf->Cell($cellWidth, 10, '', 1);
+$pdf->Cell($cellWidth, 10, '', 1);
+$pdf->Cell($cellWidth, 10, '', 1, 1);
 
 $pdf->Ln(10);
 
@@ -98,4 +125,3 @@ $pdf->Cell(0, 10, mb_convert_encoding("Signature du Responsable des Poursuites d
 $pdf->Cell(0, 10, mb_convert_encoding("par délégation du chef de département", 'ISO-8859-1', 'UTF-8'), 0, 1, 'R'); // Deuxième ligne, alignée à droite
 
 $pdf->Output();
-?>

@@ -4,54 +4,37 @@ namespace App\Scoleton\Modele\Repository;
 
 use App\Scoleton\Modele\DataObject\AbstractDataObject;
 
+
 abstract class UtilisateurRepository extends AbstractRepository
 {
-    public static function recupererUtilisateurParClePrimaire($id) : ?AbstractDataObject {
-        if(!is_numeric($id)){
-           $id = self::recupererIdParNom($id);
-           echo $id;
-        }
-        $sql = 'SELECT find_user_table(:idTag)';
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
-        $values = [
-            "idTag" => $id
-        ];
 
-        $pdoStatement->execute($values);
-        $tableName = $pdoStatement->fetchColumn();
-
-        switch($tableName) {
-            case 'Etudiants':
-                return (new EtudiantRepository())->recupererParClePrimaire($id);
-            case 'Ecoles':
-                return (new EcoleRepository())->recupererParClePrimaire($id);
-            case 'Enseignants':
-                return (new EnseignantRepository())->recupererParClePrimaire($id);
-            case 'Administrateurs':
-                return (new AdministrateurRepository())->recupererParClePrimaire($id);
-            default:
-                return null;
+    public static function recupererUtilisateurParClePrimaire($controleur, $id) : ?AbstractDataObject {
+        try {
+            $repositoryName = 'App\Scoleton\Modele\Repository\\' . ucfirst($controleur) . 'Repository';
+            $repository = new $repositoryName();
+            return $repository->recupererParClePrimaire($id);
+        } catch (\InvalidArgumentException $e) {
+            return null;
         }
     }
-
-    public static function recupererIdParNom(string $nomEcole): ?int {
-
-        $sql = 'SELECT id_ecole FROM Ecoles WHERE nom_ecole = :nomEcole';
+    public function trouverParToken(string $token): ?AbstractDataObject
+    {
+        $sql = "SELECT * FROM " . $this->getNomTable() . " WHERE verification_token = :token";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->bindValue(':token', $token);
+        $pdoStatement->execute();
 
-
-        $values = [
-            "nomEcole" => $nomEcole
-        ];
-
-
-        $pdoStatement->execute($values);
-
-
-        return $pdoStatement->fetchColumn() ?: null;
+        $result = $pdoStatement->fetch(\PDO::FETCH_ASSOC);
+        if ($result) {
+            $utilisateur = $this->construireDepuisTableauSQL($result);
+            $utilisateur->setEmailVerifie(1);
+            return $utilisateur;
+        }
+        return null;
     }
-
 
 
 }
+
+

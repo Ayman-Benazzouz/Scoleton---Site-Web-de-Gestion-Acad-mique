@@ -1,15 +1,19 @@
 <?php
+
+use App\Scoleton\Configuration\ConfigurationSite;
+use App\Scoleton\Modele\DataObject\Ecole;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
-$etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
+$etudiants = (new EtudiantRepository())->recuperer();
+
+/** @var Ecole $utilisateur */
 ?>
 
-<main>
-    <h1>Profil de l'École</h1>
+<h1>Profil de l'École <?= $utilisateur->getNomEcole() ?> </h1>
 
     <!-- Formulaire pour consulter les informations d'un étudiant avec un code -->
-    <section>
+    <section style="margin-right: 200px">
         <h2>Accéder aux Notes de l'Étudiant</h2>
-        <form action="/sae3a-base/web/controleurFrontal.php" method="get">
+        <form action="../web/controleurFrontal.php" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>">
             <input type="hidden" name="controleur" value="ecole">
             <input type="hidden" name="action" value="afficherNotesEtudiant">
 
@@ -24,9 +28,9 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
     </section>
 
     <!-- Formulaire pour envoyer un message à un étudiant -->
-    <section>
+    <section class="section-mail-etudiant-ecole">
         <h2>Envoyer un message à un étudiant</h2>
-        <form action="/sae3a-base/web/controleurFrontal.php" method="get">
+        <form action="../web/controleurFrontal.php" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>">
             <input type="hidden" name="controleur" value="ecole">
             <input type="hidden" name="action" value="envoyerMessage">
 
@@ -35,8 +39,8 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
                 <select name="idetudiant" id="etudiant-select" required>
                     <option value="">--Choisissez une option--</option>
                     <?php foreach ($etudiants as $etudiant): ?>
-                        <option value="<?= htmlspecialchars($etudiant['id_etudiant']) ?>">
-                            <?= htmlspecialchars($etudiant['nom'] . ' ' . $etudiant['prenom']) ?>
+                        <option value="<?= htmlspecialchars($etudiant->getIdEtudiant()) ?>">
+                            <?= htmlspecialchars($etudiant->getNom() . ' ' . $etudiant->getPrenom()) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -52,6 +56,3 @@ $etudiants = (new EtudiantRepository())->recupererTousLesEtudiants();
             </div>
         </form>
     </section>
-
-</main>
-

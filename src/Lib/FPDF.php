@@ -1807,5 +1807,3 @@ class FPDF
         $this->state = 3;
     }
 }
-
-?>

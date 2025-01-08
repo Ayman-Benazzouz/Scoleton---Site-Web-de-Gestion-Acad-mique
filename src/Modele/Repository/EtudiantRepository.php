@@ -5,7 +5,7 @@ use App\Scoleton\Modele\DataObject\AbstractDataObject;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use \PDO as PDO;
 
-class EtudiantRepository extends AbstractRepository
+class EtudiantRepository extends UtilisateurRepository
 {
 
     protected function getNomTable(): string
@@ -20,7 +20,7 @@ class EtudiantRepository extends AbstractRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'mdpHache', 'parcours', 'cursus', 'bac'];
+        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'mdpHache', 'parcours', 'cursus', 'bac', 'adresseMail', 'email_verifie', 'verification_token'];
     }
 
     protected function construireDepuisTableauSQL(array $etudiantFormatTableau): Etudiant
@@ -30,10 +30,13 @@ class EtudiantRepository extends AbstractRepository
             $etudiantFormatTableau['civilite'],
             $etudiantFormatTableau['nom'],
             $etudiantFormatTableau['prenom'],
-            $etudiantFormatTableau['mdpHache'],
+            $etudiantFormatTableau['mdpHache'] ?? '',
             $etudiantFormatTableau['parcours'],
             $etudiantFormatTableau['cursus'],
-            $etudiantFormatTableau['bac']
+            $etudiantFormatTableau['bac'],
+            $etudiantFormatTableau['adresseMail'],
+            $etudiantFormatTableau['email_verifie'],
+            $etudiantFormatTableau['verification_token']
         );
     }
 
@@ -50,31 +53,12 @@ class EtudiantRepository extends AbstractRepository
             "parcoursTag" => $etudiant->getParcours(),
             "cursusTag" => $etudiant->getCursus(),
             "bacTag" => $etudiant->getBac(),
+            "adresseMailTag" => $etudiant->getEmail(),
+            "email_verifieTag" => $etudiant->getEmailVerifie(),
+            "verification_tokenTag" => $etudiant->getVerificationToken()
         );
     }
 
-    public function recupererNotesParEtudiant(int $idEtudiant): array
-    {
-        $sql = 'SELECT * FROM Semestre1 WHERE etudid = :id_etudiantTag';
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-
-        if ($idEtudiant <= 0) {
-            throw new \InvalidArgumentException("L'ID de l'étudiant doit être un entier positif.");
-        }
-
-        $values = [
-            "id_etudiantTag" => $idEtudiant
-        ];
-
-        try {
-            $pdoStatement->execute($values);
-            return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
-
-        } catch (\PDOException $e) {
-            die("Erreur lors de la récupération des notes : " . $e->getMessage());
-        }
-
-    }
 
     public function recupererNotesCompetencesParEtudiantParSemestre(int $idEtudiant, int $semestre): array
     {
@@ -102,30 +86,6 @@ class EtudiantRepository extends AbstractRepository
             return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
         } catch (\PDOException $e) {
             throw new \RuntimeException("Erreur lors de la récupération des notes de compétences : " . $e->getMessage());
-        }
-    }
-
-    public function recupererNotesRessourcesParEtudiant(int $idEtudiant): array
-    {
-        $sql = 'SELECT nr.id_ressource, r.nom, r.semestre, nr.note 
-            FROM NotesRessources nr
-            JOIN Ressources r ON nr.id_ressource = r.id_ressource
-            WHERE nr.id_etudiant = :id_etudiantTag';
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-
-        if ($idEtudiant <= 0) {
-            throw new \InvalidArgumentException("L'ID de l'étudiant doit être un entier positif.");
-        }
-
-        $values = [
-            "id_etudiantTag" => $idEtudiant
-        ];
-
-        try {
-            $pdoStatement->execute($values);
-            return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
-        } catch (\PDOException $e) {
-            throw new \RuntimeException("Erreur lors de la récupération des notes de ressources : " . $e->getMessage());
         }
     }
 
@@ -171,6 +131,57 @@ class EtudiantRepository extends AbstractRepository
         }
     }
 
+
+
+    public function recupererAdresseEmailParId(int $idEtudiant): array
+    {
+        $sql = 'SELECT adresseMail FROM Etudiants WHERE id_etudiant = :idEtudiant';
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        if ($idEtudiant <= 0) {
+            throw new \InvalidArgumentException("L'ID de l'étudiant doit être valide.");
+        }
+
+        $values = [
+            "idEtudiant" => $idEtudiant
+        ];
+
+        try {
+            $pdoStatement->execute($values);
+            return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+
+
+        } catch (\PDOException $e) {
+            die("Erreur lors de la récupération de l'adresse email : " . $e->getMessage());
+        }
+    }
+
+
+    public function recupererIdParcodeNip(int $codeNip): array
+    {
+        $sql = 'SELECT id_etudiant FROM Etudiants WHERE code_nip = :codeNip';
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+
+        if ($codeNip <= 0) {
+            throw new \InvalidArgumentException("Le code NIP de l'étudiant doit être valide.");
+        }
+
+        $values = [
+            "codeNip" => $codeNip
+        ];
+
+        try {
+            $pdoStatement->execute($values);
+            return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+
+
+        } catch (\PDOException $e) {
+            die("Erreur lors de la récupération de l'adresse email : " . $e->getMessage());
+        }
+    }
+
     public function genererCodeAcces(int $idetudiant): string
     {
         $pdo = ConnexionBaseDeDonnees::getPdo();
@@ -212,4 +223,21 @@ class EtudiantRepository extends AbstractRepository
         }
     }
 
+    public function insererOuMettreAJourEtudiant($etudiant) {
+        $sql = "INSERT INTO Etudiants (id_etudiant, code_nip, civilite, nom, prenom, parcours, cursus, bac) 
+            VALUES (:id_etudiant, :code_nip, :civilite, :nom, :prenom, :parcours, :cursus, :bac)
+            ON DUPLICATE KEY UPDATE 
+            code_nip = :code_nip, civilite = :civilite, nom = :nom, prenom = :prenom, 
+            parcours = :parcours, cursus = :cursus, bac = :bac";
+
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute($etudiant);
+    }
+
+    public function etudiantExiste($idEtudiant): bool {
+        $sql = "SELECT COUNT(*) FROM Etudiants WHERE id_etudiant = :idEtudiant";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute(['idEtudiant' => $idEtudiant]);
+        return $pdoStatement->fetchColumn() > 0;
+    }
 }

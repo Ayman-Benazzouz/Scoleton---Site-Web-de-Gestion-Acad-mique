@@ -4,63 +4,69 @@ namespace App\Scoleton\Modele\DataObject;
 
 class SeuilAvisPDF extends AbstractDataObject
 {
-    private int $id_Seuil;
-    private int $id_Competence;
-    private string $poursuiteEtude;
-    private int $valeurSeuil;
+    private Agregation $agregation;
+    private PoursuiteEtude $poursuite_etude;
+    private AvisPoursuiteEtude $avis;
+    private float $note_min;
+    private float $note_max;
 
-    /**
-     * @param int $id_Seuil
-     * @param int $id_Competence
-     * @param string $poursuiteEtude
-     * @param int $valeurSeuil
-     */
-    public function __construct(int $id_Seuil, int $id_Competence, string $poursuiteEtude, int $valeurSeuil)
+    public function __construct(Agregation $agregation, PoursuiteEtude $nom_poursuite, AvisPoursuiteEtude $avis, float $note_min, float $note_max)
     {
-        $this->id_Seuil = $id_Seuil;
-        $this->id_Competence = $id_Competence;
-        $this->poursuiteEtude = $poursuiteEtude;
-        $this->valeurSeuil = $valeurSeuil;
+        $this->agregation = $agregation;
+        $this->poursuite_etude = $nom_poursuite;
+        $this->avis = $avis;
+        $this->note_min = $note_min;
+        $this->note_max = $note_max;
     }
 
-    public function getIdSeuil(): int
+    public function getNoteMin(): float
     {
-        return $this->id_Seuil;
+        return $this->note_min;
     }
 
-    public function setIdSeuil(int $id_Seuil): void
+    public function setNoteMin(float $note_min): void
     {
-        $this->id_Seuil = $id_Seuil;
+        $this->note_min = $note_min;
     }
 
-    public function getIdCompetence(): int
+    public function getNoteMax(): float
     {
-        return $this->id_Competence;
+        return $this->note_max;
     }
 
-    public function setIdCompetence(int $id_Competence): void
+    public function setNoteMax(float $note_max): void
     {
-        $this->id_Competence = $id_Competence;
+        $this->note_max = $note_max;
     }
 
-    public function getPoursuiteEtude(): string
+    public function getAgregation(): Agregation
     {
-        return $this->poursuiteEtude;
+        return $this->agregation;
     }
 
-    public function setPoursuiteEtude(string $poursuiteEtude): void
+    public function setAgregation(Agregation $agregation): void
     {
-        $this->poursuiteEtude = $poursuiteEtude;
+        $this->agregation = $agregation;
     }
 
-    public function getValeurSeuil(): int
+    public function getPoursuiteEtude(): PoursuiteEtude
     {
-        return $this->valeurSeuil;
+        return $this->poursuite_etude;
     }
 
-    public function setValeurSeuil(int $valeurSeuil): void
+    public function setPoursuiteEtude(PoursuiteEtude $poursuite_etude): void
     {
-        $this->valeurSeuil = $valeurSeuil;
+        $this->poursuite_etude = $poursuite_etude;
     }
 
+
+    public function getAvis(): AvisPoursuiteEtude
+    {
+        return $this->avis;
+    }
+
+    public function setAvis(AvisPoursuiteEtude $avis): void
+    {
+        $this->avis = $avis;
+    }
 }

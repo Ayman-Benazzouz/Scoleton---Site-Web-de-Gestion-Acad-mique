@@ -3,21 +3,25 @@ namespace App\Scoleton\Modele\DataObject;
 
 class Enseignant extends Utilisateur
 {
-    private string $prenom_enseignant;
-
-    public function __construct($id_enseignant, $nom_enseignant, $prenom_enseignant, $mdpHache) {
-        $this->id_utilisateur = $id_enseignant;
+    protected ?int $id_utilisateur;
+    private String $email;
+    private int $email_verifie;
+    private string $verification_token;
+    public function __construct(?int $id_utilisateur, $nom_enseignant, $mdpHache, $email, $email_verifie, $verification_token) {
+        $this->id_utilisateur = $id_utilisateur;
         $this->nom_utilisateur = $nom_enseignant;
-        $this->prenom_enseignant = $prenom_enseignant;
         $this->mdpHache = $mdpHache;
+        $this->email = $email;
+        $this->email_verifie = $email_verifie;
+        $this->verification_token = $verification_token;
     }
 
-    public function getIdEnseignant() : int {
+    public function getIdEnseignant() : ?int {
         return $this->id_utilisateur;
     }
 
-    public function setIdEnseignant($id_enseignant) : void {
-        $this->id_utilisateur = $id_enseignant;
+    public function setIdEnseignant($id_utilisateur) : void {
+        $this->id_utilisateur = $id_utilisateur;
     }
 
     public function getNomEnseignant() : string {
@@ -26,14 +30,6 @@ class Enseignant extends Utilisateur
 
     public function setNomEnseignant($nom_enseignant) : void {
         $this->nom_utilisateur = $nom_enseignant;
-    }
-
-    public function getPrenomEnseignant() : string {
-        return $this->prenom_enseignant;
-    }
-
-    public function setPrenomEnseignant($prenom_enseignant) : void {
-        $this->prenom_enseignant = $prenom_enseignant;
     }
 
     public function getMdpHache() : string {
@@ -48,4 +44,36 @@ class Enseignant extends Utilisateur
     {
         return "enseignant";
     }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(string $email): void
+    {
+        $this->email = $email;
+    }
+
+    public function getVerificationToken(): string
+    {
+        return $this->verification_token;
+    }
+
+    public function setVerificationToken(string $verification_token): void
+    {
+        $this->verification_token = $verification_token;
+    }
+
+    public function getEmailVerifie(): int
+    {
+        return $this->email_verifie;
+    }
+
+    public function setEmailVerifie(int $email_verifie): void
+    {
+        $this->email_verifie = $email_verifie;
+    }
+
+
 }

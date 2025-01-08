@@ -43,28 +43,32 @@ abstract class AbstractRepository
 
     public function recupererParClePrimaire(string $clePrimaire): ?AbstractDataObject
     {
-        $sql = "SELECT * FROM " . $this->getNomTable() . " WHERE " . $this->construireTagClePrimaire();
-        // Préparation de la requête
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        try {
+            $sql = "SELECT * FROM " . $this->getNomTable() . " WHERE " . $this->construireTagClePrimaire();
+            // Préparation de la requête
+            $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
-        $tabClePrimaire = explode(',', $this->getNomClePrimaire());
-        $tabValeurClePrimaire = explode(',', $clePrimaire);
-        $values = [];
-        foreach ($tabClePrimaire as $index => $clePrimaire) {
-            $valeurClePrimaire = $tabValeurClePrimaire[$index];
-            $values["$clePrimaire" . "Tag"] = $valeurClePrimaire;
-        }
+            $tabClePrimaire = explode(',', $this->getNomClePrimaire());
+            $tabValeurClePrimaire = explode(',', $clePrimaire);
+            $values = [];
+            foreach ($tabClePrimaire as $index => $clePrimaire) {
+                $valeurClePrimaire = $tabValeurClePrimaire[$index];
+                $values["$clePrimaire" . "Tag"] = $valeurClePrimaire;
+            }
 
-        // On donne les valeurs et on exécute la requête
-        $pdoStatement->execute($values);
+            // On donne les valeurs et on exécute la requête
+            $pdoStatement->execute($values);
 
-        // On récupère les résultats comme précédemment
-        // Note: fetch() renvoie false si pas d'utilisateur correspondant
-        $objetFormatTableau = $pdoStatement->fetch();
-        if (!$objetFormatTableau) {
+            // On récupère les résultats comme précédemment
+            // Note: fetch() renvoie false si pas d'utilisateur correspondant
+            $objetFormatTableau = $pdoStatement->fetch();
+            if ($objetFormatTableau === false) {
+                return null;
+            }
+            return $this->construireDepuisTableauSQL($objetFormatTableau);
+        } catch (PDOException $Exception) {
             return null;
         }
-        return $this->construireDepuisTableauSQL($objetFormatTableau);
     }
 
     public function ajouter(AbstractDataObject $objet): bool
@@ -101,17 +105,35 @@ abstract class AbstractRepository
     public function mettreAJour(AbstractDataObject $objet): void
     {
         $tabSet = [];
+        $cles_primaires = explode(',', $this->getNomClePrimaire());
+        $colonnes_non_primaires = [];
+
         foreach ($this->getNomsColonnes() as $colonne) {
-            if (strcmp($colonne, $this->getNomClePrimaire()) !== 0) {
+            if (!in_array($colonne, $cles_primaires, true)) {
                 $tabSet[] = $colonne . " = :" . $colonne . "Tag";
+                $colonnes_non_primaires[] = $colonne;
             }
         }
-        $sql = "UPDATE " . $this->getNomTable() . " SET " . implode(', ', $tabSet) . " WHERE " . $this->getNomClePrimaire() . " = :" . $this->getNomClePrimaire() . "Tag";
-        // Préparation de la requête
+
+        $sql = "UPDATE " . $this->getNomTable() . " SET " . implode(', ', $tabSet) . " WHERE ";
+        $conditions = [];
+        foreach ($cles_primaires as $cle) {
+            $conditions[] = $cle . " = :" . $cle . "Tag";
+        }
+        $sql .= implode(' AND ', $conditions);
+
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
         $values = $this->formatTableauSQL($objet);
-        // On donne les valeurs et on exécute la requête
-        $pdoStatement->execute($values);
+        $values_filtered = [];
+        foreach (array_merge($colonnes_non_primaires, $cles_primaires) as $colonne) {
+            if (isset($values[$colonne . "Tag"])) {
+                $values_filtered[$colonne . "Tag"] = $values[$colonne . "Tag"];
+            }
+        }
+
+        // Exécution de la requête avec les valeurs filtrées
+        $pdoStatement->execute($values_filtered);
     }
+
 }

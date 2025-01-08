@@ -43,4 +43,3 @@ class ConnexionBaseDeDonnees {
         return ConnexionBaseDeDonnees::$instance;
     }
 }
-?>

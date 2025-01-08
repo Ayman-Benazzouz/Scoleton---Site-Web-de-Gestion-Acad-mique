@@ -1,3 +1,8 @@
+<?php
+
+use App\Scoleton\Configuration\ConfigurationSite;
+
+?>
 <div class="login-container">
     <h1 class="login-title">Connexion Étudiant</h1>
 
@@ -11,7 +16,7 @@
     </div>
 
     <div class="form-container">
-        <form class="form" method="get" action="../web/controleurFrontal.php">
+        <form class="form" method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="../web/controleurFrontal.php">
             <input type="hidden" name="controleur" value="etudiant">
             <input type="hidden" name="action" value="connecter">
 
@@ -31,7 +36,7 @@
         </form>
 
         <div>
-            <a href="controleurFrontal.php?action=afficherFormulaireCreation&controleur=etudiant" class="btn btn-secondary">Créer un compte</a>
+            <a href="controleurFrontal.php?controleur=etudiant&action=afficherFormulaireCreation" class="btn btn-secondary">Créer un compte</a>
         </div>
     </div>
 </div>

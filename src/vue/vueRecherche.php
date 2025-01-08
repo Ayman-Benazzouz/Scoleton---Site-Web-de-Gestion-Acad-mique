@@ -29,7 +29,7 @@ use App\Scoleton\Modele\DataObject\Etudiant;
 
 <form id="formulaireSelectionEtudiants" method="get" action="../web/controleurFrontal.php" style="width: 100%;">
     <input type="hidden" name="controleur" value="administrateur">
-    <input type="hidden" name="action" value="afficherProfilsEtudiants">
+    <input type="hidden" name="action" value="afficherListeAvisEtudiants">
     <table id="listeEtudiants">
         <thead>
         <tr>
@@ -45,13 +45,13 @@ use App\Scoleton\Modele\DataObject\Etudiant;
         <?php foreach ($etudiants as $etudiant): ?>
             <tr>
                 <td>
-                    <input type="checkbox" name="etudiants_selectionnes[]" value="<?= htmlspecialchars($etudiant['id_etudiant']) ?>">
+                    <input type="checkbox" name="etudiants_selectionnes[]" value="<?= htmlspecialchars($etudiant->getIdEtudiant()) ?>">
                 </td>
-                <td><?= htmlspecialchars($etudiant['code_nip']) ?></td>
-                <td><?= htmlspecialchars($etudiant['civilite'] ?? '') ?></td>
-                <td><?= htmlspecialchars($etudiant['nom'] ?? '') ?></td>
-                <td><?= htmlspecialchars($etudiant['prenom'] ?? '') ?></td>
-                <td><?= htmlspecialchars($etudiant['parcours'] ?? '') ?></td>
+                <td><?= htmlspecialchars($etudiant->getCodeNip()) ?></td>
+                <td><?= htmlspecialchars($etudiant->getCivilite() ?? '') ?></td>
+                <td><?= htmlspecialchars($etudiant->getNom() ?? '') ?></td>
+                <td><?= htmlspecialchars($etudiant->getPrenom() ?? '') ?></td>
+                <td><?= htmlspecialchars($etudiant->getParcours() ?? '') ?></td>
             </tr>
         <?php endforeach; ?>
         </tbody>

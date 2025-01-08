@@ -19,14 +19,16 @@ class EcoleRepository extends UtilisateurRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_ecole', 'nom_ecole', 'mdpHache'];
+        return ['id_ecole', 'nom_ecole', 'mdpHache', 'email_verifie', 'verification_token'];
     }
 
     protected function construireDepuisTableauSQL(array $ecoleFormatTableau): Ecole
     {
         return new Ecole($ecoleFormatTableau['id_ecole'],
             $ecoleFormatTableau['nom_ecole'],
-            $ecoleFormatTableau['mdpHache']
+            $ecoleFormatTableau['mdpHache'],
+            $ecoleFormatTableau['email_verifie'],
+            $ecoleFormatTableau['verification_token']
         );
     }
 
@@ -36,9 +38,13 @@ class EcoleRepository extends UtilisateurRepository
         return array(
             "id_ecoleTag" => $ecole->getIdEcole(),
             "nom_ecoleTag" => $ecole->getNomEcole(),
-            "mdpHacheTag" => $ecole->getMdpHache()
+            "mdpHacheTag" => $ecole->getMdpHache(),
+            "email_verifieTag" => $ecole->getEmailVerifie(),
+            "verification_tokenTag" => $ecole->getVerificationToken()
         );
     }
+
+
 
 
 }

@@ -2,33 +2,33 @@
 
 namespace App\Scoleton\Modele\DataObject;
 
-class Ressource extends AbstractDataObject
+class Module extends AbstractDataObject
 {
-    private string $id_ressource;
+    private string $id_module;
     private int $semestre;
     private string $nom;
 
 
     /**
-     * @param string $id_ressource
+     * @param string $id_module
      * @param int $semestre
      * @param string $nom
      */
-    public function __construct(string $id_ressource, int $semestre, string $nom)
+    public function __construct(string $id_module, int $semestre, string $nom)
     {
-        $this->id_ressource = $id_ressource;
+        $this->id_module = $id_module;
         $this->semestre = $semestre;
         $this->nom = $nom;
     }
 
-    public function getIdRessource(): string
+    public function getIdModule(): string
     {
-        return $this->id_ressource;
+        return $this->id_module;
     }
 
-    public function setIdRessource(string $id_ressource): void
+    public function setIdModule(string $id_module): void
     {
-        $this->id_ressource = $id_ressource;
+        $this->id_module = $id_module;
     }
 
     public function getSemestre(): int
@@ -50,6 +50,4 @@ class Ressource extends AbstractDataObject
     {
         $this->nom = $nom;
     }
-
-
 }

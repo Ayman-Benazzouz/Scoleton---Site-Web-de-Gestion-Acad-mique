@@ -2,6 +2,7 @@
 
 namespace App\Scoleton\Lib;
 
+use App\Scoleton\Modele\DataObject\Enseignant;
 use App\Scoleton\Modele\DataObject\Utilisateur;
 use App\Scoleton\Modele\HTTP\Session;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
@@ -14,7 +15,6 @@ class ConnexionUtilisateur
     public static function connecter(string $loginUtilisateur): void
     {
         Session::getInstance()->enregistrer(self::$cleConnexion, $loginUtilisateur);
-
     }
 
     public static function estConnecte(): bool
@@ -42,13 +42,17 @@ class ConnexionUtilisateur
         return false;
     }
 
-    public static function estAdministrateur() : bool {
+    public static function verificationUtilisateur(string $types): bool {
         if (self::estConnecte()) {
             /** @var Utilisateur $utilisateur */
-            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire(self::getLoginUtilisateurConnecte());
-            if ($utilisateur->estAdmin()) {
-                return true;
+            $typesAutorises = explode('|', $types);
+            foreach ($typesAutorises as $type) {
+                $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($type, self::getLoginUtilisateurConnecte());
+                if ($utilisateur) {
+                    return true;
+                }
             }
+            return false;
         }
         return false;
     }

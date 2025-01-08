@@ -1,40 +1,24 @@
 <?php
 namespace App\Scoleton\Controleur;
 
-require_once __DIR__ . '/../Lib/phpmailer/src/Exception.php';
-require_once __DIR__ . '/../Lib/phpmailer/src/PHPMailer.php';
-require_once __DIR__ . '/../Lib/phpmailer/src/SMTP.php';
+
+use App\Scoleton\Lib\ConnexionUtilisateur;
+use App\Scoleton\Modele\DataObject\Etudiant;
 
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Ecole;
+use App\Scoleton\Lib\MessageFlash;
+use App\Scoleton\Modele\Repository\EcoleRepository;
+
 
 
 class ControleurEcole extends ControleurUtilisateur
 {
-
-    public static function afficherConnexion()
-    {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Connexion',
-            'cheminCorpsVue' => 'ecole/connexion.php'
-        ]);
-    }
-
-    public static function afficherProfil()
-    {
-        self::afficherVue('vueGenerale.php', [
-            'titre' => 'Profil',
-            'cheminCorpsVue' => 'ecole/profil.php',
-        ]);
-    }
-
-
     public static function afficherNotesEtudiant()
     {
-        $codeAcces = $_GET['codeAcces'] ?? '';
+        $codeAcces = $_REQUEST['codeAcces'] ?? '';
 
         if ($codeAcces == null) {
             ControleurUtilisateur::afficherErreur("Veuillez mettre le code d'accès dans le champ dédié. Merci.");
@@ -55,12 +39,12 @@ class ControleurEcole extends ControleurUtilisateur
             $notesCompetences[$semestre] = $etudiantRepository->recupererNotesCompetencesParEtudiantParSemestre($idetudiant, $semestre);
         }
 
-        $notesRessources = $etudiantRepository->recupererNotesRessourcesParEtudiant($idetudiant);
+        $notesRessources = $etudiantRepository->recupererNotesModulesParEtudiant($idetudiant);
         $coeffsRessources = $etudiantRepository->recupererCoeffsRessourcesParEtudiant($idetudiant);
 
         self::afficherVue('vueGenerale.php', [
             'titre' => 'Profil',
-            'cheminCorpsVue' => 'etudiant/profils.php',
+            'cheminCorpsVue' => 'etudiant/detailNotes.php',
             'notesCompetences' => [$idetudiant => $notesCompetences],
             'notesRessources' => [$idetudiant => $notesRessources],
             'coeffsRessources' => [$idetudiant => $coeffsRessources],
@@ -72,72 +56,77 @@ class ControleurEcole extends ControleurUtilisateur
     public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): Ecole {
         $mdpUser = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
         $id_ecole = $tableauDonneesFormulaire['login'] ?? null;
-        return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser);
+        $verif_email = $tableauDonneesFormulaire['email_verifie'];
+        $verif_token = $tableauDonneesFormulaire['verification_token'] ?? null;
+        return new Ecole($id_ecole , $tableauDonneesFormulaire['nom'], $mdpUser,$verif_email, $verif_token);
     }
 
-
-
-
     public static function envoyerMessage() {
-        // Récupérer et valider les paramètres
-        $idEtudiant = $_GET['idetudiant'] ?? null;
-        $message = $_GET['message'] ?? '';
+        if (ConnexionUtilisateur::verificationUtilisateur("ecole")) {
+            // Récupérer et valider les paramètres
+            $idEtudiant = $_REQUEST['idetudiant'] ?? null;
+            $message = $_REQUEST['message'] ?? '';
 
-        if (is_null($idEtudiant) || !is_numeric($idEtudiant) || $idEtudiant <= 0) {
-            self::afficherErreur("Erreur : ID d'étudiant invalide.");
-            return;
-        }
+            if (!is_numeric($idEtudiant) || $idEtudiant <= 0) {
+                self::afficherErreur("Erreur : ID d'étudiant invalide.");
+                return;
+            }
 
-        // Étape 1 : Récupérer l'adresse email de l'étudiant
-        $etudiantRepo = new EtudiantRepository();
-        $mailArray = $etudiantRepo->recupererAdresseEmailParId($idEtudiant);
+            $mailArray = (new EtudiantRepository())->recupererAdresseEmailParId($idEtudiant);
 
-        if (!$mailArray || !isset($mailArray['adresseMail'])) {
-            self::afficherErreur("Erreur : Email non trouvé pour cet étudiant.");
-            return;
-        }
+            if (!$mailArray || !isset($mailArray['adresseMail'])) {
+                self::afficherErreur("Erreur : Email non trouvé pour cet étudiant.");
+                return;
+            }
 
-        $mail = $mailArray['adresseMail'];
+            $mail = $mailArray['adresseMail'];
 
-        // Vérifier si l'email est valide
-        if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
-            self::afficherErreur("Erreur : L'adresse email est invalide.");
-            return;
-        }
+            if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
+                self::afficherErreur("Erreur : L'adresse email est invalide.");
+                return;
+            }
 
-        // Récupérer les informations de l'étudiant
-        $etudiant = $etudiantRepo->recupererParClePrimaire($idEtudiant);
-        $nomEtudiant = $etudiant->getNom() . ' ' . $etudiant->getPrenom();
+            /** @var Etudiant $etudiant */
+            $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idEtudiant);
+            $nomEtudiant = $etudiant->getNom() . ' ' . $etudiant->getPrenom();
 
-        // Configuration de PHPMailer pour envoyer l'email
         $mailSender = new PHPMailer(true);
 
+        $login = ConnexionUtilisateur::getLoginUtilisateurConnecte();
+        $ecole = (new EcoleRepository())->recupererParClePrimaire($login);
+        $nomEcole = $ecole->getNomEcole();
         try {
             // Configurer SMTP pour Gmail
             $mailSender->isSMTP();
             $mailSender->Host       = 'smtp.gmail.com';
             $mailSender->SMTPAuth   = true;
-            $mailSender->Username   = 'icivotreecole@gmail.com'; // Votre adresse Gmail
-            $mailSender->Password   = 'klnn sqdv rzqn tlkf'; // Votre mot de passe d'application
+            $mailSender->Username   = 'icivotreecole@gmail.com'; // adresse Gmail
+            $mailSender->Password   = 'klnn sqdv rzqn tlkf'; // mot de passe d'application
             $mailSender->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mailSender->Port       = 587;
 
             // Configuration des informations de l'email
             $mailSender->CharSet = 'UTF-8';
-            $mailSender->setFrom('icivotreecole@gmail.com', 'Votre École');
+            $mailSender->setFrom('icivotreecole@gmail.com', 'Votre École ' . $nomEcole);
             $mailSender->addAddress($mail, $nomEtudiant);
 
             $mailSender->isHTML(false); // Envoyer en texte brut
-            $mailSender->Subject = "Message de votre école";
-            $mailSender->Body    = "Bonjour $nomEtudiant,\n\n" . $message . "\n\nCordialement,\nVotre école";
+            $mailSender->Subject = "Message de votre école " . $nomEcole;
+            $mailSender->Body    = "Bonjour $nomEtudiant,\n\n" . $message . "\n\nCordialement,\nVotre école " . $nomEcole;
 
-            // Tenter d'envoyer l'email
-            $mailSender->send();
-            echo "Le message a été envoyé avec succès à $nomEtudiant.";
-        } catch (Exception $e) {
-            self::afficherErreur("Erreur : Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
+                // Tenter d'envoyer l'email
+                $mailSender->send();
+                MessageFlash::ajouter('success', "Le mail a bien été envoyé");
+                self::afficherVue('vueGenerale.php', [
+                    'titre' => 'Profil',
+                    'utilisateur' => $ecole,
+                    'cheminCorpsVue' => 'ecole/profil.php',
+                ]);
+            } catch (Exception $e) {
+                self::afficherErreur("Le message n'a pas pu être envoyé. PHPMailer Error: {$mailSender->ErrorInfo}");
+            }
+        } else {
+            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
-
-
 }

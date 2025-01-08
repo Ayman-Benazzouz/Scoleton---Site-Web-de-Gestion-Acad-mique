@@ -40,5 +40,4 @@ class CompetenceRepository extends AbstractRepository
             "nomTag" => $competence->getNom(),
         );
     }
-
 }

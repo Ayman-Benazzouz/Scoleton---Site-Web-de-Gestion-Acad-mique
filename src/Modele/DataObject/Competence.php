@@ -36,8 +36,4 @@ class Competence extends AbstractDataObject
     {
         $this->nom = $nom;
     }
-
-
-
-
 }
