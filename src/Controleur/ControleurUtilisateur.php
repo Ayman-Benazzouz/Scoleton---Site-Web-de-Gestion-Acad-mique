@@ -5,7 +5,6 @@ use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Utilisateur;
-use App\Scoleton\Modele\Repository\EcoleRepository;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
 use App\Scoleton\Lib\EmailServiceVerification;
@@ -26,7 +25,7 @@ abstract class ControleurUtilisateur
         if (isset($id) && isset($mdp)) {
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
-            if ($utilisateur->getEmailVerified() != 1) {
+            if ($utilisateur->getEmailVerifie() != 1) {
                 MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
             } else {
                 if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
@@ -78,6 +77,7 @@ abstract class ControleurUtilisateur
 
     public static function creerDepuisFormulaire(): void
     {
+
         $classeCible = $_GET['classe_name'] ?? null;
 
         if (!empty($classeCible) && !empty($_GET)) {
