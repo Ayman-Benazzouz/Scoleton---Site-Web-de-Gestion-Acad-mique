@@ -41,7 +41,7 @@ class ControleurAdministrateur extends ControleurUtilisateur
                     /** @var Etudiant $etudiant */
                     $etudiant = (new EtudiantRepository())->recupererParClePrimaire($idetudiant);
                     $etudiants[] = $etudiant;
-                    $notes[$idetudiant] = (new SeuilAvisPDFRepository())->recupererMoyenneNotesAgregationParEtudiant($etudiant, $agregation);
+                    $notes[$idetudiant] = (new SeuilAvisPDFRepository())->recupererNoteParEtudiantAgregation($etudiant, $agregation);
                 }
                 // Liste de toutes les agrégations
                 $agregations = (new AgregationRepository())->recuperer();
@@ -145,12 +145,54 @@ class ControleurAdministrateur extends ControleurUtilisateur
             $nom_agregation = $_REQUEST['nom_agregation'];
             $parcours = $_REQUEST['parcours'];
             $agregation = new Agregation($nom_agregation, $parcours);
-            (new AgregationRepository())->ajouter($agregation);
-            self::afficherAgregations();
+            if ((new AgregationRepository())->recupererParClePrimaire($nom_agregation) === null) {
+                (new AgregationRepository())->ajouter($agregation);
+                self::ajoutAutomatiqueSeuil($agregation);
+                self::afficherAgregations();
+            } else {
+                MessageFlash::ajouter("warning", "Cette agrégation existe déjà");
+                self::afficherAgregations();
+            }
         } else {
             self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
+
+    private static function ajoutAutomatiqueSeuil($agregation): void {
+        /** @var PoursuiteEtude[] $poursuites_etudes */
+        $poursuites_etudes = (new PoursuiteEtudeRepository())->recuperer();
+        /** @var AvisPoursuiteEtude[] $avis_poursuites_etudes */
+        $avis_poursuites_etudes = (new AvisPoursuiteEtudeRepository())->recuperer();
+        foreach ($poursuites_etudes as $poursuite_etude) {
+            foreach ($avis_poursuites_etudes as $avis_poursuite_etude) {
+                /** @var Agregation $agregation */
+                $cle_primaire = $agregation->getNomAgregation() . "," . $poursuite_etude->getNomPoursuite() . "," . $avis_poursuite_etude->getAvis();
+                if ((new SeuilAvisPDFRepository())->recupererParClePrimaire($cle_primaire) === null) {
+                    switch ($avis_poursuite_etude->getAvis()) {
+                        case "favorable":
+                            $note_min = 12;
+                            $note_max = 20;
+                            break;
+                        case "réservé":
+                            $note_min = 8;
+                            $note_max = 12;
+                            break;
+                        case "défavorable":
+                            $note_min = 0;
+                            $note_max = 8;
+                            break;
+                        default:
+                            $note_min = 0;
+                            $note_max = 0;
+                    }
+                    $seuil = new SeuilAvisPDF($agregation, $poursuite_etude, $avis_poursuite_etude, $note_min, $note_max);
+                    (new SeuilAvisPDFRepository())->ajouter($seuil);
+                }
+            }
+        }
+    }
+
+
 
     public static function supprimerAgregation(): void
     {
@@ -260,12 +302,14 @@ class ControleurAdministrateur extends ControleurUtilisateur
             $poursuites_etudes = (new PoursuiteEtudeRepository())->recuperer();
             $agregations = (new AgregationRepository())->recuperer();
             $seuils = (new SeuilAvisPDFRepository())->recuperer();
+            $avis_poursuites_etudes = (new AvisPoursuiteEtudeRepository())->recuperer();
 
             self::afficherVue('vueGenerale.php', [
                 'titre' => 'Formulaire seuils',
                 'poursuites_etudes' => $poursuites_etudes,
                 'agregations' => $agregations,
                 'seuils' => $seuils,
+                'avis_poursuites_etudes' => $avis_poursuites_etudes,
                 'cheminCorpsVue' => 'administrateur/formulaireMiseAJourSeuil.php'
             ]);
         } else {
@@ -273,49 +317,32 @@ class ControleurAdministrateur extends ControleurUtilisateur
         }
     }
 
-    public static function creerSeuil()
-    {
-        if (!ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
-            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
-            return;
-        }
-
-        $nom_agregation = $_GET['nom_agregation'] ?? null;
-        $nom_poursuite = $_GET['nom_poursuite'] ?? null;
-        $categorie_seuil = $_GET['categorie_seuil'] ?? null;
-        $note_min = $_GET['note_min'] ?? null;
-        $note_max = $_GET['note_max'] ?? null;
-
-        if (!$nom_agregation || !$nom_poursuite || !$categorie_seuil || !$note_min || !$note_max) {
-            self::afficherErreur("Tous les champs sont obligatoires.");
-            return;
-        }
-
-        $agregation = (new AgregationRepository())->recupererParClePrimaire($nom_agregation);
-        $poursuite_etude = (new PoursuiteEtudeRepository())->recupererParClePrimaire($nom_poursuite);
-
-        if (!$agregation || !$poursuite_etude) {
-            self::afficherErreur("Agrégation ou poursuite d'étude non trouvée.");
-            return;
-        }
-
-        $seuil_repository = new SeuilAvisPDFRepository();
-        $cle_primaire = "$nom_agregation,$nom_poursuite,$categorie_seuil";
-        $seuil_existant = $seuil_repository->recupererParClePrimaire($cle_primaire);
-
-        if ($seuil_existant) {
-            $seuil_existant->setNoteMax($note_max);
-            $seuil_existant->setNoteMin($note_min);
-            $seuil_existant->setCategorieSeuil($categorie_seuil);
-            $seuil_repository->mettreAJour($seuil_existant);
-            MessageFlash::ajouter("success", "Le seuil a bien été mis à jour");
+    public static function ajouterSeuil(): void {
+        if (ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
+            if (isset($_REQUEST['nom_poursuite'], $_REQUEST['nom_agregation'], $_REQUEST['avis'])) {
+                /** @var PoursuiteEtude $poursuite_etude */
+                $poursuite_etude = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['nom_poursuite']);
+                /** @var Agregation $agregation */
+                $agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
+                /** @var AvisPoursuiteEtude $avis_poursuite_etude */
+                $avis_poursuite_etude = (new AvisPoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['avis']);
+                $note_min = $_REQUEST['note_min'];
+                $note_max = $_REQUEST['note_max'];
+                $cle_primaire = $agregation->getNomAgregation() . "," . $poursuite_etude->getNomPoursuite(). "," . $avis_poursuite_etude->getAvis();
+                if ((new SeuilAvisPDFRepository())->recupererParClePrimaire($cle_primaire) === null) {
+                    $seuil = new SeuilAvisPDF($agregation, $poursuite_etude, $avis_poursuite_etude, $note_min, $note_max);
+                    (new SeuilAvisPDFRepository())->ajouter($seuil);
+                    MessageFlash::ajouter("success", "Le seuil a été ajouté");
+                } else {
+                    MessageFlash::ajouter("warning", "Ce seuil existe déjà");
+                }
+            } else {
+                MessageFlash::ajouter("warning", "Tous les champs doivent être rempli");
+            }
+            self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
         } else {
-            $nouveau_seuil = new SeuilAvisPDF($agregation, $poursuite_etude, $categorie_seuil, $note_min, $note_max);
-            $seuil_repository->ajouter($nouveau_seuil);
-            MessageFlash::ajouter("success", "Le seuil a bien été créé");
+            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
-
-        self::redirectionVersURL("controleurFrontal.php?controleur=administrateur&action=afficherFormulaireSeuils");
     }
 
 
@@ -325,11 +352,12 @@ class ControleurAdministrateur extends ControleurUtilisateur
             $nom_agregation = (new AgregationRepository())->recupererParClePrimaire($_REQUEST['nom_agregation']);
             /** @var PoursuiteEtude $nom_poursuite */
             $nom_poursuite = (new PoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['nom_poursuite']);
-            $categorie_seuil = $_GET["categorie_seuil"];
-        if (isset($nom_agregation, $nom_poursuite) && ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
-                $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite(). "," . $categorie_seuil;
+            /** @var AvisPoursuiteEtude $avis_poursuite_etude */
+            $avis_poursuite_etude = (new AvisPoursuiteEtudeRepository())->recupererParClePrimaire($_REQUEST['avis']);
+            if (isset($nom_agregation, $nom_poursuite, $avis_poursuite_etude) && ConnexionUtilisateur::verificationUtilisateur("administrateur")) {
+                $cle_primaire = $nom_agregation->getNomAgregation() . "," . $nom_poursuite->getNomPoursuite(). "," . $avis_poursuite_etude->getAvis();
                 (new SeuilAvisPDFRepository())->supprimer($cle_primaire);
-                MessageFlash::ajouter("success", "Le seuil a bien été supprimé");
+                MessageFlash::ajouter("success", "Le seuil a été supprimé");
             } else {
                 MessageFlash::ajouter("danger", "Une erreur est survenue lors de la suppression du seuil");
             }
@@ -338,8 +366,6 @@ class ControleurAdministrateur extends ControleurUtilisateur
             self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
-
-
 
     public static function afficherImportation()
     {

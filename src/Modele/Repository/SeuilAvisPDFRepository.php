@@ -4,6 +4,7 @@ namespace App\Scoleton\Modele\Repository;
 
 use App\Scoleton\Modele\DataObject\AbstractDataObject;
 use App\Scoleton\Modele\DataObject\Agregation;
+use App\Scoleton\Modele\DataObject\AvisPoursuiteEtude;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;
 use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
@@ -11,7 +12,6 @@ use PDO;
 
 class SeuilAvisPDFRepository extends AbstractRepository
 {
-
     protected function getNomTable(): string
     {
         return 'SeuilsAvisPDF';
@@ -19,7 +19,7 @@ class SeuilAvisPDFRepository extends AbstractRepository
 
     protected function getNomClePrimaire(): string
     {
-        return 'nom_agregation,nom_poursuite,categorie_seuil';
+        return 'nom_agregation,nom_poursuite,avis';
     }
 
     protected function getNomsColonnes(): array
@@ -27,7 +27,7 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return [
             'nom_agregation',
             'nom_poursuite',
-            'categorie_seuil',
+            'avis',
             'note_min',
             'note_max'
         ];
@@ -38,7 +38,7 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return new SeuilAvisPDF(
             (new AgregationRepository())->recupererParClePrimaire($seuilAvisTableau['nom_agregation']),
             (new PoursuiteEtudeRepository())->recupererParClePrimaire($seuilAvisTableau['nom_poursuite']),
-            $seuilAvisTableau['categorie_seuil'],
+            (new AvisPoursuiteEtudeRepository())->recupererParClePrimaire($seuilAvisTableau['avis']),
             $seuilAvisTableau['note_min'],
             $seuilAvisTableau['note_max']
         );
@@ -50,7 +50,7 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return array(
             "nom_agregationTag" => $seuilAvis->getAgregation()->getNomAgregation(),
             "nom_poursuiteTag" => $seuilAvis->getPoursuiteEtude()->getNomPoursuite(),
-            "categorie_seuilTag" => $seuilAvis->getCategorieSeuil(),
+            "avisTag" => $seuilAvis->getAvis()->getAvis(),
             "note_minTag" => $seuilAvis->getNoteMin(),
             "note_maxTag" => $seuilAvis->getNoteMax()
         );
@@ -83,49 +83,33 @@ class SeuilAvisPDFRepository extends AbstractRepository
         return $agregations;
     }
 
-    public function recupererMoyenneNotesAgregationParEtudiant(Etudiant $etudiant, Agregation $agregation): ?float {
-        $sql = "SELECT AVG(note) AS moyenne_note FROM NotesAgregations WHERE id_etudiant = :id_etudiantTag AND nom_agregation = :nom_agregationTag";
-
+    public function recupererAvisParEtudiantAgregationPoursuite(Etudiant $etudiant, Agregation $agregation, PoursuiteEtude $poursuite): AvisPoursuiteEtude {
+        $sql = "SELECT obtenirAvis(:id_etudiant, :nom_agregation, :poursuite) AS avis";
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $pdoStatement->execute([
-            'id_etudiantTag' => $etudiant->getIdEtudiant(), // Récupère l'identifiant de l'étudiant.
-            'nom_agregationTag' => $agregation->getNomAgregation() // Récupère le nom de l'agrégation.
+            'id_etudiant' => $etudiant->getIdEtudiant(),
+            'nom_agregation' => $agregation->getNomAgregation(),
+            'poursuite' => $poursuite->getNomPoursuite()
         ]);
 
         $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
-
-        if ($result && $result['moyenne_note'] !== null) {
-            return (float) $result['moyenne_note'];
+        /** @var AvisPoursuiteEtude $avis */
+        $avis = (new AvisPoursuiteEtudeRepository())->recupererParClePrimaire($result['avis']);
+        if ($avis === null) {
+            return new AvisPoursuiteEtude('Aucun avis');
         }
-
-        // Si aucune note n'est trouvée, retourne null.
-        return null;
+        return $avis;
     }
 
-    public function recupererCategorieSeuil($nom_agregation, $nom_poursuite) {
-        // Connexion à la base de données (utilisez votre propre méthode de connexion)
-        $db = ConnexionBaseDeDonnees::getPdo();
+    public function recupererNoteParEtudiantAgregation(Etudiant $etudiant, Agregation $agregation): float {
+        $sql = "SELECT obtenirNoteAgregation(:id_etudiant, :nom_agregation) AS note";
+        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        $pdoStatement->execute([
+            'id_etudiant' => $etudiant->getIdEtudiant(),
+            'nom_agregation' => $agregation->getNomAgregation()
+        ]);
 
-        // Requête SQL pour récupérer la catégorie de seuil
-        $sql = 'SELECT categorie_seuil FROM seuils WHERE nom_agregation = :nom_agregation AND nom_poursuite = :nom_poursuite';
-
-        // Exécution de la requête préparée
-        $stmt = $db->prepare($sql);
-        $stmt->bindParam(':nom_agregation', $nom_agregation);
-        $stmt->bindParam(':nom_poursuite', $nom_poursuite);
-        $stmt->execute();
-
-        // Récupération du résultat
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        // Si un seuil existe pour ces paramètres, retournez la catégorie de seuil
-        if ($result) {
-            return $result['categorie_seuil'];
-        }
-
-        // Sinon, retournez null ou une valeur par défaut
-        return null;
+        $result = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        return (float)$result['note'];
     }
-
-
 }

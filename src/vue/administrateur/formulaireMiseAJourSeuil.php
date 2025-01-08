@@ -2,12 +2,14 @@
 
 use App\Scoleton\Configuration\ConfigurationSite;
 use App\Scoleton\Modele\DataObject\Agregation;
+use App\Scoleton\Modele\DataObject\AvisPoursuiteEtude;
 use App\Scoleton\Modele\DataObject\PoursuiteEtude;
 use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
 
 /** @var PoursuiteEtude[] $poursuites_etudes */
 /** @var Agregation[] $agregations */
 /** @var SeuilAvisPDF[] $seuils */
+/** @var AvisPoursuiteEtude[] $avis_poursuites_etudes */
 ?>
 <style>
     h2 {
@@ -92,7 +94,7 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
 <!-- Formulaire -->
 <form method="<?= (ConfigurationSite::getDebug() ? 'get' : 'post') ?>" action="controleurFrontal.php">
     <input type="hidden" name="controleur" value="administrateur">
-    <input type="hidden" name="action" value="creerSeuil">
+    <input type="hidden" name="action" value="ajouterSeuil">
 
     <h2>Gestion des seuils</h2>
 
@@ -116,13 +118,14 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
         <?php endforeach; ?>
     </select>
 
-    <label for="categorieSeuil">Catégorie de seuil :</label>
-    <select name="categorie_seuil" id="categorieSeuil" required>
+    <label for="idavis">Avis :</label>
+    <select name="avis" id="idavis" required>
         <option value="" disabled selected>-- Sélectionnez --</option>
-        <option value="Très favorable">Très Favorable</option>
-        <option value="favorable">Favorable</option>
-        <option value="reserve">Réservé</option>
-        <option value="insuffisant">Insuffisant</option>
+        <?php foreach ($avis_poursuites_etudes as $avis_poursuite_etude): ?>
+            <option value="<?= htmlspecialchars($avis_poursuite_etude->getAvis()) ?>">
+                <?= htmlspecialchars($avis_poursuite_etude->getAvis()) ?>
+            </option>
+        <?php endforeach; ?>
     </select>
 
 
@@ -133,7 +136,7 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
     <input type="number" step="0.01" name="note_max" id="note_max" required>
 
 
-    <button type="submit">Mettre à jour</button>
+    <button type="submit">Ajouter</button>
 </form>
 
 <section>
@@ -143,11 +146,11 @@ use App\Scoleton\Modele\DataObject\SeuilAvisPDF;
             <li>
                 <span><?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?></span>
                 <span><?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?></span>
-                <span><?= htmlspecialchars($seuil->getCategorieSeuil()) ?></span>
+                <span><?= htmlspecialchars($seuil->getAvis()->getAvis()) ?></span>
                 <span><?= htmlspecialchars($seuil->getNoteMin()); echo "<"?></span>
                 <span><?= "Note"?></span>
                 <span><?= "<" ;echo htmlspecialchars($seuil->getNoteMax()) ?></span>
-                <a href="controleurFrontal.php?controleur=administrateur&action=supprimerSeuil&nom_agregation=<?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?>&nom_poursuite=<?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?>&categorie_seuil=<?= htmlspecialchars($seuil->getCategorieSeuil()) ?>"
+                <a href="controleurFrontal.php?controleur=administrateur&action=supprimerSeuil&nom_agregation=<?= htmlspecialchars($seuil->getAgregation()->getNomAgregation()) ?>&nom_poursuite=<?= htmlspecialchars($seuil->getPoursuiteEtude()->getNomPoursuite()) ?>&avis=<?= htmlspecialchars($seuil->getAvis()->getAvis()) ?>"
                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce seuil ?')">Supprimer</a>
             </li>
         <?php endforeach; ?>
