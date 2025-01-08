@@ -3,13 +3,12 @@
 namespace App\Scoleton\Lib;
 
 use PHPMailer\PHPMailer\PHPMailer;
-use App\Scoleton\Lib\MessageFlash;
 class EmailServiceVerification
 {
 
-    public static function envoyerVerificationEmail(string $email, string $token): void
+    public static function envoyerVerificationEmail(string $email, string $token, string $classeCible, int $id): void
     {
-        $lienVerification = "http://localhost/sae3a-base/web/controleurFrontal.php?action=verifierEmail&token=" . urlencode($token);
+        $lienVerification = "http://localhost/sae3a-base/web/controleurFrontal.php?action=verifierEmail&classe=" . urlencode($classeCible) . "&token=" . urlencode($token);
 
         $mail = new PHPMailer(true);
         try {
@@ -25,12 +24,16 @@ class EmailServiceVerification
             $mail->setFrom('icivotreecole@gmail.com', 'Votre Application Scoleton');
             $mail->addAddress($email);
 
-            $mail->isHTML(false);
+            $mail->isHTML(true);
             $mail->Subject = 'Vérification de votre email';
-            $mail->Body = "Cliquez sur le lien suivant pour vérifier votre email : <a href='$lienVerification'>$lienVerification</a>";
+            $mail->Body = "Cliquez sur le lien suivant pour vérifier votre email : <a href='$lienVerification' style='color: blue; text-decoration: underline;'>Cliquez ici pour vérifier votre email</a><br>";
+            $mail->Body .= "Voici votre login d'authentification : $id";
+
+
 
             $mail->send();
         } catch (\Exception $e) {
+            echo $email;
             MessageFlash::ajouter('danger', "Le mail n'a pas pu être envoyé veuillez réessayer ultérieurement");
 
         }
