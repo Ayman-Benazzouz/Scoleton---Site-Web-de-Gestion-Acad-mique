@@ -132,20 +132,4 @@ abstract class AbstractRepository
         $pdoStatement->execute($values_filtered);
     }
 
-
-    public function trouverParToken(string $token): ?AbstractDataObject
-    {
-        $sql = "SELECT * FROM " . $this->getNomTable() . " WHERE verification_token = :token";
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-        $pdoStatement->bindValue(':token', $token);
-        $pdoStatement->execute();
-
-        $result = $pdoStatement->fetch(\PDO::FETCH_ASSOC);
-        if ($result) {
-            $utilisateur = $this->construireDepuisTableauSQL($result);
-            $utilisateur->setEmailVerified(1);
-            return $utilisateur;
-        }
-        return null;
-    }
 }

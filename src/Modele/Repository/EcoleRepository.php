@@ -39,7 +39,7 @@ class EcoleRepository extends UtilisateurRepository
             "id_ecoleTag" => $ecole->getIdEcole(),
             "nom_ecoleTag" => $ecole->getNomEcole(),
             "mdpHacheTag" => $ecole->getMdpHache(),
-            "email_verifieTag" => $ecole->getEmailVerified(),
+            "email_verifieTag" => $ecole->getEmailVerifie(),
             "verification_tokenTag" => $ecole->getVerificationToken()
         );
     }

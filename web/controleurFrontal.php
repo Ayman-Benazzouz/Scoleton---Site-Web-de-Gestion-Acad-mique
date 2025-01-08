@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/Lib/Psr4AutoloaderClass.php';
 
+
 use App\Scoleton\Controleur\ControleurAdministrateur;
 use App\Scoleton\Controleur\ControleurEcole;
 use App\Scoleton\Controleur\ControleurEnseignant;

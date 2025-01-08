@@ -16,7 +16,10 @@ use App\Scoleton\Configuration\ConfigurationSite;
                 <label for="enseignant_name" class="control-label">Nom de l'enseignant</label>
                 <input type="text" id="enseignant_name" name="nom" class="form-control" required placeholder="Nom de l'enseignant">
             </div>
-
+            <div class="form-group required">
+                <label for="email" class="control-label">Adresse email</label>
+                <input type="text" id="email" name="email" class="form-control" required placeholder="Email de l'enseignant">
+            </div>
             <div class="form-group required">
                 <label for="password" class="control-label">Mot de passe</label>
                 <input type="password" id="password" name="mdp" class="form-control" required placeholder="Mot de passe">
