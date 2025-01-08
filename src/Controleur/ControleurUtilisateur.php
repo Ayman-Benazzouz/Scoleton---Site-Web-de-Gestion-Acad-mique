@@ -27,19 +27,22 @@ abstract class ControleurUtilisateur
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($controleur, $id);
             if($utilisateur) {
-                if ($utilisateur->getEmailVerifie() != 1) {
-                    MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
-                }
-                if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
-                    ConnexionUtilisateur::connecter($id);
-                    MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
-                    $loginURL = rawurlencode($id);
-                    self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
-                    return;
-                } else if (!isset($utilisateur)) {
-                    MessageFlash::ajouter('warning', "Login inconnu");
+                if ($controleur != 'administrateur') {
+                    if ($utilisateur->getEmailVerifie() != 1) {
+                        MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
+                    }
                 } else {
-                    MessageFlash::ajouter('warning', "Mot de passe incorrect");
+                    if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
+                        ConnexionUtilisateur::connecter($id);
+                        MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
+                        $loginURL = rawurlencode($id);
+                        self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
+                        return;
+                    } else if (!isset($utilisateur)) {
+                        MessageFlash::ajouter('warning', "Login inconnu");
+                    } else {
+                        MessageFlash::ajouter('warning', "Mot de passe incorrect");
+                    }
                 }
             }
         } else {
