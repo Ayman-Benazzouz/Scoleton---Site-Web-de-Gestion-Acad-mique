@@ -18,7 +18,7 @@ use App\Scoleton\Configuration\ConfigurationSite;
 
             <div class="form-group required">
                 <label for="user_name" class="control-label">Nom de l'école</label>
-                <input type="text" id="ecoleid" name="id" class="form-control" required placeholder="Votre nom d'école">
+                <input type="text" id="ecoleid" name="id" class="form-control" required placeholder="Votre ID">
             </div>
 
             <div class="form-group required">
