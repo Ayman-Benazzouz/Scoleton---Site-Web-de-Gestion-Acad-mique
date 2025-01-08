@@ -116,6 +116,23 @@ class EtudiantRepository extends UtilisateurRepository
         }
     }
 
+    public function recupererTousLesEtudiants(): array
+    {
+        $pdo = ConnexionBaseDeDonnees::getPdo();
+
+        $sql = 'SELECT id_etudiant, code_nip, civilite, nom, prenom, parcours FROM Etudiants';
+        $statement = $pdo->prepare($sql);
+
+        try {
+            $statement->execute();
+            return $statement->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $e) {
+            die("Erreur lors de la récupération des étudiants : " . $e->getMessage());
+        }
+    }
+
+
+
     public function recupererAdresseEmailParId(int $idEtudiant): array
     {
         $sql = 'SELECT adresseMail FROM Etudiants WHERE id_etudiant = :idEtudiant';
@@ -207,21 +224,14 @@ class EtudiantRepository extends UtilisateurRepository
     }
 
     public function insererOuMettreAJourEtudiant($etudiant) {
-        $sql = "INSERT INTO Etudiants (id_etudiant, code_nip, civilite, nom, prenom, parcours, cursus, bac, verification_token, email_verifie) 
-        VALUES (:id_etudiant, :code_nip, :civilite, :nom, :prenom, :parcours, :cursus, :bac, '', 0)
-        ON DUPLICATE KEY UPDATE 
-        code_nip = :code_nip, civilite = :civilite, nom = :nom, prenom = :prenom, 
-        parcours = :parcours, cursus = :cursus, bac = :bac";
+        $sql = "INSERT INTO Etudiants (id_etudiant, code_nip, civilite, nom, prenom, parcours, cursus, bac) 
+            VALUES (:id_etudiant, :code_nip, :civilite, :nom, :prenom, :parcours, :cursus, :bac)
+            ON DUPLICATE KEY UPDATE 
+            code_nip = :code_nip, civilite = :civilite, nom = :nom, prenom = :prenom, 
+            parcours = :parcours, cursus = :cursus, bac = :bac";
 
         $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
         $pdoStatement->execute($etudiant);
-
-        $rowCount = $pdoStatement->rowCount();
-        if ($rowCount === 1) {
-            return 'inserted';
-        } elseif ($rowCount === 2) {
-            return 'updated';
-        }
     }
 
     public function etudiantExiste($idEtudiant): bool {

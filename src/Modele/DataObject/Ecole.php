@@ -4,6 +4,9 @@ namespace App\Scoleton\Modele\DataObject;
 class Ecole extends Utilisateur
 {
 
+    protected ?int $id_utilisateur; // Propriété peut être null
+    protected string $nom_utilisateur;
+    protected ?string $mdpHache;
     protected int $email_verifie;
     protected string $verification_token;
 
@@ -32,7 +35,7 @@ class Ecole extends Utilisateur
         $this->nom_utilisateur = $nom_ecole;
     }
 
-    public function getMdpHache() : ?string {
+    public function getMdpHache() : string {
         return $this->mdpHache;
     }
 

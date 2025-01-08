@@ -5,11 +5,12 @@ namespace App\Scoleton\Controleur;
 use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Modele\DataObject\Etudiant;
 
-use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\PHPMailer;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Ecole;
 use App\Scoleton\Lib\MessageFlash;
+use App\Scoleton\Modele\Repository\EcoleRepository;
 
 
 
@@ -91,7 +92,9 @@ class ControleurEcole extends ControleurUtilisateur
 
         $mailSender = new PHPMailer(true);
 
-        $nomEcole = ConnexionUtilisateur::getLoginUtilisateurConnecte();
+        $login = ConnexionUtilisateur::getLoginUtilisateurConnecte();
+        $ecole = (new EcoleRepository())->recupererParClePrimaire($login);
+        $nomEcole = $ecole->getNomEcole();
         try {
             // Configurer SMTP pour Gmail
             $mailSender->isSMTP();
@@ -116,6 +119,7 @@ class ControleurEcole extends ControleurUtilisateur
                 MessageFlash::ajouter('success', "Le mail a bien été envoyé");
                 self::afficherVue('vueGenerale.php', [
                     'titre' => 'Profil',
+                    'utilisateur' => $ecole,
                     'cheminCorpsVue' => 'ecole/profil.php',
                 ]);
             } catch (Exception $e) {

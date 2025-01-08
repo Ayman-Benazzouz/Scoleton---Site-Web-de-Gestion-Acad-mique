@@ -5,7 +5,6 @@ use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\Utilisateur;
-use App\Scoleton\Modele\Repository\EcoleRepository;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 use App\Scoleton\Modele\Repository\UtilisateurRepository;
 use App\Scoleton\Lib\EmailServiceVerification;
@@ -20,32 +19,40 @@ abstract class ControleurUtilisateur
         ]);
     }
 
-    public static function connecter() : void {
-        $id = $_REQUEST['id'];
-        $mdp = $_REQUEST['mdp'];
-        $controleur = $_REQUEST['controleur'];
-        if (isset($id) && isset($mdp)) {
+    public static function connecter(): void {
+        $id = $_REQUEST['id'] ?? null;
+        $mdp = $_REQUEST['mdp'] ?? null;
+        $controleur = $_REQUEST['controleur'] ?? null;
+
+        if (isset($id, $mdp)) {
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($controleur, $id);
-            /*if ($utilisateur->getEmailVerified() != 1) {
-                MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
-            }*/
-            if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
-                ConnexionUtilisateur::connecter($id);
-                MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
-                $loginURL = rawurlencode($id);
-                self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
-                return;
-            } else if (!isset($utilisateur)) {
-                MessageFlash::ajouter('warning', "Login inconnu");
+            if ($utilisateur) {
+                if ($controleur != 'administrateur' && $utilisateur->getEmailVerifie() != 1) {
+                    MessageFlash::ajouter('danger', "Veuillez vérifier votre email");
+                } else {
+                    // Vérifier le mot de passe
+                    if (MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
+                        ConnexionUtilisateur::connecter($id);
+                        MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
+
+                        // Redirection vers le profil
+                        $loginURL = rawurlencode($id);
+                        self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
+                        return;
+                    } else {
+                        MessageFlash::ajouter('warning', "Mot de passe incorrect");
+                    }
+                }
             } else {
-                MessageFlash::ajouter('warning', "Mot de passe incorrect");
+                MessageFlash::ajouter('warning', "Login inconnu");
             }
         } else {
             MessageFlash::ajouter('danger', "Login et/ou mot de passe manquant");
         }
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
     }
+
 
     public static function deconnecter() {
         ConnexionUtilisateur::deconnecter();
@@ -76,13 +83,14 @@ abstract class ControleurUtilisateur
 
     public static function creerDepuisFormulaire(): void
     {
-        $classeCible = $_REQUEST['classe_name'] ?? null;
 
-        if (!empty($classeCible) && !empty($_REQUEST)) {
-            if ($_REQUEST['mdp'] !== $_REQUEST['mdp2']) {
+        $classeCible = $_GET['classe_name'] ?? null;
+
+        if (!empty($classeCible) && !empty($_GET)) {
+            if ($_GET['mdp'] !== $_GET['mdp2']) {
                 self::afficherErreur("Mots de passe distincts");
             } else {
-                $donneesFormulaire = $_REQUEST;
+                $donneesFormulaire = $_GET;
 
                 // Génération d'un token de vérification
                 $donneesFormulaire['verification_token'] = bin2hex(random_bytes(16));
@@ -92,17 +100,31 @@ abstract class ControleurUtilisateur
                 if (method_exists($controleurClass, 'construireDepuisFormulaire')) {
                     $objet = $controleurClass::construireDepuisFormulaire($donneesFormulaire);
                 }
-
                 $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
-                if (class_exists($repositoryClass)) {
+                if ($repositoryClass == 'App\Scoleton\Modele\Repository\EtudiantRepository') {
+                    $repository = new $repositoryClass();
+                    $repository->mettreAJour($objet);
+                }
+                elseif(class_exists($repositoryClass)) {
                     $repository = new $repositoryClass();
                     $repository->ajouter($objet);
                 }
 
+
+                $repository = new $repositoryClass();
+                $user = $repository->trouverParToken($objet->getVerificationToken());
+
+                $methodName = 'getId' . ucfirst($classeCible);
+
+                if (method_exists($user, $methodName)) {
+                    $id = $user->$methodName();
+                }
                 // Envoi d'email de vérification
                 EmailServiceVerification::envoyerVerificationEmail(
                     $donneesFormulaire['email'],
-                    $donneesFormulaire['verification_token']
+                    $donneesFormulaire['verification_token'],
+                    $classeCible,
+                    $id
                 );
 
                 self::afficherVue('vueGenerale.php', [
@@ -162,19 +184,23 @@ abstract class ControleurUtilisateur
 
     public static function verifierEmail(): void
     {
-        $token = $_REQUEST['token'] ?? null;
+        $token = $_GET['token'] ?? null;
+        $classeCible = $_GET['classe'];
 
         if ($token) {
-            $repository = new EcoleRepository();
+            $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
+            $repository = new $repositoryClass();
             $Utilisateur = $repository->trouverParToken($token); // Trouver l'utilisateur avec le token
 
             if ($Utilisateur) {
-                $Utilisateur->setEmailVerified(1);
+                $Utilisateur->setEmailVerifie(1);
                 $repository->mettreAJour($Utilisateur); // Mettre à jour l'état de vérification dans la base
+                MessageFlash::ajouter('success', "Votre mail à bien été vérifié");
                 self::afficherVue('vueGenerale.php', [
                     'titre' => 'Email vérifié',
                     'cheminCorpsVue' => 'vueAccueil.php',
                 ]);
+
             } else {
                 self::afficherErreur("Token invalide.");
             }
@@ -182,4 +208,6 @@ abstract class ControleurUtilisateur
             self::afficherErreur("Aucun token fourni.");
         }
     }
+
+
 }
