@@ -6,7 +6,7 @@ class Ecole extends Utilisateur
 
     protected ?int $id_utilisateur; // Propriété peut être null
     protected string $nom_utilisateur;
-    protected string $mdpHache;
+    protected ?string $mdpHache;
     protected int $email_verifie;
     protected string $verification_token;
 
