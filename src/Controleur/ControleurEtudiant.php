@@ -47,7 +47,8 @@ class ControleurEtudiant extends ControleurUtilisateur
 
 
         $mdp = MotDePasse::hacher($tableauDonneesFormulaire['mdp']);
-
+        $etudiant->setEmailVerifie($verif_email);
+        $etudiant->setVerificationToken($verif_token);
         $etudiant->setMdpHache($mdp);
         $etudiant->setEmail($email);
         return $etudiant;
@@ -64,6 +65,10 @@ class ControleurEtudiant extends ControleurUtilisateur
 
         return preg_match($pattern, $email) === 1;
     }
+
+
+
+
 
 
 }
