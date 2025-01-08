@@ -89,30 +89,6 @@ class EtudiantRepository extends UtilisateurRepository
         }
     }
 
-    public function recupererNotesRessourcesParEtudiant(int $idEtudiant): array
-    {
-        $sql = 'SELECT nr.id_ressource, r.nom, r.semestre, nr.note 
-            FROM NotesRessources nr
-            JOIN Ressources r ON nr.id_ressource = r.id_ressource
-            WHERE nr.id_etudiant = :id_etudiantTag';
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
-
-        if ($idEtudiant <= 0) {
-            throw new \InvalidArgumentException("L'ID de l'étudiant doit être un entier positif.");
-        }
-
-        $values = [
-            "id_etudiantTag" => $idEtudiant
-        ];
-
-        try {
-            $pdoStatement->execute($values);
-            return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
-        } catch (\PDOException $e) {
-            throw new \RuntimeException("Erreur lors de la récupération des notes de ressources : " . $e->getMessage());
-        }
-    }
-
     public function recupererCoeffsRessourcesParEtudiant(int $idEtudiant): array
     {
         $sql = 'SELECT cr.id_competence, cr.id_ressource, cr.coefficient, r.nom as nom_ressource, c.nom as nom_competence

@@ -6,15 +6,15 @@ class SeuilAvisPDF extends AbstractDataObject
 {
     private Agregation $agregation;
     private PoursuiteEtude $poursuite_etude;
-    private string $categorie_seuil;
+    private AvisPoursuiteEtude $avis;
     private float $note_min;
     private float $note_max;
 
-    public function __construct(Agregation $agregation, PoursuiteEtude $nom_poursuite, string $categorie_seuil, float $note_min, float $note_max)
+    public function __construct(Agregation $agregation, PoursuiteEtude $nom_poursuite, AvisPoursuiteEtude $avis, float $note_min, float $note_max)
     {
         $this->agregation = $agregation;
         $this->poursuite_etude = $nom_poursuite;
-        $this->categorie_seuil = $categorie_seuil;
+        $this->avis = $avis;
         $this->note_min = $note_min;
         $this->note_max = $note_max;
     }
@@ -60,15 +60,13 @@ class SeuilAvisPDF extends AbstractDataObject
     }
 
 
-    public function getCategorieSeuil(): string
+    public function getAvis(): AvisPoursuiteEtude
     {
-        return $this->categorie_seuil;
+        return $this->avis;
     }
 
-    public function setCategorieSeuil(string $categorie_seuil): void
+    public function setAvis(AvisPoursuiteEtude $avis): void
     {
-        $this->categorie_seuil = $categorie_seuil;
+        $this->avis = $avis;
     }
-
-
 }

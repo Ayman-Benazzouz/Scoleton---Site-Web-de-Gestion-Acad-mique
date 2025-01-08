@@ -43,28 +43,32 @@ abstract class AbstractRepository
 
     public function recupererParClePrimaire(string $clePrimaire): ?AbstractDataObject
     {
-        $sql = "SELECT * FROM " . $this->getNomTable() . " WHERE " . $this->construireTagClePrimaire();
-        // Préparation de la requête
-        $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
+        try {
+            $sql = "SELECT * FROM " . $this->getNomTable() . " WHERE " . $this->construireTagClePrimaire();
+            // Préparation de la requête
+            $pdoStatement = ConnexionBaseDeDonnees::getPdo()->prepare($sql);
 
-        $tabClePrimaire = explode(',', $this->getNomClePrimaire());
-        $tabValeurClePrimaire = explode(',', $clePrimaire);
-        $values = [];
-        foreach ($tabClePrimaire as $index => $clePrimaire) {
-            $valeurClePrimaire = $tabValeurClePrimaire[$index];
-            $values["$clePrimaire" . "Tag"] = $valeurClePrimaire;
-        }
+            $tabClePrimaire = explode(',', $this->getNomClePrimaire());
+            $tabValeurClePrimaire = explode(',', $clePrimaire);
+            $values = [];
+            foreach ($tabClePrimaire as $index => $clePrimaire) {
+                $valeurClePrimaire = $tabValeurClePrimaire[$index];
+                $values["$clePrimaire" . "Tag"] = $valeurClePrimaire;
+            }
 
-        // On donne les valeurs et on exécute la requête
-        $pdoStatement->execute($values);
+            // On donne les valeurs et on exécute la requête
+            $pdoStatement->execute($values);
 
-        // On récupère les résultats comme précédemment
-        // Note: fetch() renvoie false si pas d'utilisateur correspondant
-        $objetFormatTableau = $pdoStatement->fetch();
-        if (!$objetFormatTableau) {
+            // On récupère les résultats comme précédemment
+            // Note: fetch() renvoie false si pas d'utilisateur correspondant
+            $objetFormatTableau = $pdoStatement->fetch();
+            if ($objetFormatTableau === false) {
+                return null;
+            }
+            return $this->construireDepuisTableauSQL($objetFormatTableau);
+        } catch (PDOException $Exception) {
             return null;
         }
-        return $this->construireDepuisTableauSQL($objetFormatTableau);
     }
 
     public function ajouter(AbstractDataObject $objet): bool
