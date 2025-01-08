@@ -179,18 +179,22 @@ abstract class ControleurUtilisateur
     public static function verifierEmail(): void
     {
         $token = $_GET['token'] ?? null;
+        $classeCible = $_GET['classe'];
 
         if ($token) {
-            $repository = new EcoleRepository();
+            $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
+            $repository = new $repositoryClass();
             $Utilisateur = $repository->trouverParToken($token); // Trouver l'utilisateur avec le token
 
             if ($Utilisateur) {
-                $Utilisateur->setEmailVerified(1);
+                $Utilisateur->setEmailVerifie(1);
                 $repository->mettreAJour($Utilisateur); // Mettre à jour l'état de vérification dans la base
+                MessageFlash::ajouter('success', "Votre mail à bien été vérifié");
                 self::afficherVue('vueGenerale.php', [
                     'titre' => 'Email vérifié',
                     'cheminCorpsVue' => 'vueAccueil.php',
                 ]);
+
             } else {
                 self::afficherErreur("Token invalide.");
             }
@@ -198,4 +202,6 @@ abstract class ControleurUtilisateur
             self::afficherErreur("Aucun token fourni.");
         }
     }
+
+
 }
