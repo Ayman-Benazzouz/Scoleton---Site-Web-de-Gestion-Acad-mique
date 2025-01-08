@@ -1,11 +1,9 @@
 <?php
 namespace App\Scoleton\Controleur;
 
-use App\Scoleton\Lib\ConnexionUtilisateur;
 use App\Scoleton\Lib\MessageFlash;
 use App\Scoleton\Lib\MotDePasse;
 use App\Scoleton\Modele\DataObject\AbstractDataObject;
-use App\Scoleton\Modele\DataObject\Etudiant;
 use App\Scoleton\Modele\Repository\EtudiantRepository;
 
 class ControleurEtudiant extends ControleurUtilisateur
@@ -29,7 +27,8 @@ class ControleurEtudiant extends ControleurUtilisateur
     public static function construireDepuisFormulaire(array $tableauDonneesFormulaire): AbstractDataObject
     {
         $codeNip = $tableauDonneesFormulaire['codeNip'] ?? null;
-
+        $verif_email = $tableauDonneesFormulaire['email_verifie'];
+        $verif_token = $tableauDonneesFormulaire['verification_token'] ?? null;
         $id_etudiant = (new EtudiantRepository())->recupererIdParcodeNip($codeNip);
         $etudiant = (new EtudiantRepository())->recupererParClePrimaire($id_etudiant['id_etudiant']);
 
