@@ -14,7 +14,7 @@ use App\Scoleton\Configuration\ConfigurationSite;
 
             <div class="form-group required">
                 <label for="admin_name" class="control-label">Nom de l'administrateur</label>
-                <input type="text" id="admin_name" name="nom" class="form-control" required placeholder="Nom de l'administrateur">
+                <input type="text" id="id" name="id" class="form-control" required placeholder="Nom de l'administrateur">
             </div>
 
             <div class="form-group required">
