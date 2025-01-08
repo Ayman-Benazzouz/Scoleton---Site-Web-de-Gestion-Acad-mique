@@ -15,8 +15,8 @@ class Ecole extends Utilisateur
         $this->id_utilisateur = $id_utilisateur; // Peut être null
         $this->nom_utilisateur = $nom_utilisateur;
         $this->mdpHache = $mdpHache;
-        $this->verification_token = $verification_token;
         $this->email_verifie = $email_verifie;
+        $this->verification_token = $verification_token;
     }
 
     public function getIdEcole() : ?int {
@@ -57,12 +57,12 @@ class Ecole extends Utilisateur
         $this->verification_token = $token;
     }
 
-    public function getEmailVerified(): int
+    public function getEmailVerifie(): int
     {
         return $this->email_verifie;
     }
 
-    public function setEmailVerified(bool $emailVerified): void
+    public function setEmailVerifie(bool $emailVerified): void
     {
         $this->email_verifie = $emailVerified;
     }
