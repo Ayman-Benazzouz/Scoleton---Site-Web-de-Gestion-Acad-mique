@@ -94,17 +94,31 @@ abstract class ControleurUtilisateur
                 if (method_exists($controleurClass, 'construireDepuisFormulaire')) {
                     $objet = $controleurClass::construireDepuisFormulaire($donneesFormulaire);
                 }
-
                 $repositoryClass = 'App\Scoleton\Modele\Repository\\' . $classeCible . 'Repository';
-                if (class_exists($repositoryClass)) {
+               if ($repositoryClass == 'App\Scoleton\Modele\Repository\EtudiantRepository') {
+                    $repository = new $repositoryClass();
+                    $repository->mettreAJour($objet);
+                }
+                elseif(class_exists($repositoryClass)) {
                     $repository = new $repositoryClass();
                     $repository->ajouter($objet);
-                }
+               }
 
+
+                $repository = new $repositoryClass();
+                $user = $repository->trouverParToken($objet->getVerificationToken());
+
+                $methodName = 'getId' . ucfirst($classeCible);
+
+                if (method_exists($user, $methodName)) {
+                    $id = $user->$methodName();
+                }
                 // Envoi d'email de vérification
                 EmailServiceVerification::envoyerVerificationEmail(
                     $donneesFormulaire['email'],
-                    $donneesFormulaire['verification_token']
+                    $donneesFormulaire['verification_token'],
+                    $classeCible,
+                    $id
                 );
 
                 self::afficherVue('vueGenerale.php', [
