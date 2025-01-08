@@ -33,7 +33,6 @@ class EmailServiceVerification
 
             $mail->send();
         } catch (\Exception $e) {
-            echo $email;
             MessageFlash::ajouter('danger', "Le mail n'a pas pu être envoyé veuillez réessayer ultérieurement");
 
         }
