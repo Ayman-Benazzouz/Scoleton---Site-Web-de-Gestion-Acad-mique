@@ -5,7 +5,7 @@ use App\Scoleton\Modele\DataObject\AbstractDataObject;
 use App\Scoleton\Modele\DataObject\Etudiant;
 use \PDO as PDO;
 
-class EtudiantRepository extends AbstractRepository
+class EtudiantRepository extends UtilisateurRepository
 {
 
     protected function getNomTable(): string
@@ -20,7 +20,7 @@ class EtudiantRepository extends AbstractRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'mdpHache', 'parcours', 'cursus', 'bac', 'adresseMail'];
+        return ['id_etudiant', 'code_nip', 'civilite', 'nom', 'prenom', 'mdpHache', 'parcours', 'cursus', 'bac', 'adresseMail', 'email_verifie', 'verification_token'];
     }
 
     protected function construireDepuisTableauSQL(array $etudiantFormatTableau): Etudiant
@@ -30,11 +30,13 @@ class EtudiantRepository extends AbstractRepository
             $etudiantFormatTableau['civilite'],
             $etudiantFormatTableau['nom'],
             $etudiantFormatTableau['prenom'],
-            $etudiantFormatTableau['mdpHache'],
+            $etudiantFormatTableau['mdpHache'] ?? '',
             $etudiantFormatTableau['parcours'],
             $etudiantFormatTableau['cursus'],
             $etudiantFormatTableau['bac'],
-            $etudiantFormatTableau['adresseMail']
+            $etudiantFormatTableau['adresseMail'],
+            $etudiantFormatTableau['email_verifie'],
+            $etudiantFormatTableau['verification_token']
         );
     }
 
@@ -51,7 +53,9 @@ class EtudiantRepository extends AbstractRepository
             "parcoursTag" => $etudiant->getParcours(),
             "cursusTag" => $etudiant->getCursus(),
             "bacTag" => $etudiant->getBac(),
-            "adresseMailTag" => $etudiant->getEmail()
+            "adresseMailTag" => $etudiant->getEmail(),
+            "email_verifieTag" => $etudiant->getEmailVerifie(),
+            "verification_tokenTag" => $etudiant->getVerificationToken()
         );
     }
 
