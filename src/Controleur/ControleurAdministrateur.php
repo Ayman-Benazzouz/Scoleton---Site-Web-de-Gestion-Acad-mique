@@ -397,16 +397,13 @@ class ControleurAdministrateur extends ControleurUtilisateur
 
                             $notesExistantes = count($modulesExistants);
                             $output = "<div style='border: 1px solid #ccc; margin: 10px 0; padding: 10px;'>";
-                            if ($notesImportees == 0 && $notesExistantes == 0) {
-                                $output .= "<p>Aucune note dans le fichier pour l'étudiant ID: $idEtudiant</p>";
-                            } else {
-                                $output .= "<p>Traitement des notes pour l'étudiant ID : $idEtudiant</p>";
-                                if ($notesImportees > 0) {
-                                    $output .= "<p style='color: green;'>$notesImportees notes importées</p>";
-                                }
-                                if ($notesExistantes > 0) {
-                                    $output .= "<p>$notesExistantes notes existaient déjà dans la base de données</p>";
-                                }
+                            $etudiant = $etudiantRepository->recupererParClePrimaire($idEtudiant);
+                            $output .= "<p>Traitement des notes pour l'étudiant ID: {$idEtudiant}, NIP: {$etudiant->getCodeNip()}, Nom: {$etudiant->getNom()}, Prénom: {$etudiant->getPrenom()}</p>";
+                            if ($notesImportees > 0) {
+                                $output .= "<p style='color: green;'>$notesImportees notes importées</p>";
+                            }
+                            if ($notesExistantes > 0) {
+                                $output .= "<p>$notesExistantes notes existaient déjà dans la base de données</p>";
                             }
                             $output .= "</div>";
                             echo $output;
@@ -462,25 +459,26 @@ class ControleurAdministrateur extends ControleurUtilisateur
                     $etudiantRepository = new EtudiantRepository();
 
                     foreach ($rows as $data) {
-                        if ($data[$columnMap['etudid']] == '') {
+                        $etudid = $data[$columnMap['etudid']] ?? '';
+                        if (!is_numeric($etudid)) {
                             break;
                         }
+
                         $etudiant = [
-                            'id_etudiant' => $data[$columnMap['etudid']] ?? null,
-                            'code_nip' => $data[$columnMap['code_nip']] ?? null,
-                            'civilite' => $data[$columnMap['civilite']] ?? null,
-                            'nom' => $data[$columnMap['nom']] ?? null,
-                            'prenom' => $data[$columnMap['prenom']] ?? null,
-                            'parcours' => $data[$columnMap['parcours']] ?? null,
-                            'cursus' => $data[$columnMap['cursus']] ?? null,
-                            'bac' => $data[$columnMap['bac']] ?? null
+                            'id_etudiant' => $etudid,
+                            'code_nip' => $data[$columnMap['code_nip']] ?? 0,
+                            'civilite' => $data[$columnMap['civilite']] ?? "",
+                            'nom' => $data[$columnMap['nom']] ?? "",
+                            'prenom' => $data[$columnMap['prenom']] ?? "",
+                            'parcours' => $data[$columnMap['parcours']] ?? "",
+                            'cursus' => $data[$columnMap['cursus']] ?? "",
+                            'bac' => $data[$columnMap['bac']] ?? ""
                         ];
 
                         $result = $etudiantRepository->insererOuMettreAJourEtudiant($etudiant);
                         $action = $result === 'inserted' ? 'inséré' : 'mis à jour';
                         $color = $result === 'inserted' ? 'green' : 'black';
-                        echo "<p style='color: $color;'>Étudiant {$etudiant['nom']} {$etudiant['prenom']} a été $action.</p>";
-
+                        echo "<p style='color: $color;'>Étudiant ID: {$etudiant['id_etudiant']}, NIP: {$etudiant['code_nip']}, Nom: {$etudiant['nom']}, Prénom: {$etudiant['prenom']} a été $action.</p>";
                     }
                 } else {
                     echo SimpleXLSX::parseError();
