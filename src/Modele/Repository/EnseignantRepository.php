@@ -19,14 +19,17 @@ class EnseignantRepository extends UtilisateurRepository
 
     protected function getNomsColonnes(): array
     {
-        return ['id_enseignant', 'nom_enseignant', 'mdpHache'];
+        return ['id_enseignant', 'nom_enseignant', 'mdpHache', 'adresseMail', 'email_verifie', 'verification_token'];
     }
 
     protected function construireDepuisTableauSQL(array $enseignantFormatTableau): Enseignant
     {
         return new Enseignant($enseignantFormatTableau['id_enseignant'],
             $enseignantFormatTableau['nom_enseignant'],
-            $enseignantFormatTableau['mdpHache']
+            $enseignantFormatTableau['mdpHache'],
+            $enseignantFormatTableau['adresseMail'],
+            $enseignantFormatTableau['email_verifie'],
+            $enseignantFormatTableau['verification_token']
         );
     }
 
@@ -36,7 +39,10 @@ class EnseignantRepository extends UtilisateurRepository
         return array(
             "id_enseignantTag" => $enseignant->getIdEnseignant(),
             "nom_enseignantTag" => $enseignant->getNomEnseignant(),
-            "mdpHacheTag" => $enseignant->getMdpHache()
+            "mdpHacheTag" => $enseignant->getMdpHache(),
+            "adresseMailTag" => $enseignant->getEmail(),
+            "email_verifieTag" => $enseignant->getEmailVerifie(),
+            "verification_tokenTag" => $enseignant->getVerificationToken()
         );
     }
 }
