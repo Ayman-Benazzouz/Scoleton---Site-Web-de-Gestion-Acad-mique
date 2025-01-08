@@ -10,7 +10,9 @@ class Etudiant extends Utilisateur
     private string $cursus;
     private string $bac;
     private string $email;
-    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $mdpHache, string $parcours, string $cursus, string $bac, String $email) {
+    private int $email_verifie;
+    private string $verification_token;
+    public function __construct(int $id_etudiant, int $codenip, string $civilite, string $nom_etudiant, string $prenom_etudiant, string $mdpHache, string $parcours, string $cursus, string $bac, String $email, int $email_verifie,  string $verification_token) {
         $this->id_utilisateur = $id_etudiant;
         $this->code_nip = $codenip;
         $this->civilite = $civilite;
@@ -21,6 +23,8 @@ class Etudiant extends Utilisateur
         $this->cursus = $cursus;
         $this->bac = $bac;
         $this->email = $email;
+        $this->email_verifie = $email_verifie;
+        $this->verification_token = $verification_token;
     }
 
     public function getIdEtudiant(): int
@@ -125,6 +129,27 @@ class Etudiant extends Utilisateur
     {
         $this->email = $email;
     }
+
+    public function getVerificationToken(): string
+    {
+        return $this->verification_token;
+    }
+
+    public function setVerificationToken(string $verification_token): void
+    {
+        $this->verification_token = $verification_token;
+    }
+
+    public function getEmailVerifie(): int
+    {
+        return $this->email_verifie;
+    }
+
+    public function setEmailVerifie(int $email_verifie): void
+    {
+        $this->email_verifie = $email_verifie;
+    }
+
 
 
 }
