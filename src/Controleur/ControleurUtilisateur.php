@@ -26,19 +26,21 @@ abstract class ControleurUtilisateur
         if (isset($id) && isset($mdp)) {
             /** @var Utilisateur $utilisateur */
             $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($controleur, $id);
-            if ($utilisateur->getEmailVerifie() != 1) {
-            MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
-            }
-            if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
-                ConnexionUtilisateur::connecter($id);
-                MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
-                $loginURL = rawurlencode($id);
-                self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
-                return;
-            } else if (!isset($utilisateur)) {
-                MessageFlash::ajouter('warning', "Login inconnu");
-            } else {
-                MessageFlash::ajouter('warning', "Mot de passe incorrect");
+            if($utilisateur) {
+                if ($utilisateur->getEmailVerifie() != 1) {
+                    MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
+                }
+                if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
+                    ConnexionUtilisateur::connecter($id);
+                    MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
+                    $loginURL = rawurlencode($id);
+                    self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
+                    return;
+                } else if (!isset($utilisateur)) {
+                    MessageFlash::ajouter('warning', "Login inconnu");
+                } else {
+                    MessageFlash::ajouter('warning', "Mot de passe incorrect");
+                }
             }
         } else {
             MessageFlash::ajouter('danger', "Login et/ou mot de passe manquant");
