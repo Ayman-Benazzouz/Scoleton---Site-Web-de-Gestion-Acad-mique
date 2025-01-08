@@ -22,26 +22,25 @@ abstract class ControleurUtilisateur
     public static function connecter() : void {
         $id = $_REQUEST['id'];
         $mdp = $_REQUEST['mdp'];
+        $controleur = $_REQUEST['controleur'];
         if (isset($id) && isset($mdp)) {
             /** @var Utilisateur $utilisateur */
-            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($id);
+            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($controleur, $id);
             if ($utilisateur->getEmailVerifie() != 1) {
-                MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
-            } else {
-                if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
-                    ConnexionUtilisateur::connecter($id);
-                    MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
-                    $loginURL = rawurlencode($id);
-                    self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
-                    return;
-                } else if (!isset($utilisateur)) {
-                    MessageFlash::ajouter('warning', "Login inconnu");
-                } else {
-                    MessageFlash::ajouter('warning', "Mot de passe incorrect");
-                }
+            MessageFlash::ajouter('danger', "Veuillez vérifier votre mail");
             }
-        }
-        else {
+            if (isset($utilisateur) && MotDePasse::verifier($mdp, $utilisateur->getMdpHache())) {
+                ConnexionUtilisateur::connecter($id);
+                MessageFlash::ajouter('success', "L'utilisateur a bien été connecté");
+                $loginURL = rawurlencode($id);
+                self::redirectionVersURL("controleurFrontal.php?controleur=" . $utilisateur->getControleur() . "&action=afficherProfil&id=$loginURL");
+                return;
+            } else if (!isset($utilisateur)) {
+                MessageFlash::ajouter('warning', "Login inconnu");
+            } else {
+                MessageFlash::ajouter('warning', "Mot de passe incorrect");
+            }
+        } else {
             MessageFlash::ajouter('danger', "Login et/ou mot de passe manquant");
         }
         self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
@@ -54,17 +53,16 @@ abstract class ControleurUtilisateur
     }
 
     public static function afficherProfil() {
-        /** @var Utilisateur $utilisateur */
-        $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($_REQUEST['id']);
         if (ConnexionUtilisateur::estUtilisateur($_REQUEST['id'])) {
+            /** @var Utilisateur $utilisateur */
+            $utilisateur = UtilisateurRepository::recupererUtilisateurParClePrimaire($_REQUEST['controleur'], $_REQUEST['id']);
             self::afficherVue('vueGenerale.php', [
                 'titre' => 'Profil',
                 'utilisateur' => $utilisateur,
                 'cheminCorpsVue' => "{$utilisateur->getControleur()}/profil.php",
             ]);
         } else {
-            MessageFlash::ajouter('danger', "Vous n'avez pas accès à cette page");
-            self::redirectionVersURL("controleurFrontal.php?controleur=utilisateur&action=afficherAccueil");
+            self::afficherErreur("Vous n'avez pas les droits pour accéder à cette page");
         }
     }
 
