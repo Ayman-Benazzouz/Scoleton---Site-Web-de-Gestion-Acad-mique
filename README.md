@@ -33,9 +33,51 @@ Le site web inclut les fonctionnalités suivantes pour les utilisateurs :
 
 ## Compléments
 
-Login d'une école : IUT abc
-Login d'un étudiant : 742 abc
-Login d'un administrateur : 1000 1234
-Login d'un enseignant : 2004 abc
+Login d'une école : 64 abc  
+Login d'un étudiant : 742 abc  
+Login d'un administrateur : 1000 1234  
+Login d'un enseignant : 2004 abc  
 
 Certaines fonctionnalités du site ne marche pas lorsque déployer sur webinfo pour des raisons inconnus. Mais ces fonctionnalités devraient marcher en local.
+
+## Implication de chaque membre
+
+### - MARZEWSKI Antoni
+
+1. **Pourcentage de participation au code PHP** : 18%
+2. **Principales fonctionnalités développées** : 
+   - Importation des données depuis un fichier Excel
+   - Génération des avis automatiques
+   - Profil étudiant
+   - Page recherche
+
+### - PERLES Alexi
+
+1. **Pourcentage de participation au code PHP** : 12%
+2. **Principales fonctionnalités développées** :
+   - Affichage des courbes de progression des étudiants
+   - Définition des seuils pour chaque poursuite d'études
+
+### - BENAZZOUZ Ayman
+
+1. **Pourcentage de participation au code PHP** : 32%
+2. **Principales fonctionnalités développées** :
+   - Validation des comptes par mail
+   - Création des comptes utilisateurs
+   - Génération des codes d'accès des étudiants pour que les écoles puissent consulter les dossiers des étudiants
+   - Chat entre écoles et étudiants
+   - Mot de passe
+   - Agrégations
+
+### - DUPIN Nathan
+
+1. **Pourcentage de participation au code PHP** : 38%
+2. **Principales fonctionnalités développées** :
+   - Génération de PDF pour les avis de poursuite d’études
+   - Connexion/Déconnexion des utilisateurs
+   - Sécurisation du site
+   - Gestion des erreurs
+   - Refactoring du code
+   - Cookies/Session
+
+```
