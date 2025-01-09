@@ -45,39 +45,36 @@ Certaines fonctionnalités du site ne marche pas lorsque déployer sur webinfo p
 ### - MARZEWSKI Antoni
 
 1. **Pourcentage de participation au code PHP** : 18%
-2. **Principales fonctionnalités développées** : 
-   - Importation des données depuis un fichier Excel
-   - Génération des avis automatiques
-   - Profil étudiant
-   - Page recherche
+2. **Principales fonctionnalités développées** :
+   - **Importation des données depuis un fichier Excel** : Permet d’intégrer facilement des données en masse en important des fichiers Excel.
+   - **Génération des avis automatiques** : Produit des avis personnalisés en fonction des résultats et des seuils prédéfinis pour chaque étudiant.
+   - **Profil étudiant** : Offre une vue détaillée des informations personnelles de chaque étudiant.
+   - **Page recherche** : Permet de rechercher rapidement des étudiants.
 
 ### - PERLES Alexi
 
 1. **Pourcentage de participation au code PHP** : 12%
 2. **Principales fonctionnalités développées** :
-   - Affichage des courbes de progression des étudiants
-   - Définition des seuils pour chaque poursuite d'études
+   - **Affichage des courbes de progression des étudiants** : Permet de visualiser l'évolution des performances des étudiants au fil du temps grâce à des courbes.
+   - **Définition des seuils pour chaque poursuite d'études** : Offre la possibilité de configurer des seuils personnalisés pour orienter les étudiants vers les poursuites d'études adaptées à leurs résultats.
 
 ### - BENAZZOUZ Ayman
 
 1. **Pourcentage de participation au code PHP** : 32%
 2. **Principales fonctionnalités développées** :
-   - Validation des comptes par mail
-   - Création des comptes utilisateurs
-   - Génération des codes d'accès des étudiants pour que les écoles puissent consulter les dossiers des étudiants
-   - Chat entre écoles et étudiants
-   - Mot de passe
-   - Agrégations
+   - **Validation des comptes par mail** : Intègre un système de confirmation par email pour activer les comptes utilisateurs de manière sécurisée.
+   - **Création des comptes utilisateurs** : Permet aux nouveaux utilisateurs de s'inscrire et de créer un compte.
+   - **Génération des codes d'accès des étudiants** : Fournit des codes uniques pour que les écoles puissent consulter les dossiers des étudiants en toute confidentialité.
+   - **Chat entre écoles et étudiants** : Met en place une messagerie directe pour faciliter la communication entre les écoles et les étudiants.
+   - **Gestion des mots de passe** : Inclut un système de chiffrement de mots de passe.
+   - **Agrégations** : Inclut un système basique d'agrégation en fonction des notes des étudiants.
 
 ### - DUPIN Nathan
 
 1. **Pourcentage de participation au code PHP** : 38%
 2. **Principales fonctionnalités développées** :
-   - Génération de PDF pour les avis de poursuite d’études
-   - Connexion/Déconnexion des utilisateurs
-   - Sécurisation du site
-   - Gestion des erreurs
-   - Refactoring du code
-   - Cookies/Session
-
+   - **Génération de PDF pour les avis de poursuite d’études** : Permet de créer automatiquement des documents PDF contenant les avis individualisés pour chaque étudiant.
+   - **Connexion/Déconnexion des utilisateurs** : Offre un système sécurisé pour gérer l'accès des utilisateurs avec des sessions protégées.
+   - **Gestion des erreurs** : Affiche des messages d'erreur clairs pour l'utilisateur.
+   - **Refactoring du code** : Réorganisation du code pour une meilleure lisibilité, modularité et maintenabilité, en suivant les principes SOLID.
 ```
